@@ -1,0 +1,32 @@
+{
+  "id": "zelazo-b12-kwas-foliowy",
+  "nazwa": "Suplementy",
+  "skrot": "Niedobory",
+  "grupy": [
+    {
+      "id": "zelazo",
+      "nazwa": "Preparaty żelaza",
+      "skrot": "Żelazo",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "witamina-b12",
+      "nazwa": "Witamina B12",
+      "skrot": "Witamina B12",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "kwas-foliowy",
+      "nazwa": "Kwas foliowy",
+      "skrot": "Kwas foliowy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    }
+  ],
+  "sciagi": []
+}

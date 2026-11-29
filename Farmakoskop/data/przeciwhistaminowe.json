@@ -1,0 +1,24 @@
+{
+  "id": "przeciwhistaminowe",
+  "nazwa": "Przeciwhistaminowe",
+  "skrot": "Alergia",
+  "grupy": [
+    {
+      "id": "h1",
+      "nazwa": "Leki przeciwhistaminowe II generacji",
+      "skrot": "H1",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "gks-donosowe",
+      "nazwa": "Glikokortykosteroidy donosowe",
+      "skrot": "GKS donosowe",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    }
+  ],
+  "sciagi": []
+}

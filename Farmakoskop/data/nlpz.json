@@ -1,0 +1,130 @@
+{
+  "id": "nlpz",
+  "nazwa": "Przeciwzapalne i przeciwbólowe",
+  "skrot": "Przeciwbólowe",
+  "grupy": [
+    {
+      "id": "nieopioidowe-leki-przeciwbolowe",
+      "nazwa": "Nieopioidowe leki przeciwbólowe",
+      "skrot": "Nieopioidowe leki przeciwbólowe",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "paracetamol",
+          "nazwa": "Paracetamol",
+          "dawkowanie": "Maks. 4000 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Pedicetamol",
+              "producent": "polski-lek",
+              "dawki": [
+                "roztw. 100 mg/ml: 30 ml, 60 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            }
+          ]
+        },
+        {
+          "id": "metamizol",
+          "nazwa": "Metamizol",
+          "dawkowanie": "Maks. 4000 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Domilgan",
+              "producent": "solinea",
+              "dawki": [
+                "Gutt. 500mg/ml",
+                "sasz. 1 g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            },
+            {
+              "nazwa": "Pixalzina",
+              "producent": "zentiva",
+              "dawki": [
+                "500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 9,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Pyralgin",
+              "producent": "polpharma",
+              "dawki": [
+                "Gutt. 500 mg/ml: 20 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 27,
+                "max": 36
+              }
+            },
+            {
+              "nazwa": "Pyralgina",
+              "producent": "polpharma",
+              "dawki": [
+                "500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 10,
+                "max": 50
+              }
+            },
+            {
+              "nazwa": "Pyralgina MAX",
+              "producent": "polpharma",
+              "dawki": [
+                "1 g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 21
+            },
+            {
+              "nazwa": "Pyreox",
+              "producent": "bausch",
+              "dawki": [
+                "500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 7,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Re-Algin",
+              "producent": "sopharma",
+              "dawki": [
+                "500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 18
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": []
+}

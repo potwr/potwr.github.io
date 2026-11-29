@@ -1,0 +1,1018 @@
+/* =========================================================
+   app.js – routing, widoki, interakcje
+   ========================================================= */
+/* global $, DB, R, Editor, esc, norm, load, store, uniq, tipAttr */
+var FILTER_KEY = 'farmakologia.filtry';
+var THEME_KEY = 'farmakologia.motyw';
+
+var App = {
+  route: { name: 'home', params: [], query: {} },
+  filters: $.extend({ refOnly: false, sOnly: false, kidneyOk: false, hideAvoid: false, maxTier: '', sort: 'pref' }, load(FILTER_KEY, {})),
+  editing: false
+};
+
+App.anyFilter = function () {
+  var f = App.filters;
+  return f.refOnly || f.sOnly || f.kidneyOk || f.hideAvoid || !!f.maxTier;
+};
+App.toast = function (msg) {
+  var $t = $('#toast').text(msg).prop('hidden', false);
+  clearTimeout(App._toastT);
+  App._toastT = setTimeout(function () { $t.prop('hidden', true); }, 2600);
+};
+
+/* ---------- routing ---------- */
+App.parseHash = function () {
+  var h = location.hash.replace(/^#\/?/, '');
+  var qi = h.indexOf('?'), query = {};
+  if (qi >= 0) {
+    h.slice(qi + 1).split('&').forEach(function (p) {
+      var kv = p.split('='); if (kv[0]) query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+    });
+    h = h.slice(0, qi);
+  }
+  var parts = h.split('/').filter(Boolean).map(decodeURIComponent);
+  return { name: parts[0] || 'home', params: parts.slice(1), query: query };
+};
+/* stopka z zastrzeżeniem – widoczna na każdej stronie */
+App.footer = '<footer class="page-foot" role="note"><p><b>Zastrzeżenie.</b> ' +
+  'Farmakoskop jest opracowaniem pomocniczym o charakterze informacyjnym i nie stanowi źródła urzędowego. ' +
+  'Dane są gromadzone i aktualizowane ręcznie, w związku z czym mogą zawierać błędy lub nie odzwierciedlać aktualnego stanu prawnego. ' +
+  'Przed wystawieniem recepty należy zweryfikować poziom odpłatności i wskazania refundacyjne w obowiązującym obwieszczeniu Ministra Zdrowia, ' +
+  'a dawkowanie i przeciwwskazania w Charakterystyce Produktu Leczniczego (ChPL). ' +
+  'Informacje zawarte w serwisie nie zastępują indywidualnej oceny klinicznej.</p></footer>';
+
+App.render = function (keepScroll) {
+  App.route = App.parseHash();
+  var r = App.route, html;
+  var y = window.scrollY;
+  try {
+    if (r.name === 'k' && r.params.length >= 2) html = App.viewGroup(r.params[0], r.params[1], r.params[2], r.query);
+    else if (r.name === 'k' && r.params.length === 1) html = App.viewCategory(r.params[0], r.query);
+    else if (r.name === 'refundacja') html = App.viewByTag(r.query);
+    else if (r.name === 'polaczenia') html = App.viewCombos(r.query);
+    else if (r.name === 'icd') html = App.viewIcd(r.query);
+    else if (r.name === 'sciagi') html = App.viewCheats(r.query);
+    else if (r.name === 'producenci') html = App.viewProducers();
+    else if (r.name === 'producent') html = App.viewProducer(r.params[0]);
+    else if (r.name === 'ulubione') html = App.viewFavs();
+    else if (r.name === 'ustawienia') html = App.viewSettings();
+    else if (r.name === 'sprawdz') html = App.viewValidate();
+    else html = App.viewHome();
+  } catch (err) {
+    console.error(err);
+    html = '<div class="empty">Błąd widoku: ' + esc(err.message) + '</div>';
+  }
+  $('body').toggleClass('route-home', r.name === 'home');
+  $('#view').html('<div class="view-body">' + html + '</div>' + App.footer);
+  App.renderSidebar();
+  App.hideTip();
+  if (keepScroll) window.scrollTo(0, y);
+  else if (r.name === 'icd' && r.query.kod) {
+    var $row = $('.icd-row[data-kod="' + $.escapeSelector(r.query.kod) + '"]');
+    if ($row.length) {
+      $row[0].scrollIntoView({ block: 'center' });
+      $row.addClass('flash');
+    }
+  } else if ((r.name === 'k' && r.query.tab === 'sciagi' || r.name === 'sciagi') && r.query.sciaga) {
+    var $sc = $('#sciaga-' + $.escapeSelector(r.query.sciaga));
+    if ($sc.length) {
+      $sc[0].scrollIntoView({ block: 'start' });
+      $sc.addClass('flash');
+    }
+  } else if (r.name === 'k' && r.params[2]) {
+    var $c = $('#s-' + $.escapeSelector(r.params[2]));
+    if ($c.length) {
+      $c[0].scrollIntoView({ block: 'start' });
+      $c.addClass('flash');
+    }
+  } else window.scrollTo(0, 0);
+  if (r.name === 'home' && !keepScroll && !window.matchMedia('(pointer: coarse)').matches) $('#home-search').trigger('focus');
+  $('body').removeClass('nav-open');
+};
+App.setQuery = function (q) {
+  var r = App.route, base = '#/' + [r.name].concat(r.params).map(encodeURIComponent).join('/');
+  var qs = Object.keys(q).filter(function (k) { return q[k] !== '' && q[k] !== undefined && q[k] !== null; })
+    .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&');
+  history.replaceState(null, '', base + (qs ? '?' + qs : ''));
+  App.render(true);
+};
+
+/* ---------- pasek boczny ---------- */
+App.renderSidebar = function () {
+  var r = App.route, activeKat = r.name === 'k' ? r.params[0] : null, activeG = r.params[1];
+  function link(href, label, active, count) {
+    return '<a class="nav-link' + (active ? ' active' : '') + (count === 0 ? ' is-empty' : '') + '" href="' + href + '">' + label + (count !== undefined ? '<span class="count">' + count + '</span>' : '') + '</a>';
+  }
+  // szybki dostęp: trzy małe kafelki, pod nimi Refundacja jako szeroki kafelek
+  function tile(href, ico, label, active, count) {
+    return '<a class="nav-tile' + (active ? ' active' : '') + '" href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' +
+      icn(ico) + '<span>' + label + '</span>' + (count ? '<span class="count">' + count + '</span>' : '') + '</a>';
+  }
+  function sub(label) { return '<span class="nav-sub-txt">' + label + '</span>'; }
+  var onRef = r.name === 'refundacja', onComb = r.name === 'polaczenia';
+  var nCheats = DB.kategorie.reduce(function (n, k) { return n + ((DB.kat[k.id] || {}).sciagi || []).length; }, (DB.ogolne.sciagi || []).length);
+  var h = '<div class="nav-tiles">' +
+      tile('#/', 'home', 'Start', r.name === 'home') +
+      tile('#/icd', 'icd', 'ICD-10', r.name === 'icd') +
+      tile('#/ulubione', 'star', 'Ulubione', r.name === 'ulubione', DB.favs().length) +
+    '</div>' +
+    '<a class="nav-lead' + (onRef ? ' active' : '') + '" href="#/refundacja"' + (onRef ? ' aria-current="page"' : '') + '>' +
+      '<span class="nav-lead-ico">' + icn('refund') + '</span><span class="nav-lead-txt">Refundacja<small>wg rozpoznania</small></span>' + icn('chevron') + '</a>' +
+    '<a class="nav-lead' + (onComb ? ' active' : '') + '" href="#/polaczenia"' + (onComb ? ' aria-current="page"' : '') + '>' +
+      '<span class="nav-lead-ico">' + icn('combo') + '</span><span class="nav-lead-txt">Leki złożone<small>wg składników</small></span>' + icn('chevron') + '</a>' +    '<div class="nav-section">Leki</div>';
+  var nByKat = {};
+  DB.leki.forEach(function (e) { nByKat[e.kat.id] = (nByKat[e.kat.id] || 0) + 1; });
+  var pending = App.editing ? [] : DB.kategorie.filter(function (k) { return !nByKat[k.id]; });
+  DB.kategorie.forEach(function (k) {
+    if (pending.indexOf(k) >= 0) return;
+    var d = DB.kat[k.id] || { grupy: [] };
+    var n = nByKat[k.id] || 0;
+    var nSciag = (d.sciagi || []).length;
+    h += link('#/k/' + k.id, esc(k.nazwa) + (nSciag ? ' <span class="nav-badge" data-kat="' + k.id + '" title="Kliknij, aby otworzyć ściągi tej kategorii" aria-label="Ściągi">' + icn('doc') + '</span>' : ''),
+      activeKat === k.id && !activeG, n);
+    if (activeKat === k.id && d.grupy.length) {
+      h += '<div class="nav-sub">';
+      var mono = d.grupy.filter(function (g) { return g.typ !== 'zlozone'; });
+      var comb = d.grupy.filter(function (g) { return g.typ === 'zlozone'; });
+      mono.forEach(function (g) {
+        h += link('#/k/' + k.id + '/' + g.id, sub(g.skrot !== g.nazwa ? '<b>' + esc(g.skrot) + '</b> <span class="skrot">' + esc(g.nazwa) + '</span>' : '<b>' + esc(g.nazwa) + '</b>'), activeG === g.id);
+      });
+      if (comb.length) {
+        h += '<div class="nav-section" style="margin-left:4px">Preparaty złożone</div>';
+        comb.forEach(function (g) { h += link('#/k/' + k.id + '/' + g.id, sub('<b>' + esc(g.skrot) + '</b>'), activeG === g.id); });
+      }
+      h += '</div>';
+    }
+  });
+  // puste kategorie zebrane pod jedną zwiniętą pozycją (rozwinięta, gdy jedna z nich jest otwarta)
+  if (pending.length) {
+    var openPending = pending.some(function (k) { return k.id === activeKat; });
+    h += '<details class="nav-pending"' + (openPending ? ' open' : '') + '><summary class="nav-link is-empty">' + icn('chevron') +
+      'W przygotowaniu<span class="count">' + pending.length + '</span></summary><div class="nav-sub">' +
+      pending.map(function (k) { return link('#/k/' + k.id, sub(esc(k.nazwa)), activeKat === k.id); }).join('') + '</div></details>';
+  }
+  h += '<div class="nav-section">Baza</div>' +
+    (nCheats ? link('#/sciagi', icn('doc') + 'Ściągi', r.name === 'sciagi', nCheats) : '') +
+    link('#/producenci', icn('factory') + 'Producenci', r.name === 'producenci' || r.name === 'producent', DB.producenci.length) +
+    link('#/ustawienia', icn('sliders') + 'Ustawienia', r.name === 'ustawienia') +
+    link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz');
+  App.navFlyHide();
+  $('#sidebar').html(h);
+};
+
+/* ucięta nazwa w .nav-sub: kopia wiersza w warstwie nad stroną, wysunięta poza krawędź paska */
+App.navFlyShow = function (a) {
+  App.navFlyHide();
+  var txt = a.querySelector('.nav-sub-txt');
+  if (!txt || txt.scrollWidth <= txt.clientWidth) return;
+  var r = a.getBoundingClientRect();
+  App.$navFly = $('<div class="nav-fly" aria-hidden="true"></div>').toggleClass('active', $(a).hasClass('active'))
+    .html('<span class="nav-fly-txt">' + txt.innerHTML + '</span>').appendTo('body')
+    .css({ left: r.left - 1, top: r.top - 1, minWidth: r.width + 2, height: r.height + 2, maxWidth: window.innerWidth - r.left - 12 });
+};
+App.navFlyHide = function () { if (App.$navFly) { App.$navFly.remove(); App.$navFly = null; } };
+
+/* wskazówka skrótu w polu wyszukiwania (tylko z klawiaturą, znika po kliknięciu w pole) */
+App.kbdHint = function () {
+  return '<span class="kbd-hint" aria-hidden="true"><span class="kbd">/</span><span class="kbd">' + MOD_KEY + ' + K</span></span>';
+};
+
+/* ---------- widoki ---------- */
+App.viewHome = function () {
+  var h = '<div class="home">' +
+    '<svg class="home-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">' +
+      '<circle cx="10" cy="10" r="7.25" stroke-width="2"/>' +
+      '<path d="M15.4 15.4 21 21" stroke-width="2.75" stroke-linecap="round"/>' +
+      '<g transform="rotate(-45 10 10)">' +
+        '<path d="M10 8.25H7.75a1.75 1.75 0 0 0 0 3.5H10Z" fill="currentColor" stroke="none"/>' +
+        '<rect x="6" y="8.25" width="8" height="3.5" rx="1.75" stroke-width="1.5"/>' +
+      '</g></svg>' +
+    '<h1 class="home-title">Farmakoskop</h1>';
+  // 1. duże pole wyszukiwania na środku
+  h += '<div class="home-search"><label for="home-search" class="sr-only">Szukaj w bazie</label>' +
+    '<span class="hs-ico">' + icn('search') + '</span>' +
+    '<input id="home-search" class="js-search" data-results="#home-search-results" type="search" placeholder="Szukaj leku, kodu ICD-10, substancji, producenta, wskazania, ściągi…" autocomplete="off" spellcheck="false">' +
+    App.kbdHint() + '<div id="home-search-results" class="search-results" hidden></div></div>' +
+    '<div class="home-stats">W bazie: ' + plural(DB.leki.length, 'lek') + ' · ' + plural(DB.subst.length, 'substancja') + ' · ' + plural(DB.producenci.length, 'producent') + '</div>';
+  // 2. ostatnio otwierane (localStorage); pusta historia = sama wyszukiwarka
+  var recent = DB.recent();
+  App.recentRes = recent;
+  if (recent.length) {
+    h += '<nav class="recent" aria-label="Ostatnio otwierane"><div class="recent-head"><span class="recent-label">Ostatnio otwierane</span>' +
+      '<button type="button" class="recent-clear" id="recent-clear">Wyczyść</button></div><div class="recent-list">' +
+      recent.map(function (it, i) {
+        return '<button type="button" class="recent-item" data-ri="' + i + '"' + (it.sub ? ' title="' + esc(it.sub) + '"' : '') + '>' +
+          '<span class="ri-type">' + esc(it.type) + '</span><span class="ri-label">' + esc(it.label) + '</span></button>';
+      }).join('') + '</div></nav>';
+  }
+  h += '</div>';
+  // 3. kategorie – tylko na telefonie, gdzie pasek boczny jest schowany w menu
+  var nByKat = {};
+  DB.leki.forEach(function (e) { nByKat[e.kat.id] = (nByKat[e.kat.id] || 0) + 1; });
+  var shown = App.editing ? DB.kategorie : DB.kategorie.filter(function (k) { return nByKat[k.id]; });
+  h += '<div class="home-cats"><div class="section-title"><h2>Kategorie</h2><span class="line"></span></div><ul class="cat-list">' +
+    shown.map(function (k) {
+      var n = nByKat[k.id] || 0;
+      return '<li><a class="cat-row' + (n ? '' : ' is-empty') + '" href="#/k/' + k.id + '"><span class="nm">' + esc(k.nazwa) + '</span>' +
+        '<span class="n">' + (n || '—') + '</span></a></li>';
+    }).join('') + '</ul></div>';
+  return h;
+};
+
+App.viewCategory = function (katId, q) {
+  var k = DB.kategorie.find(function (x) { return x.id === katId; });
+  if (!k) return '<div class="empty">Nie ma takiej kategorii.</div>';
+  var d = DB.kat[k.id] || { grupy: [], sciagi: [] };
+  var tab = q.tab || 'grupy';
+  var h = '<div class="crumbs"><a href="#/">Start</a></div><div class="page-head"><div class="grow"><h1>' + esc(k.nazwa) + '</h1>' +
+    '<div class="sub">' + plural(d.grupy.length, 'grupa') + ' · ' + plural(DB.leki.filter(function (e) { return e.kat === k; }).length, 'lek') + '</div></div>' +
+    '<button class="btn edit-only" data-act="add-grupa" data-kat="' + k.id + '">+ Grupa</button></div>';
+  h += '<div class="tabs"><div class="tab' + (tab === 'grupy' ? ' active' : '') + '" data-tab="grupy">Grupy leków</div>' +
+    ((d.sciagi || []).length ? '<div class="tab' + (tab === 'sciagi' ? ' active' : '') + '" data-tab="sciagi">Ściągi (' + d.sciagi.length + ')</div>' : '') + '</div>';
+  if (tab === 'sciagi') {
+    // rozwinięte ściągi pamiętamy per kategoria; jedyna ściąga w kategorii jest rozwinięta od razu
+    var list = d.sciagi || [], saved = load(CHEAT_KEY, {})[k.id];
+    var isOpen = function (c, i) { return saved ? saved.indexOf(c.tytul) >= 0 || q.sciaga === String(i) : list.length === 1 || q.sciaga === String(i); };
+    var allOpen = list.every(isOpen);
+    return h + (list.length > 1 ? '<div class="cheat-bar"><button class="btn btn-sm" data-act="cheat-all">' + (allOpen ? 'Zwiń wszystkie' : 'Rozwiń wszystkie') + '</button></div>' : '') +
+      '<div class="cheat-list" data-kat="' + k.id + '">' + list.map(function (c, i) { return R.cheat(c, i, isOpen(c, i)); }).join('') + '</div>';
+  }
+  if (!d.grupy.length) return h + '<div class="empty">Ta kategoria jest jeszcze pusta. Włącz tryb Edycji, aby dodać grupę.</div>';
+  // dwie kolumny: monoterapia zawsze po lewej, preparaty złożone zawsze po prawej (także gdy ich brak)
+  function counts(g) {
+    var n = DB.leki.filter(function (e) { return e.g === g; });
+    return n.filter(function (e) { return DB.isRefunded(e.l); }).length + '/' + n.length;
+  }
+  function substLinks(g) {
+    return g.substancje.map(function (s) { return '<a href="#/k/' + k.id + '/' + g.id + '/' + s.id + '">' + esc(s.nazwa) + '</a>'; }).join('');
+  }
+  var mono = d.grupy.filter(function (g) { return g.typ !== 'zlozone'; });
+  var comb = d.grupy.filter(function (g) { return g.typ === 'zlozone'; });
+  var left = mono.length ? mono.map(function (g) {
+    return '<section class="card mono-card"><div class="mono-head"><a href="#/k/' + k.id + '/' + g.id + '"><h3>' + esc(g.nazwa) + '</h3></a>' +
+      '<span class="mono-meta"' + tipAttr('Leki z refundacją / wszystkie leki w grupie') + '>' + (g.skrot !== g.nazwa ? esc(g.skrot) + ' · ' : '') + counts(g) + ' z refundacją</span></div>' +
+      '<div class="mono-subst">' + substLinks(g) + '</div></section>';
+  }).join('') : '<div class="cat-none">Brak leków w monoterapii w bazie.</div>';
+  var right = comb.length ? '<ul class="card comb-list">' + comb.map(function (g) {
+    return '<li><a class="comb-head" href="#/k/' + k.id + '/' + g.id + '"><b>' + esc(g.skrot) + '</b><span class="comb-n"' + tipAttr('Leki z refundacją / wszystkie leki w grupie') + '>' + counts(g) + '</span></a>' +
+      '<div class="comb-subst">' + substLinks(g) + '</div></li>';
+  }).join('') + '</ul>' : '<div class="cat-none">Brak preparatów złożonych w bazie.</div>';
+  h += '<div class="cat-cols">' +
+    '<div class="cat-mono"><h2 class="cat-h2">' + (k.id === 'szczepionki' ? 'Grupy' : 'Monoterapia') + '</h2>' + left + '</div>' +
+    '<aside class="cat-comb"><h2 class="cat-h2">Preparaty złożone</h2>' + right + '</aside></div>';
+  return h;
+};
+
+App.viewGroup = function (katId, gid, sid, q) {
+  var k = DB.kategorie.find(function (x) { return x.id === katId; });
+  var g = k && DB.groupOf(katId, gid);
+  if (!g) return '<div class="empty">Nie ma takiej grupy.</div>';
+  var hlNr = q.wsk ? parseInt(q.wsk, 10) : null;
+  var tab = q.tab || 'leki';
+  var f = App.filters;
+  var anyPartial = DB.leki.some(function (e) { return e.g === g && DB.seniorInfo(e.l).typ === 'partial'; });
+  var h = '<div class="crumbs"><a href="#/">Start</a> › <a href="#/k/' + k.id + '">' + esc(k.nazwa) + '</a></div>' +
+    '<div class="page-head"><div class="grow"><h1>' + esc(g.nazwa) + (g.skrot !== g.nazwa ? ' <span class="muted">(' + esc(g.skrot) + ')</span>' : '') + '</h1>' +
+    '<div class="sub">' + substCount(g) + ' · ' + plural(DB.leki.filter(function (e) { return e.g === g; }).length, 'lek') + '</div></div>' +
+    '<button class="btn edit-only" data-act="edit-grupa">' + icn('edit') + 'Grupa</button><button class="btn edit-only" data-act="add-subst">+ Substancja</button></div>';
+  h += '<div class="tabs"><div class="tab' + (tab === 'leki' ? ' active' : '') + '" data-tab="leki">Leki</div>' +
+    '<div class="tab' + (tab === 'matryca' ? ' active' : '') + '" data-tab="matryca">Matryca refundacji</div></div>';
+  if (anyPartial) h += '<div class="banner"><b>⚠ S tylko w wybranych wskazaniach</b><span>Część leków w tej grupie ma <span class="badge s-part">S*</span> – bezpłatnie dla 65+ tylko w niektórych wskazaniach. Najedź na S*, aby zobaczyć szczegóły.</span></div>';
+  if (hlNr) {
+    var w = DB.wskOf(g, hlNr);
+    h += '<div class="banner info"><b>Podświetlone wskazanie (' + hlNr + ')</b><span>' + esc(w ? w.etykieta : '') + ' – leki bez refundacji w tym wskazaniu są przygaszone.</span>' +
+      '<button class="btn btn-sm" style="margin-left:auto" data-act="clear-wsk">Wyczyść</button></div>';
+  }
+  h += R.filters(f, { noKidney: g.typ === 'szczepionki' });
+  var main;
+  if (tab === 'matryca') main = R.matrix(k, g, f);
+  else {
+    main = g.substancje.map(function (s) { return R.substCard(k, g, s, f, hlNr); }).join('');
+    if (!main.trim()) main = '<div class="empty">Brak leków spełniających filtry.</div>';
+  }
+  return h + '<div class="group-layout" data-kat="' + k.id + '" data-g="' + g.id + '"><div>' + main + '</div>' + R.wskPanel(k, g, hlNr) + '</div>' +
+    '<div style="margin-top:16px">' + R.tierLegend() + '</div>';
+};
+
+App.viewByTag = function (q) {
+  var sel = (q.tagi || '').split(',').filter(Boolean);
+  var onlyS = q.s === '1';
+  var counts = DB.tagCounts();
+  var tags = DB.allTags().filter(function (t) { return counts[t]; });
+  var h = '<div class="page-head"><div class="grow"><h1>Refundacja wg rozpoznania</h1><div class="sub">Wybierz jedno lub kilka rozpoznań. Wyniki obejmują wszystkie kategorie i są posortowane wg preferencji producenta.</div></div></div>';
+  h += '<div class="tag-picker">' + tags.map(function (t) {
+    return '<span class="chip click' + (sel.indexOf(t) >= 0 ? ' on' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + ' <span class="muted">' + counts[t] + '</span></span>';
+  }).join('') + '</div>';
+  h += '<div class="filters"><label><input type="checkbox" id="only-s"' + (onlyS ? ' checked' : '') + '> Tylko z S (pacjent 65+)</label>' +
+    '<label><input type="checkbox" data-f="hideAvoid"' + (App.filters.hideAvoid ? ' checked' : '') + '> Ukryj unikane</label>' +
+    (sel.length ? '<button class="btn btn-sm" data-act="clear-tags">Wyczyść wybór</button>' : '') + '</div>';
+  if (!sel.length) return h + '<div class="empty">Wybierz rozpoznanie powyżej, np. <b>HF</b>, <b>AF</b>, <b>Cukrzyca</b>.</div>';
+  var any = false;
+  DB.kategorie.forEach(function (k) {
+    ((DB.kat[k.id] || {}).grupy || []).forEach(function (g) {
+      var ws = (g.wskazania || []).filter(function (w) { return (w.tagi || []).some(function (t) { return sel.indexOf(t) >= 0; }); });
+      if (!ws.length) return;
+      var nrs = ws.map(function (w) { return w.nr; });
+      var entries = DB.leki.filter(function (e) {
+        if (e.g !== g) return false;
+        if (App.filters.hideAvoid && DB.tierOfProducer(e.l.producent).unikany) return false;
+        return nrs.some(function (n) { return DB.levelFor(e.l, n) && (!onlyS || DB.seniorFor(e.l, n)); });
+      });
+      if (!entries.length) return;
+      any = true;
+      entries = DB.sortLeki(entries, 'pref');
+      h += '<div class="card result-group"><div class="head"><div class="grow"><div class="crumbs" style="margin:0">' + esc(k.nazwa) + '</div>' +
+        '<h3><a href="#/k/' + k.id + '/' + g.id + '">' + esc(g.nazwa) + '</a></h3></div>' +
+        '<div class="chips" style="margin:0">' + ws.map(function (w) { return R.wskChip(k, g, w.nr, false); }).join('') + '</div></div>' +
+        '<div class="table-wrap" style="border:0;border-radius:0"><table class="tbl matrix"><thead><tr><th class="sticky">Lek</th><th>Substancja</th><th>Producent</th>' +
+        ws.map(function (w) { return '<th class="wcol"' + tipAttr(R.wskTip(g, w)) + '>(' + w.nr + ') ' + esc(w.etykieta) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        entries.map(function (e) {
+          var t = DB.tierOfProducer(e.l.producent);
+          return '<tr class="' + DB.tierClass(t) + '" data-uid="' + esc(e.uid) + '" style="cursor:pointer"><td class="sticky"><b>' + esc(e.l.nazwa) + '</b>' + (e.l.wariant ? ' <span class="muted small">' + esc(e.l.wariant) + '</span>' : '') + '</td>' +
+            '<td class="small">' + esc(e.s.nazwa) + '</td><td class="small nowrap">' + R.prod(e.l.producent, true) + '</td>' +
+            ws.map(function (w) {
+              var lv = DB.levelFor(e.l, w.nr);
+              if (!lv) return '<td class="cell muted">·</td>';
+              return '<td class="cell">' + R.levelBadge(lv) + (DB.seniorFor(e.l, w.nr) ? ' <span class="badge s-full">S</span>' : (DB.seniorInfo(e.l).typ !== 'none' ? '<span class="no-s">bez S</span>' : '')) + '</td>';
+            }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></div>';
+    });
+  });
+  if (!any) h += '<div class="empty">Brak refundowanych leków dla wybranych rozpoznań' + (onlyS ? ' z S' : '') + '.</div>';
+  return h;
+};
+
+/* ---------- leki złożone wg składników ----------
+   Wpisy (substancje albo całe grupy, np. ACEI) trzymamy w adresie (#/polaczenia?s=amlodypina,g.leki-hipotensyjne.acei).
+   Dodawanie i usuwanie odświeża tylko chipy i wyniki, żeby pole wpisywania nie traciło fokusu. */
+App.comboSel = function () {
+  return uniq((App.route.query.s || '').split(',').filter(function (c) { return c && DB.tokenOf(c); }));
+};
+App.viewCombos = function () {
+  var sel = App.comboSel();
+  var h = '<div class="page-head"><div class="grow"><h1>Leki złożone</h1><div class="sub">Wpisz substancję lub grupę (np. <b>ACEI</b>) i zatwierdź Enterem, potem kolejną. ' +
+    'Lista pokazuje preparaty złożone zawierające wszystkie wybrane pozycje, a gdy takich nie ma – najlepsze zestawy.</div></div></div>';
+  h += '<div class="cb-search"><div class="cb-field" id="cb-field"><span class="hs-ico">' + icn('search') + '</span>' +
+    '<span id="cb-chips">' + App.comboChips(sel) + '</span>' +
+    '<input id="cb-input" type="text" placeholder="' + App.comboPlaceholder(sel) + '" autocomplete="off" spellcheck="false" aria-label="Dodaj substancję lub grupę" aria-autocomplete="list" aria-controls="cb-sugg">' +
+    '</div><div id="cb-sugg" class="search-results" role="listbox" hidden></div></div>';
+  h += R.filters(App.filters);
+  return h + '<div id="cb-results">' + App.comboResults(sel) + '</div>';
+};
+App.comboPlaceholder = function (sel) {
+  return sel.length ? 'Dodaj kolejną substancję lub grupę…' : 'Wpisz substancję lub grupę, np. ACEI, amlodypina, ezetymib…';
+};
+App.comboChips = function (sel) {
+  return sel.map(function (key) {
+    var t = DB.tokenOf(key), grp = t.typ === 'grupa';
+    return '<span class="chip on cb-chip' + (grp ? ' is-group' : '') + '" data-c="' + esc(key) + '"' + (grp ? ' title="Grupa: ' + esc(t.sub) + '"' : '') + '>' + esc(t.name) +
+      '<button type="button" data-act="cb-remove" aria-label="Usuń ' + esc(t.name) + '">' + icn('close') + '</button></span>';
+  }).join('');
+};
+/* nazwa połączenia z wyróżnionymi składnikami, które pokrywają wpisy */
+App.comboName = function (s, tokens) {
+  var parts = s.nazwa.split(/\s*\+\s*/);
+  if (parts.length !== s.sklad.length) return esc(s.nazwa);
+  var hit = function (c) { return tokens.some(function (t) { return t.slugs.indexOf(c) >= 0; }); };
+  return parts.map(function (p, i) { return hit(s.sklad[i]) ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join(' + ');
+};
+/* karta jednego połączenia z jego lekami; { html, n } – n = liczba pokazanych leków (0 = ukryte filtrami) */
+App.comboCard = function (se, tokens, extras) {
+  var f = App.filters;
+  var all = DB.leki.filter(function (e) { return e.s === se.s; });
+  var entries = DB.sortLeki(all.filter(function (e) { return R.passes(e, f); }), f.sort);
+  if (!entries.length) return { html: '', n: 0, all: all.length };
+  return { n: entries.length, all: all.length, html: '<section class="card subst-card cb-card"><div class="subst-head"><a class="subst-name" href="#/k/' + se.kat.id + '/' + se.g.id + '/' + se.s.id + '">' +
+    App.comboName(se.s, tokens) + '</a><span class="cb-where">' + esc(se.kat.nazwa) + ' · ' + esc(se.g.skrot || se.g.nazwa) + '</span>' +
+    (extras && extras.length ? '<span class="cb-extra"' + tipAttr('Ten preparat zawiera też substancje, których nie wybrano') + '>+ dodatkowo: ' + esc(extras.map(DB.skladName).join(', ')) + '</span>' : '') +
+    '<span class="right">' + R.kidney(se.s) + '</span></div>' +
+    '<div class="drug-list">' + R.drugHead(false) + entries.map(function (e) { return R.drugRow(e); }).join('') +
+    (entries.length < all.length ? '<div class="empty small">Ukryto ' + (all.length - entries.length) + ' z ' + all.length + ' (filtry)</div>' : '') + '</div></section>' };
+};
+/* wpis „osobno”: leki monoterapii tej substancji / grupy, zwinięte */
+App.comboSolo = function (t) {
+  var f = App.filters;
+  var all = DB.leki.filter(function (e) { return !(e.s.sklad && e.s.sklad.length) && e.kat.id !== 'szczepionki' && t.slugs.indexOf(e.s.id) >= 0; });
+  var entries = DB.sortLeki(all.filter(function (e) { return R.passes(e, f); }), f.sort);
+  return '<details class="cb-solo"><summary>' + icn('chevron') + '<span class="cb-tag">osobno</span><b>' + esc(t.name) + '</b>' +
+    '<span class="cb-where">' + esc(t.sub) + '</span><span class="comb-n">' + plural(entries.length, 'lek') + '</span>' +
+    (t.href ? '<a class="cb-open" href="' + t.href + '">otwórz ' + icn('arrow') + '</a>' : '') + '</summary>' +
+    '<div class="drug-list">' + (entries.length ? R.drugHead(false) + entries.map(function (e) { return R.drugRow(e, { showSubst: t.typ === 'grupa' }); }).join('') :
+      '<div class="empty small">Brak leków' + (all.length ? ' spełniających filtry' : ' w monoterapii w bazie') + '</div>') + '</div></details>';
+};
+App.comboSet = function (set, tokens, title) {
+  var formula = set.pieces.map(function (p) {
+    return p.kind ? tokens.filter(function (t, i) { return p.kind.mask & (1 << i); }).map(function (t) { return t.name; }).join(' + ') : tokens[p.solo].name;
+  });
+  var h = '<section class="cb-set' + (set.extra ? ' has-extra' : '') + '"><div class="cb-set-head"><h2>' + title + '</h2>' +
+    '<span class="cb-formula">' + formula.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i>+</i>') + '</span>' +
+    '<span class="comb-n">' + plural(set.n, 'preparat') + '</span></div>';
+  set.pieces.forEach(function (p, pi) {
+    if (!p.kind) { h += App.comboSolo(tokens[p.solo]); return; }
+    var cards = p.kind.items.slice().sort(function (a, b) { return a.se.s.nazwa.localeCompare(b.se.s.nazwa, 'pl'); })
+      .map(function (x) { return App.comboCard(x.se, tokens, x.m.extras); });
+    var shown = cards.filter(function (c) { return c.n; });
+    h += '<div class="cb-piece"><div class="cb-piece-head"><span class="cb-tag">' + (shown.length > 1 ? 'do wyboru' : 'połączenie') + '</span><b>' + esc(formula[pi]) + '</b>' +
+      '<span class="comb-n">' + plural(p.kind.items.length, 'polaczenie') + '</span></div>' +
+      (shown.length ? shown.map(function (c) { return c.html; }).join('') : '<div class="empty small">Wszystkie leki tego połączenia ukryte przez filtry.</div>') + '</div>';
+  });
+  return h + '</section>';
+};
+App.comboResults = function (sel) {
+  if (!sel.length) return '<div class="empty">Zacznij wpisywać nazwę substancji lub grupy, np. <b>amlodypina</b> albo <b>ACEI</b>, i zatwierdź Enterem.</div>';
+  var tokens = sel.map(DB.tokenOf);
+  var plan = DB.comboPlan(tokens);
+  var clear = '<button class="btn btn-sm" data-act="cb-clear">Wyczyść wybór</button>';
+  if (plan.exact) {
+    var hidden = 0, nLek = 0;
+    var cards = plan.exact.sort(function (a, b) {
+      return a.s.sklad.length - b.s.sklad.length || a.s.nazwa.localeCompare(b.s.nazwa, 'pl');
+    }).map(function (se) {
+      var c = App.comboCard(se, tokens);
+      if (!c.n && c.all) hidden++;
+      nLek += c.n;
+      return c.html;
+    }).join('');
+    var shown = plan.exact.length - hidden;
+    return '<div class="cb-summary">' + (shown ? plural(shown, 'polaczenie') + ' · ' + plural(nLek, 'lek') : 'Brak leków') +
+      (hidden ? ' <span class="muted">(' + hidden + ' ukryte przez filtry)</span>' : '') + clear + '</div>' + cards;
+  }
+  if (plan.none) {
+    return '<div class="cb-summary">Brak preparatów złożonych' + clear + '</div>' +
+      '<div class="banner"><b>Brak połączeń</b><span>Żaden preparat złożony nie łączy co najmniej dwóch z wybranych pozycji – każdą trzeba podać osobno.</span></div>' +
+      tokens.map(App.comboSolo).join('');
+  }
+  var h = '<div class="cb-summary">Brak jednego preparatu ze wszystkimi pozycjami – najlepsze zestawy' + clear + '</div>';
+  h += plan.best.map(function (s, i) { return App.comboSet(s, tokens, plan.best.length > 1 ? 'Najlepszy zestaw ' + (i + 1) : 'Najlepszy zestaw'); }).join('');
+  if (plan.rest.length) {
+    var rest = plan.rest.slice(0, 10);
+    h += '<details class="cb-more"><summary>' + icn('chevron') + 'Pokaż inne zestawy (' + plan.rest.length + ')</summary>' +
+      rest.map(function (s, i) { return App.comboSet(s, tokens, 'Zestaw ' + (plan.best.length + i + 1) + (s.extra ? ' <span class="cb-extra">z dodatkowymi substancjami</span>' : '')); }).join('') +
+      (plan.rest.length > rest.length ? '<div class="empty small">Pokazano 10 z ' + plan.rest.length + '.</div>' : '') + '</details>';
+  }
+  return h;
+};
+App.comboApply = function (sel) {
+  App.route.query = sel.length ? { s: sel.join(',') } : {};
+  history.replaceState(null, '', '#/polaczenia' + (sel.length ? '?s=' + sel.map(encodeURIComponent).join(',') : ''));
+  $('#cb-chips').html(App.comboChips(sel));
+  $('#cb-results').html(App.comboResults(sel));
+  $('#cb-input').val('').attr('placeholder', App.comboPlaceholder(sel)).trigger('focus');
+  App.comboSuggest();
+};
+/* podpowiedzi: substancje i grupy; bez już wybranych i nakładających się z nimi (np. peryndopryl, gdy wybrano ACEI) */
+App.comboSuggest = function () {
+  var $in = $('#cb-input'), q = norm($in.val().trim());
+  var selT = App.comboSel().map(DB.tokenOf);
+  var list = DB.comboTokens().filter(function (t) {
+    if (selT.some(function (s) { return DB.tokensOverlap(s, t); })) return false;
+    return q ? t.search.indexOf(q) >= 0 : t.n > 0;
+  });
+  list.sort(function (a, b) {
+    var pa = q && norm(a.name).indexOf(q) === 0 ? 0 : 1, pb = q && norm(b.name).indexOf(q) === 0 ? 0 : 1;
+    return pa - pb || (a.typ === 'grupa' ? 0 : 1) - (b.typ === 'grupa' ? 0 : 1) || a.name.localeCompare(b.name, 'pl');
+  });
+  list = list.slice(0, 60);
+  App.cbList = list;
+  App.cbSel = 0;
+  var $s = $('#cb-sugg');
+  if (!list.length && !q) { $s.prop('hidden', true); return; }
+  $s.html(list.length ? list.map(function (t, i) {
+    return '<div class="sr-item' + (i === 0 ? ' active' : '') + '" role="option" data-i="' + i + '"><span class="sr-type">' + (t.typ === 'grupa' ? 'Grupa' : 'Substancja') + '</span>' +
+      '<span class="sr-main"><span class="sr-label">' + esc(t.name) + '</span><span class="sr-sub">' + esc(t.sub) + '</span></span>' +
+      '<span class="comb-n">' + (t.n ? plural(t.n, 'polaczenie') : 'brak połączeń') + '</span></div>';
+  }).join('') : '<div class="sr-empty">' + App.comboNoHit(q, selT, $in.val()) + '</div>').prop('hidden', false).each(window.fitList);
+};
+/* pusta lista podpowiedzi: brak w bazie czy już objęte wybraną grupą / substancją */
+App.comboNoHit = function (q, selT, raw) {
+  var hit = DB.comboTokens().find(function (t) { return t.search.indexOf(q) >= 0; });
+  var owner = hit && selT.find(function (s) { return DB.tokensOverlap(s, hit); });
+  if (owner) return esc(hit.name) + ' – już objęte wybraną pozycją <b>' + esc(owner.name) + '</b>';
+  return 'Brak substancji ani grupy „' + esc(raw) + '”';
+};
+App.comboPick = function (i) {
+  var t = (App.cbList || [])[i];
+  if (t) App.comboApply(App.comboSel().concat(t.key));
+};
+
+/* ściąga kodów ICD-10: klik w kod kopiuje go do schowka */
+App.viewIcd = function (q) {
+  var grupy = DB.icd.grupy || [];
+  var n = 0;
+  grupy.forEach(function (g) { n += (g.kody || []).length; });
+  var counts = DB.tagCounts();
+  var h = '<div class="page-head"><div class="grow"><h1>Kody ICD-10</h1><div class="sub">' + plural(n, 'kod') + ' · kliknij kod, aby go skopiować</div></div>' +
+    '<button class="btn edit-only" data-act="icd-grupa-add">+ Grupa</button></div>';
+  if (!n && !App.editing) return h + '<div class="empty">Brak pliku <code>data/icd10.json</code> albo jest pusty.</div>';
+  h += '<div class="icd-filter"><span class="hs-ico">' + icn('search') + '</span>' +
+    '<input id="icd-filter" type="search" placeholder="Filtruj po kodzie lub nazwie, np. N39 albo rwa" autocomplete="off" spellcheck="false" aria-label="Filtruj kody ICD-10"></div>';
+  function section(g) {
+    return '<section class="card icd-group" data-g="' + esc(g.id) + '"><div class="icd-head"><h2>' + esc(g.nazwa) + '</h2>' +
+      '<button class="btn btn-sm edit-only" data-act="icd-grupa-edit" aria-label="Edytuj grupę">' + icn('edit') + '</button>' +
+      '<button class="btn btn-sm edit-only" data-act="icd-add">+ kod</button></div><ul>' + (g.kody || []).map(function (c) {
+      var tags = (c.tagi || []).filter(function (t) { return counts[t]; });
+      return '<li class="icd-row" data-kod="' + esc(c.kod) + '" data-key="' + esc(norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.tagi || []).join(' '))) + '">' +
+        '<button class="icd-code" data-act="icd-copy" data-kod="' + esc(c.kod) + '" title="Kopiuj kod ' + esc(c.kod) + '">' + esc(c.kod) + icn('copy') + '</button>' +
+        '<div class="icd-txt"><span class="icd-name">' + esc(c.nazwa) + '</span>' +
+        (c.notatka ? '<span class="icd-note">' + esc(c.notatka) + '</span>' : '') +
+        (tags.length ? '<span class="icd-tags">' + tags.map(function (t) {
+          return '<a class="chip" href="#/refundacja?tagi=' + encodeURIComponent(t) + '" title="Refundacja wg rozpoznania: ' + esc(t) + '">' + esc(t) + ' ' + icn('arrow') + '</a>';
+        }).join('') + '</span>' : '') + '</div>' +
+        '<button class="btn btn-sm edit-only icd-edit" data-act="icd-edit" aria-label="Edytuj kod ' + esc(c.kod) + '">' + icn('edit') + '</button></li>';
+    }).join('') + '</ul></section>';
+  }
+  // dwie kolumny o podobnej wysokości: grupy zostają w kolejności, szukamy najlepszego punktu podziału
+  var total = 0, acc = 0, cut = grupy.length, best = Infinity;
+  grupy.forEach(function (g) { total += (g.kody || []).length + 2; });
+  grupy.forEach(function (g, i) {
+    acc += (g.kody || []).length + 2;
+    var diff = Math.abs(total - 2 * acc);
+    if (diff < best) { best = diff; cut = i + 1; }
+  });
+  h += '<div class="icd-groups"><div class="icd-col">' + grupy.slice(0, cut).map(section).join('') + '</div>' +
+    '<div class="icd-col">' + grupy.slice(cut).map(section).join('') + '</div></div>' +
+    '<div class="empty icd-none" hidden>Brak kodów pasujących do filtra.</div>';
+  return h;
+};
+App.copyText = function (txt) {
+  // zapasowo: stara metoda przez ukryte pole tekstowe
+  function legacy() {
+    var $t = $('<textarea readonly>').val(txt).css({ position: 'fixed', top: 0, opacity: 0 }).appendTo('body');
+    $t[0].select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    $t.remove();
+    return ok;
+  }
+  var d = $.Deferred();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(d.resolve, function () { if (legacy()) d.resolve(); else d.reject(); });
+  } else if (legacy()) d.resolve(); else d.reject();
+  return d.promise();
+};
+App.copyIcd = function (kod) {
+  App.copyText(kod).then(function () { App.toast('Skopiowano kod ' + kod); },
+    function () { App.toast('Nie udało się skopiować – zaznacz kod ręcznie'); });
+};
+
+/* spis wszystkich ściąg, pogrupowany wg kategorii; ściągi rozwijane na miejscu.
+   Stan rozwinięcia jest wspólny z zakładką „Ściągi” kategorii (CHEAT_KEY). */
+App.viewCheats = function (q) {
+  q = q || {};
+  // sekcje: ściągi ogólne (bez kategorii leków) na końcu, po kategoriach
+  var secs = DB.kategorie.map(function (k) {
+    return { id: k.id, nazwa: k.nazwa, href: '#/k/' + k.id + '?tab=sciagi', list: (DB.kat[k.id] || {}).sciagi || [] };
+  }).concat([{ id: OGOLNE_ID, nazwa: 'Ogólne', href: '', list: DB.ogolne.sciagi || [] }])
+    .filter(function (s) { return s.list.length; });
+  var n = secs.reduce(function (s, x) { return s + x.list.length; }, 0);
+  var h = '<div class="crumbs"><a href="#/">Start</a></div><div class="page-head"><div class="grow"><h1>Ściągi</h1>' +
+    '<div class="sub">' + plural(n, 'sciaga') + ' w ' + (secs.length === 1 ? '1 sekcji' : plural(secs.length, 'sekcja')) +
+    ' · zobacz też <a href="#/icd">ściągę kodów ICD-10</a></div></div></div>';
+  if (!n) return h + '<div class="empty">Brak ściąg w bazie.</div>';
+  var saved = load(CHEAT_KEY, {}), allOpen = true;
+  var body = secs.map(function (s) {
+    var open = saved[s.id] || [];
+    return '<div class="section-title"><h2>' + (s.href ? '<a href="' + s.href + '">' + esc(s.nazwa) + '</a>' : esc(s.nazwa)) + '</h2><span class="line"></span></div>' +
+      '<div class="cheat-list" data-kat="' + s.id + '">' + s.list.map(function (c, i) {
+        var isOpen = open.indexOf(c.tytul) >= 0 || q.sciaga === s.id + '-' + i;
+        if (!isOpen) allOpen = false;
+        // id ściągi musi być unikalny na stronie z wieloma sekcjami
+        return R.cheat(c, i, isOpen).replace('id="sciaga-' + i + '"', 'id="sciaga-' + s.id + '-' + i + '"');
+      }).join('') + '</div>';
+  }).join('');
+  return h + '<div class="cheat-bar"><button class="btn btn-sm" data-act="cheat-all">' + (allOpen ? 'Zwiń wszystkie' : 'Rozwiń wszystkie') + '</button></div>' + body;
+};
+
+App.viewProducers = function () {
+  var list = DB.producenci.slice().sort(function (a, b) {
+    var ta = DB.tierOfCountry(a.kraj), tb = DB.tierOfCountry(b.kraj);
+    return ta.poziom - tb.poziom || a.nazwa.localeCompare(b.nazwa, 'pl');
+  });
+  var h = '<div class="page-head"><div class="grow"><h1>Producenci</h1><div class="sub">Posortowani wg preferencji kraju.</div></div>' +
+    '<button class="btn edit-only" data-act="add-prod">+ Producent</button></div>' + R.tierLegend() +
+    '<div class="table-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Poziom</th><th>Producent</th><th>Kraj</th><th>Leki</th><th class="edit-only"></th></tr></thead><tbody>';
+  list.forEach(function (p) {
+    var c = DB.country(p.kraj), t = DB.tierOfCountry(p.kraj);
+    var n = DB.leki.filter(function (e) { return e.l.producent === p.id; }).length;
+    h += '<tr><td>' + R.tierBadge(t) + '</td><td><a href="#/producent/' + p.id + '"><b>' + esc(p.nazwa) + '</b></a></td>' +
+      '<td class="nowrap">' + DB.flag(p.kraj) + esc(c.nazwa) + (c.ue ? ' <span class="ue-tag">UE</span>' : '') + '</td><td>' + n + '</td>' +
+      '<td class="edit-only"><button class="btn btn-sm" data-act="edit-prod" data-pid="' + p.id + '" aria-label="Edytuj producenta">' + icn('edit') + '</button></td></tr>';
+  });
+  return h + '</tbody></table></div>';
+};
+
+App.viewProducer = function (pid) {
+  var p = DB.prodById[pid];
+  if (!p) return '<div class="empty">Nie ma takiego producenta.</div>';
+  var c = DB.country(p.kraj), t = DB.tierOfCountry(p.kraj);
+  var entries = DB.leki.filter(function (e) { return e.l.producent === pid; });
+  var h = '<div class="crumbs"><a href="#/producenci">Producenci</a></div><div class="page-head"><div class="grow"><h1>' + esc(p.nazwa) + '</h1>' +
+    '<div class="sub">' + DB.flag(p.kraj) + esc(c.nazwa) + (c.ue ? ' (UE)' : '') + ' · ' + R.tierBadge(t) + ' ' + esc(t.unikany ? 'kraj unikany' : t.nazwa || '') + ' · ' + plural(entries.length, 'lek') + '</div></div>' +
+    '<button class="btn edit-only" data-act="edit-prod" data-pid="' + p.id + '">' + icn('edit') + 'Edytuj</button></div>';
+  DB.kategorie.forEach(function (k) {
+    var es = entries.filter(function (e) { return e.kat === k; });
+    if (!es.length) return;
+    h += '<div class="section-title"><h3>' + esc(k.nazwa) + '</h3><span class="line"></span></div><div class="card drug-list" style="border-top:0">' +
+      R.drugHead(R.isVaccList(es)) + es.map(function (e) { return R.drugRow(e, { showSubst: true, vacc: R.isVaccList(es) }); }).join('') + '</div>';
+  });
+  if (!entries.length) h += '<div class="empty">Brak leków tego producenta.</div>';
+  return h;
+};
+
+App.viewFavs = function () {
+  var favs = DB.favs();
+  var entries = DB.leki.filter(function (e) { return favs.indexOf(DB.favKey(e)) >= 0; });
+  var h = '<div class="page-head"><div class="grow"><h1>Ulubione</h1><div class="sub">Zapisane w tej przeglądarce. Dodajesz je gwiazdką w szczegółach leku.</div></div></div>';
+  if (!entries.length) return h + '<div class="empty">Brak ulubionych.</div>';
+  return h + '<div class="card drug-list" style="border-top:0">' + R.drugHead(R.isVaccList(entries)) + DB.sortLeki(entries, App.filters.sort).map(function (e) { return R.drugRow(e, { showSubst: true, vacc: R.isVaccList(entries) }); }).join('') + '</div>';
+};
+
+App.viewSettings = function () {
+  var u = DB.ustawienia, tiers = u.poziomy || [];
+  var used = uniq(DB.producenci.map(function (p) { return p.kraj; }).filter(Boolean));
+  used.sort(function (a, b) {
+    var ta = DB.tierOfCountry(a), tb = DB.tierOfCountry(b);
+    return ta.poziom - tb.poziom || DB.country(a).nazwa.localeCompare(DB.country(b).nazwa, 'pl');
+  });
+  var h = '<div class="page-head"><div class="grow"><h1>Ustawienia</h1><div class="sub">Kolejność preferencji krajów producentów. Zmiany od razu wpływają na sortowanie i kolory; zapisz je eksportem <code>ustawienia.json</code>.</div></div></div>';
+  h += '<div class="card card-pad"><h3 style="margin-bottom:10px">Poziomy preferencji</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Poziom</th><th>Nazwa poziomu</th></tr></thead><tbody>' +
+    tiers.map(function (t, i) {
+      return '<tr><td>' + R.tierBadge({ poziom: t.id }) + '</td><td><input type="text" class="tier-name" data-i="' + i + '" value="' + esc(t.nazwa) + '" style="width:100%;font:inherit;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)"></td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    '<p class="small muted">Kraje UE bez osobnego przypisania trafiają do poziomu z regułą „cała UE”, a pozostałe kraje – do poziomu z regułą „pozostałe”.</p></div>';
+  h += '<div class="card card-pad" style="margin-top:14px"><h3 style="margin-bottom:10px">Kraje producentów w bazie</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Kraj</th><th>Producenci</th><th>Poziom</th></tr></thead><tbody>' +
+    used.map(function (code) {
+      var c = DB.country(code), t = DB.tierOfCountry(code);
+      var n = DB.producenci.filter(function (p) { return p.kraj === code; }).map(function (p) { return p.nazwa; });
+      return '<tr><td class="nowrap">' + DB.flag(code) + esc(c.nazwa) + (c.ue ? ' <span class="ue-tag">UE</span>' : '') + '</td><td class="small">' + esc(n.join(', ')) + '</td>' +
+        '<td><select class="tier-sel" data-code="' + code + '">' + tiers.map(function (x) {
+          return '<option value="' + x.id + '"' + (!t.unikany && t.poziom === x.id ? ' selected' : '') + '>' + x.id + ' · ' + esc(x.nazwa) + '</option>';
+        }).join('') + '<option value="X"' + (t.unikany ? ' selected' : '') + '>⊘ unikany</option></select></td></tr>';
+    }).join('') + '</tbody></table></div></div>';
+  h += '<div class="card card-pad" style="margin-top:14px"><h3 style="margin-bottom:6px">Tagi rozpoznań</h3><div class="small muted" style="margin-bottom:8px">Lista podpowiadana przy edycji wskazań. Tagi używane w danych są dodawane automatycznie.</div>' +
+    '<div class="chips">' + DB.allTags().map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
+    '<div style="margin-top:10px;display:flex;gap:6px"><input type="text" id="new-tag" placeholder="Nowy tag, np. POChP" style="font:inherit;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)"><button class="btn" data-act="add-tag">Dodaj tag</button></div></div>';
+  return h;
+};
+App.setCountryTier = function (code, val) {
+  var u = DB.ustawienia;
+  u.unikane = (u.unikane || []).filter(function (c) { return c !== code; });
+  u.poziomy.forEach(function (t) { t.kraje = t.kraje.filter(function (c) { return c !== code; }); });
+  if (val === 'X') u.unikane.push(code);
+  else {
+    var target = u.poziomy.find(function (t) { return String(t.id) === String(val); });
+    // jeśli domyślna reguła (@UE/@INNE) i tak daje ten poziom – nie dopisuj jawnie
+    if (DB.tierOfCountry(code).poziom !== target.id) target.kraje.push(code);
+  }
+  DB.markDirty('ustawienia.json');
+};
+
+App.viewValidate = function () {
+  var issues = DB.validate();
+  var lv = { err: 'Błąd', warn: 'Uwaga', info: 'Info' };
+  var h = '<div class="page-head"><div class="grow"><h1>Sprawdź bazę</h1><div class="sub">' +
+    issues.filter(function (i) { return i.lvl === 'err'; }).length + ' błędów · ' + issues.filter(function (i) { return i.lvl === 'warn'; }).length + ' uwag · ' +
+    issues.filter(function (i) { return i.lvl === 'info'; }).length + ' informacji</div></div></div>';
+  if (!issues.length) return h + '<div class="empty">Baza jest spójna. ✓</div>';
+  ['err', 'warn', 'info'].forEach(function (l) {
+    var list = issues.filter(function (i) { return i.lvl === l; });
+    if (!list.length) return;
+    h += '<div class="section-title"><h3>' + lv[l] + ' (' + list.length + ')</h3><span class="line"></span></div><div class="card card-pad"><ul class="issues">' +
+      list.map(function (i) { return '<li class="lvl-' + l + '"><a href="' + i.href + '">' + esc(i.where) + '</a> – ' + esc(i.msg) + '</li>'; }).join('') + '</ul></div>';
+  });
+  return h;
+};
+
+/* ---------- szuflada i modal ---------- */
+App.openDrawer = function (uid) {
+  var e = DB.lekByUid[uid];
+  if (!e) return;
+  App.drawerUid = uid;
+  DB.addRecent({ uid: uid });
+  $('#drawer').html(R.drugDetail(e)).prop('hidden', false).scrollTop(0);
+  $('#backdrop').prop('hidden', false);
+};
+App.closeDrawer = function () {
+  App.drawerUid = null;
+  $('#drawer').prop('hidden', true);
+  if ($('#modal').prop('hidden')) $('#backdrop').prop('hidden', true);
+};
+App.openModal = function (html, cls) {
+  $('#modal .modal-box').attr('class', 'modal-box ' + (cls || '')).html(html);
+  $('#modal').prop('hidden', false).scrollTop(0);
+};
+App.closeModal = function () { App.closeSubModal(); $('#modal').prop('hidden', true).find('.modal-box').empty(); };
+/* drugi poziom: mały formularz nad otwartym modalem (np. nowy producent z formularza leku) */
+App.openSubModal = function (html, cls) {
+  $('#modal-sub .modal-box').attr('class', 'modal-box ' + (cls || '')).html(html);
+  $('#modal-sub').toggleClass('sub-wide', cls === 'wide').prop('hidden', false).scrollTop(0);
+};
+App.closeSubModal = function () { $('#modal-sub').prop('hidden', true).find('.modal-box').empty(); };
+
+/* ---------- dymki ---------- */
+App.showTip = function (el) {
+  var html = $(el).attr('data-tip');
+  if (!html) return;
+  var $t = $('#tip').html(html).prop('hidden', false);
+  var r = el.getBoundingClientRect(), tw = $t.outerWidth(), th = $t.outerHeight();
+  var left = Math.min(Math.max(8, r.left), window.innerWidth - tw - 8);
+  var top = r.bottom + 6;
+  if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 6);
+  $t.css({ left: left, top: top });
+  App.tipEl = el;
+};
+App.hideTip = function () { $('#tip').prop('hidden', true); App.tipEl = null; };
+
+/* ---------- wyszukiwarka ---------- */
+App.searchSel = 0;
+App.resultsOf = function ($in) { return $($in.data('results')); };
+App.renderSearch = function ($in) {
+  $in = $in && $in.jquery ? $in : $(this);
+  var q = $in.val();
+  var $r = App.resultsOf($in);
+  if (!q.trim()) { $r.prop('hidden', true); return; }
+  var res = DB.search(q, 40);
+  App.searchRes = res;
+  App.searchSel = 0;
+  $r.html(res.length ? res.map(function (it, i) {
+    return '<div class="sr-item' + (i === 0 ? ' active' : '') + '" data-i="' + i + '"><span class="sr-type">' + esc(it.type) + '</span>' +
+      '<span class="sr-main"><span class="sr-label">' + esc(it.label) + '</span>' + (it.sub ? '<span class="sr-sub">' + (it.kraj ? DB.flag(it.kraj) : '') + esc(it.sub) + '</span>' : '') + '</span>' +
+      R.searchBadges(it) + '</div>';
+  }).join('') : '<div class="sr-empty">Brak wyników dla „' + esc(q) + '”</div>').prop('hidden', false).each(window.fitList);
+};
+App.pickSearch = function (i, $in) {
+  var it = (App.searchRes || [])[i];
+  if (!it) return;
+  $('.search-results').prop('hidden', true);
+  App.hideTip();
+  if ($in) $in.blur();
+  App.openItem(it);
+};
+/* otwarcie pozycji z wyszukiwarki lub z „Ostatnio otwierane” */
+App.openItem = function (it) {
+  if (it.icd) App.copyIcd(it.icd);
+  if (it.uid) App.openDrawer(it.uid);
+  else { DB.addRecent(it); location.hash = it.href; }
+};
+
+/* ---------- eksport ---------- */
+App.updateDirty = function () {
+  var n = DB.dirtyFiles().length;
+  $('#dirty-count').text(n);
+  $('#btn-export').prop('hidden', !n && !App.editing);
+};
+
+/* ---------- zdarzenia ---------- */
+$(function () {
+  // motyw
+  var theme = load(THEME_KEY, null);
+  if (theme) document.documentElement.setAttribute('data-theme', theme);
+  $('#btn-theme').on('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    store(THEME_KEY, next);
+  });
+  $('#btn-menu').on('click', function () { $('body').toggleClass('nav-open'); });
+  $('#search').after(App.kbdHint());
+  $('#btn-legend').on('click', function () { App.openModal(R.legendModal(), 'modal-legend'); });
+  $(document).on('focus', '.js-search', function () { $(this).attr('aria-keyshortcuts', '/ ' + (IS_MAC ? 'Meta' : 'Control') + '+K'); });
+
+  DB.load().then(function () {
+    App.render();
+    App.updateDirty();
+    if (DB.dirtyFiles().length) App.toast('Masz niewyeksportowane zmiany (' + plural(DB.dirtyFiles().length, 'plik') + ') – przycisk Eksport.');
+  }, function (err) {
+    var fileProto = location.protocol === 'file:';
+    var detail = err && err.file ? '<b>data/' + esc(err.file) + '</b>: ' + esc(err.msg) : esc(err && (err.message || err.statusText) || String(err));
+    if (err && err.stack) console.error(err);
+    $('#view').html('<div class="card card-pad"><h2>Nie udało się wczytać bazy</h2><p>' +
+      (fileProto ? 'Przeglądarka blokuje wczytywanie plików JSON, gdy strona jest otwarta bezpośrednio z dysku (file://). Uruchom lokalny serwer, np. w terminalu w katalogu projektu: <code>python3 -m http.server 8000</code> i otwórz <code>http://localhost:8000</code> (albo użyj „Go Live” w VS Code).'
+        : 'Szczegóły: ' + detail) + '</p></div>');
+  });
+
+  $(window).on('hashchange', function () { App.closeDrawer(); App.closeModal(); App.render(); });
+  $(document).on('db:changed', function () {
+    App.updateDirty();
+    App.render(true);
+    if (App.drawerUid) {
+      if (DB.lekByUid[App.drawerUid]) App.openDrawer(App.drawerUid); else App.closeDrawer();
+    }
+  });
+
+  // edycja
+  $('#btn-edit').on('click', function () {
+    App.editing = !App.editing;
+    $('body').toggleClass('editing', App.editing);
+    App.updateDirty();
+    App.render(true);
+    App.toast(App.editing ? 'Tryb edycji włączony – pojawiły się przyciski edycji i +' : 'Tryb edycji wyłączony');
+  });
+  $('#btn-export').on('click', function () { Editor.exportDialog(); });
+
+  // wyszukiwarka
+  $(document).on('input', '.js-search', function () { App.renderSearch($(this)); })
+    .on('focus', '.js-search', function () { if (this.value) App.renderSearch($(this)); })
+    .on('keydown', '.js-search', function (ev) {
+      var $in = $(this), $items = App.resultsOf($in).find('.sr-item');
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        if (!$items.length) return;
+        App.searchSel = (App.searchSel + (ev.key === 'ArrowDown' ? 1 : -1) + $items.length) % $items.length;
+        $items.removeClass('active').eq(App.searchSel).addClass('active')[0].scrollIntoView({ block: 'nearest' });
+      } else if (ev.key === 'Enter') { ev.preventDefault(); App.pickSearch(App.searchSel, $in); }
+      else if (ev.key === 'Escape') { App.resultsOf($in).prop('hidden', true); this.blur(); }
+    })
+    .on('blur', '.js-search', function () { var $r = App.resultsOf($(this)); setTimeout(function () { $r.prop('hidden', true); }, 150); })
+    .on('mousedown', '.search-results .sr-item', function (ev) {
+      ev.preventDefault();
+      App.pickSearch(+$(this).data('i'), $(this).closest('.search, .home-search').find('.js-search'));
+    });
+  // strona startowa: ostatnio otwierane
+  $(document).on('click', '.recent-item', function () {
+    var it = (App.recentRes || [])[+$(this).data('ri')];
+    if (it) App.openItem(it);
+  }).on('click', '#recent-clear', function () {
+    DB.clearRecent();
+    App.render(true);
+    $('#home-search').trigger('focus');
+  });
+  $(document).on('keydown', function (ev) {
+    var tag = (ev.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if ((ev.key === '/' && !typing) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) {
+      ev.preventDefault(); $($('body').hasClass('route-home') ? '#home-search' : '#search').focus().select();
+    } else if (ev.key === 'Escape') {
+      if (!$('#modal-sub').prop('hidden')) App.closeSubModal();
+      else if (!$('#modal').prop('hidden')) App.closeModal();
+      else if (!$('#drawer').prop('hidden')) App.closeDrawer();
+      App.hideTip();
+    }
+  });
+
+  // dymki: najechanie (mysz) lub dotknięcie
+  $(document).on('mouseenter', '[data-tip]', function (ev) {
+    if (ev.originalEvent && ev.originalEvent.pointerType === 'touch') return;
+    App.showTip(this);
+  }).on('mouseleave', '[data-tip]', function () {
+    var el = this;
+    setTimeout(function () { if (App.tipEl === el && !$('#tip').is(':hover')) App.hideTip(); }, 120);
+  });
+  $('#tip').on('mouseleave', App.hideTip);
+
+  // ucięte nazwy grup w pasku bocznym
+  $(document).on('mouseenter focusin', '.nav-sub .nav-link', function () { App.navFlyShow(this); })
+    .on('mouseleave focusout', '.nav-sub .nav-link', App.navFlyHide);
+  $('#sidebar').on('scroll', App.navFlyHide);
+  $(window).on('resize', App.navFlyHide);
+  $(document).on('touchstart', function (ev) {
+    var el = $(ev.target).closest('[data-tip]')[0];
+    if (!el && !$(ev.target).closest('#tip').length) App.hideTip();
+  });
+
+  // filtry
+  $(document).on('change', '[data-f]', function () {
+    var k = $(this).data('f');
+    App.filters[k] = this.type === 'checkbox' ? this.checked : $(this).val();
+    store(FILTER_KEY, App.filters);
+    App.render(true);
+  });
+
+  // zakładki
+  $(document).on('click', '.tab[data-tab]', function () {
+    var q = $.extend({}, App.route.query, { tab: $(this).data('tab') });
+    App.setQuery(q);
+  });
+
+  // kliknięcia w widoku
+  $(document).on('click', '.wsk[data-nr], .rf-n[data-nr]', function (ev) {
+    ev.stopPropagation();
+    var k = DB.kategorie.find(function (x) { return x.id === $(ev.currentTarget).data('kat'); });
+    var g = DB.groupOf($(this).data('kat'), $(this).data('g'));
+    App.hideTip();
+    if (k && g) App.openModal(R.wskModal(k, g, +$(this).data('nr')));
+  });
+  $(document).on('click', '.wsk-item', function (ev) {
+    if ($(ev.target).closest('button, a').length) return;
+    var nr = +$(this).data('nr');
+    var q = $.extend({}, App.route.query);
+    q.wsk = String(App.route.query.wsk) === String(nr) ? '' : nr;
+    App.setQuery(q);
+  });
+  $(document).on('click', '[data-act="wsk-toggle"]', function (ev) {
+    if ($(ev.target).closest('button').length || !$('.wsk-toggle').is(':visible')) return;
+    App.wskOpen = !$('#wsk-panel').hasClass('open');
+    $('#wsk-panel').toggleClass('open', App.wskOpen).find('.wsk-toggle').text(App.wskOpen ? 'zwiń ▴' : 'pokaż ▾');
+  });
+  // ściągi: rozwijanie/zwijanie zapisuje stan kategorii („toggle” nie bubbluje – nasłuch w fazie capture)
+  document.addEventListener('toggle', function (ev) {
+    var $list = $(ev.target).closest('.cheat-list');
+    if (!$(ev.target).is('.cheat-card') || !$list.length) return;
+    var all = load(CHEAT_KEY, {}), $cards = $list.children('.cheat-card');
+    all[$list.data('kat')] = $cards.filter('[open]').map(function () { return $(this).attr('data-tytul'); }).get();
+    store(CHEAT_KEY, all);
+    // w spisie (#/sciagi) list jest kilka – przycisk patrzy na wszystkie
+    $('[data-act="cheat-all"]').text($('.cheat-list .cheat-card').not('[open]').length ? 'Rozwiń wszystkie' : 'Zwiń wszystkie');
+  }, true);
+  $(document).on('click', '[data-act="cheat-all"]', function () {
+    var $cards = $('.cheat-list .cheat-card');
+    $cards.prop('open', $cards.not('[open]').length > 0);
+  });
+  // znacznik „ściągi” w menu otwiera od razu zakładkę ze ściągami
+  $(document).on('click', '.nav-badge', function (ev) {
+    ev.preventDefault();
+    location.hash = '#/k/' + $(this).data('kat') + '?tab=sciagi';
+  });
+  $(document).on('click', '[data-act="clear-wsk"]', function () {
+    App.setQuery($.extend({}, App.route.query, { wsk: '' }));
+  });
+  $(document).on('click', '[data-act="wsk-open"]', function (ev) {
+    ev.stopPropagation();
+    var katId = $(this).data('kat') || App.route.params[0], gid = $(this).data('g') || App.route.params[1];
+    var k = DB.kategorie.find(function (x) { return x.id === katId; }), g = DB.groupOf(katId, gid);
+    if (k && g) App.openModal(R.wskModal(k, g, +$(this).data('nr')));
+  });
+  $(document).on('click', '.drug, .matrix tr[data-uid], .alt[data-uid]', function (ev) {
+    if ($(ev.target).closest('a, button, .wsk, .rf, .rf-n, .s-badge, .info-dot').length) return;
+    if ($(this).closest('#modal').length) App.closeModal();
+    App.openDrawer($(this).data('uid'));
+  });
+  $(document).on('click', '[data-act="close-drawer"]', App.closeDrawer);
+  $('#backdrop').on('click', function () { App.closeDrawer(); App.closeModal(); });
+  $(document).on('click', '#modal', function (ev) { if (ev.target === this) App.closeModal(); });
+  $(document).on('click', '#modal-sub', function (ev) { if (ev.target === this) App.closeSubModal(); });
+  $(document).on('click', '[data-act="close-modal"]', function () {
+    if ($(this).closest('#modal-sub').length) App.closeSubModal(); else App.closeModal();
+  });
+  $(document).on('click', '[data-act="ck-reset"]', function () { $('#modal .checklist input').prop('checked', false).closest('li').removeClass('done'); });
+  $(document).on('change', '.checklist input', function () { $(this).closest('li').toggleClass('done', this.checked); });
+  $(document).on('click', '[data-act="fav"]', function () {
+    var e = DB.lekByUid[$(this).data('uid')];
+    var on = DB.toggleFav(e);
+    App.toast(on ? 'Dodano do ulubionych' : 'Usunięto z ulubionych');
+    App.openDrawer(e.uid);
+    App.render(true);
+  });
+
+  // kody ICD-10
+  $(document).on('click', '[data-act="icd-copy"]', function () { App.copyIcd(String($(this).data('kod'))); });
+  $(document).on('input', '#icd-filter', function () {
+    var terms = norm(this.value).split(/\s+/).filter(Boolean);
+    $('.icd-row').each(function () {
+      var key = $(this).data('key');
+      $(this).prop('hidden', !terms.every(function (t) { return key.indexOf(t) >= 0; }));
+    });
+    $('.icd-group').each(function () { $(this).prop('hidden', !$(this).find('.icd-row:not([hidden])').length); });
+    $('.icd-none').prop('hidden', !!$('.icd-row:not([hidden])').length);
+  });
+
+  // refundacja wg rozpoznania
+  $(document).on('click', '.tag-picker .chip', function () {
+    var t = $(this).data('tag'), sel = (App.route.query.tagi || '').split(',').filter(Boolean);
+    var i = sel.indexOf(t);
+    if (i >= 0) sel.splice(i, 1); else sel.push(t);
+    App.setQuery($.extend({}, App.route.query, { tagi: sel.join(',') }));
+  });
+  $(document).on('change', '#only-s', function () { App.setQuery($.extend({}, App.route.query, { s: this.checked ? '1' : '' })); });
+  $(document).on('click', '[data-act="clear-tags"]', function () { App.setQuery({}); });
+
+  // leki złożone wg składników
+  $(document).on('input focus', '#cb-input', App.comboSuggest)
+    .on('keydown', '#cb-input', function (ev) {
+      var $items = $('#cb-sugg .sr-item');
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        if ($('#cb-sugg').prop('hidden')) { App.comboSuggest(); return; }
+        if (!$items.length) return;
+        App.cbSel = (App.cbSel + (ev.key === 'ArrowDown' ? 1 : -1) + $items.length) % $items.length;
+        $items.removeClass('active').eq(App.cbSel).addClass('active')[0].scrollIntoView({ block: 'nearest' });
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (this.value.trim() && $items.length) App.comboPick(App.cbSel);
+      } else if (ev.key === 'Backspace' && !this.value) {
+        var sel = App.comboSel();
+        if (sel.length) { sel.pop(); App.comboApply(sel); }
+      } else if (ev.key === 'Escape') { $('#cb-sugg').prop('hidden', true); }
+    })
+    .on('blur', '#cb-input', function () { setTimeout(function () { $('#cb-sugg').prop('hidden', true); }, 150); })
+    .on('mousedown', '#cb-sugg .sr-item', function (ev) { ev.preventDefault(); App.comboPick(+$(this).data('i')); })
+    .on('click', '#cb-field', function (ev) { if (!$(ev.target).closest('button').length) $('#cb-input').trigger('focus'); })
+    .on('click', '[data-act="cb-remove"]', function () {
+      var c = $(this).closest('.cb-chip').data('c');
+      App.comboApply(App.comboSel().filter(function (x) { return x !== c; }));
+    })
+    .on('click', '[data-act="cb-clear"]', function () { App.comboApply([]); });
+
+  // ustawienia
+  $(document).on('change', '.tier-sel', function () { App.setCountryTier($(this).data('code'), $(this).val()); App.toast('Zapisano w szkicu – wyeksportuj ustawienia.json'); });
+  $(document).on('change', '.tier-name', function () { DB.ustawienia.poziomy[+$(this).data('i')].nazwa = this.value; DB.markDirty('ustawienia.json'); });
+  $(document).on('click', '[data-act="add-tag"]', function () {
+    var t = $('#new-tag').val().trim();
+    if (!t) return;
+    DB.ustawienia.tagi = DB.ustawienia.tagi || [];
+    if (DB.ustawienia.tagi.indexOf(t) < 0) DB.ustawienia.tagi.push(t);
+    DB.markDirty('ustawienia.json');
+  });
+});

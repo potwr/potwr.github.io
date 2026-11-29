@@ -1,0 +1,3580 @@
+{
+  "id": "leki-hipotensyjne",
+  "nazwa": "Hipotensyjne",
+  "skrot": "NT",
+  "grupy": [
+    {
+      "id": "ccb",
+      "nazwa": "Blokery kanału wapniowego",
+      "skrot": "CCB",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL (NT)",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT)",
+          "tagi": [
+            "NT"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "amlodypina",
+          "nazwa": "Amlodypina",
+          "dawkowanie": "2,5 – 10 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Adipine",
+              "producent": "bausch",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 14
+              }
+            },
+            {
+              "nazwa": "Agen",
+              "producent": "zentiva",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Amlopin",
+              "producent": "sandoz",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 19
+              }
+            },
+            {
+              "nazwa": "Amlozek",
+              "producent": "adamed",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 20
+              }
+            },
+            {
+              "nazwa": "ApoAmlo",
+              "producent": "aurovitas",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 11
+              }
+            },
+            {
+              "nazwa": "Cardilopin",
+              "producent": "proterapia",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "lacydypina",
+          "nazwa": "Lacydypina",
+          "dawkowanie": "4 – 6 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Ostrożnie w PChN przy dawce 20 mg.\nNie stosować przy eGFR <30 ml/min, w tym przy dializoterapii"
+          },
+          "leki": [
+            {
+              "nazwa": "Lacipil",
+              "producent": "gsk",
+              "dawki": [
+                "2 mg",
+                "4 mg",
+                "6 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Lacydyna",
+              "producent": "holsten",
+              "dawki": [
+                "2 mg",
+                "4 mg",
+                "6 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 21
+              }
+            },
+            {
+              "nazwa": "Lapixen",
+              "producent": "biofarm",
+              "dawki": [
+                "2 mg",
+                "4 mg",
+                "6 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 24
+              }
+            }
+          ]
+        },
+        {
+          "id": "lerkanidypina",
+          "nazwa": "Lerkanidypina",
+          "dawkowanie": "10 – 20 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Lapress",
+              "producent": "s-lab",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 22,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Lecalpin",
+              "producent": "actavis",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 22,
+                "max": 40
+              }
+            },
+            {
+              "nazwa": "Lerakta",
+              "producent": "polpharma",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 24,
+                "max": 40
+              }
+            },
+            {
+              "nazwa": "Lercan",
+              "producent": "recordati",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Primacor",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 44
+              }
+            }
+          ]
+        },
+        {
+          "id": "nitrendypina",
+          "nazwa": "Nitrendypina",
+          "dawkowanie": "10 – 20 mg 1 × dz. (maks. 20 mg 2 × dz.)",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Nitrendypina EGIS",
+              "producent": "egis",
+              "dawki": [
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "werapamil",
+          "nazwa": "Werapamil",
+          "dawkowanie": "40 – 120 mg\n3 – 4 × dz.",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zachować ostrożność"
+          },
+          "leki": [
+            {
+              "nazwa": "Isoptin",
+              "producent": "viatris",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 20
+            },
+            {
+              "nazwa": "Staveran",
+              "producent": "polpharma",
+              "dawki": [
+                "40 mg",
+                "80 mg",
+                "120 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 4,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "werapamil-sr",
+          "nazwa": "Werapamil SR",
+          "dawkowanie": "120 – 240 mg\n1 – 2 × dz.",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zachować ostrożność"
+          },
+          "leki": [
+            {
+              "nazwa": "Isoptin SR",
+              "producent": "viatris",
+              "dawki": [
+                "120 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 31
+            },
+            {
+              "nazwa": "Isoptin SR-E 240",
+              "producent": "viatris",
+              "dawki": [
+                "240 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diuretyki",
+      "nazwa": "Diuretyki",
+      "skrot": "Diuretyki",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL (NT)",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT)",
+          "tagi": [
+            "NT"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "NT (dodatkowo); HF NYHA III–IV",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT jako lek dodatkowy; HF NYHA III-IV)",
+          "tagi": [
+            "NT",
+            "HF"
+          ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "Wszystkie z ChPL (NT, HF)",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT, HF)",
+          "tagi": [
+            "NT",
+            "HF"
+          ]
+        },
+        {
+          "nr": 4,
+          "etykieta": "Niewydolność serca",
+          "tekst": "Niewydolność mięśnia sercowego",
+          "tagi": [
+            "HF"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "hydrochlorotiazyd",
+          "nazwa": "Hydrochlorotiazyd",
+          "dawkowanie": "12,5–50 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "P/wskazane przy eGFR <=30 ml/min; kontrola potasu przy PChN"
+          },
+          "leki": [
+            {
+              "nazwa": "Hydrochlorothiazide",
+              "producent": "aurovitas",
+              "dawki": [
+                "12,5 mg",
+                "25 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            },
+            {
+              "nazwa": "Hydrochlorothiazidum",
+              "producent": "polpharma",
+              "dawki": [
+                "12,5 mg",
+                "25 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 36
+            }
+          ]
+        },
+        {
+          "id": "indapamid",
+          "nazwa": "Indapamid",
+          "dawkowanie": "2,5 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "P/wskazane przy eGFR <30 ml/min"
+          },
+          "leki": [
+            {
+              "nazwa": "Indapen",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 10
+            },
+            {
+              "nazwa": "Indapres",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "2,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            }
+          ]
+        },
+        {
+          "id": "indapamid-sr",
+          "nazwa": "Indapamid SR",
+          "dawkowanie": "1,5 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "P/wskazane przy eGFR <30 ml/min"
+          },
+          "leki": [
+            {
+              "nazwa": "Diuresin SR",
+              "producent": "polfarmex",
+              "dawki": [
+                "1,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Indapamide SR Genoptim",
+              "producent": "synoptis",
+              "dawki": [
+                "1,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8
+            },
+            {
+              "nazwa": "Indapen SR",
+              "producent": "polpharma",
+              "dawki": [
+                "1,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Indix SR",
+              "producent": "teva",
+              "dawki": [
+                "1,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8
+            },
+            {
+              "nazwa": "Tertensif SR",
+              "producent": "servier",
+              "dawki": [
+                "1,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 14
+            }
+          ]
+        },
+        {
+          "id": "spironolakton",
+          "nazwa": "Spironolakton",
+          "dawkowanie": "25–50 mg 1–2 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "P/wskazane przy eGFR <30 ml/min"
+          },
+          "leki": [
+            {
+              "nazwa": "Finospir",
+              "producent": "orion",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 23
+              }
+            },
+            {
+              "nazwa": "Spironol",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            }
+          ]
+        },
+        {
+          "id": "furosemid",
+          "nazwa": "Furosemid",
+          "dawkowanie": "20–40 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Bezmocz lub niewydolność nerek przebiegająca z bezmoczem, nie reagujące na furosemid"
+          },
+          "leki": [
+            {
+              "nazwa": "Furosemid Medreg",
+              "producent": "medreg",
+              "dawki": [
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 10
+            },
+            {
+              "nazwa": "Furosemidum Aurovitas",
+              "producent": "aurovitas",
+              "dawki": [
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 9
+            },
+            {
+              "nazwa": "Furosemidum Polfarmex",
+              "producent": "polfarmex",
+              "dawki": [
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 10
+            },
+            {
+              "nazwa": "Furosemidum Polpharma",
+              "producent": "polpharma",
+              "dawki": [
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 10
+            }
+          ]
+        },
+        {
+          "id": "torasemid",
+          "nazwa": "Torasemid",
+          "dawkowanie": "2,5–10 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Zaburzenia czynności nerek z bezmoczem"
+          },
+          "leki": [
+            {
+              "nazwa": "Diured",
+              "producent": "biofarm",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Diuver",
+              "producent": "teva",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Toramide",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Torsemed",
+              "producent": "sandoz",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Trifas",
+              "producent": "menarini",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acei",
+      "nazwa": "Inhibitory konwertazy angiotensyny",
+      "skrot": "ACEI",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL (NT)",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT)",
+          "tagi": [
+            "NT"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "ramipryl",
+          "nazwa": "Ramipryl",
+          "dawkowanie": "2,5 – 5 mg 1 × dz. (maks. 10 mg)",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 30-60: maks. 5 mg/d\neGFR 10-30: dawka pocz. 1,25 mg, maks. 5 mg/d\nHemodialliza: 1,25 - 5,0 mg, podawane kilka godzin po dializie"
+          },
+          "leki": [
+            {
+              "nazwa": "Ampril",
+              "producent": "krka",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 18
+              }
+            },
+            {
+              "nazwa": "Ramipril Aurovitas",
+              "producent": "aurovitas",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 21
+              }
+            },
+            {
+              "nazwa": "Axtil",
+              "producent": "adamed",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 22
+              }
+            },
+            {
+              "nazwa": "Piramil",
+              "producent": "sandoz",
+              "dawki": [
+                "1,25 mg",
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 7,
+                "max": 20
+              }
+            },
+            {
+              "nazwa": "Polpril",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 22
+              }
+            },
+            {
+              "nazwa": "Tritace",
+              "producent": "sanofi",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 21
+              }
+            },
+            {
+              "nazwa": "Vivace",
+              "producent": "actavis",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 22
+              }
+            }
+          ]
+        },
+        {
+          "id": "peryndopryl",
+          "nazwa": "Peryndopryl",
+          "dawkowanie": "4(5) – 8(10) mg 1 × dz.\nu starszych od 2 mg",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Maks. dawki:\neGFR 60-90: 4 mg\neGFR 30-60: 2 mg\neGFR 15-30: 2 mg co drugi dzień\nDializowani, eGFR <15: 2 mg w dzien hemodializy"
+          },
+          "leki": [
+            {
+              "nazwa": "Perindopril Teva",
+              "producent": "teva",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 18,
+                "max": 29
+              }
+            },
+            {
+              "nazwa": "Prenessa",
+              "producent": "krka",
+              "dawki": [
+                "4 mg",
+                "8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 25
+              }
+            },
+            {
+              "nazwa": "Prestarium",
+              "producent": "servier",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "enalapryl",
+          "nazwa": "Enalapryl",
+          "dawkowanie": "5 – 20 mg 1–2 × dz.",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Modyfikacja dawki początkowej:\neGFR 30-80: 5-10 mg\neGFR 10-30: 2,5 mg\neGFR <10: 2,5 mg w dniach dializy"
+          },
+          "leki": [
+            {
+              "nazwa": "Enarenal",
+              "producent": "polpharma",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 13
+              }
+            }
+          ]
+        },
+        {
+          "id": "cilazapryl",
+          "nazwa": "Cilazapryl",
+          "dawkowanie": "2,5 – 5 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR >40: 1-5 mg\neGFR 10-40: 0,5-2,5 mg\neGFR <10: Niezalecane"
+          },
+          "leki": [
+            {
+              "nazwa": "Cilan",
+              "producent": "polfarmex",
+              "dawki": [
+                "1 mg",
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 27
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arb",
+      "nazwa": "Antagoniści receptora angiotensyny II (sartany)",
+      "skrot": "ARB",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL (NT)",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach (NT)",
+          "tagi": [
+            "NT"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "walsartan",
+          "nazwa": "Walsartan",
+          "dawkowanie": "80 – 320 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Bez modyfikacji przy eGFR >10"
+          },
+          "leki": [
+            {
+              "nazwa": "Valsacor",
+              "producent": "krka",
+              "dawki": [
+                "80 mg",
+                "160 mg",
+                "320 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 51
+              }
+            },
+            {
+              "nazwa": "Valzek",
+              "producent": "celon",
+              "dawki": [
+                "80 mg",
+                "160 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 25
+              }
+            },
+            {
+              "nazwa": "Avasart",
+              "producent": "polfarmex",
+              "dawki": [
+                "80 mg",
+                "160 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Vanatex",
+              "producent": "polpharma",
+              "dawki": [
+                "80 mg",
+                "160 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 27
+              }
+            }
+          ]
+        },
+        {
+          "id": "telmisartan",
+          "nazwa": "Telmisartan",
+          "dawkowanie": "40 – 80 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Bez modyfikacji. Przy ciężkiej niewydolności ostrożność"
+          },
+          "leki": [
+            {
+              "nazwa": "Polsart",
+              "producent": "polpharma",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 33
+              }
+            },
+            {
+              "nazwa": "Telmisartan Aurovitas",
+              "producent": "aurovitas",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 20
+            },
+            {
+              "nazwa": "Telmisartan Bluefish",
+              "producent": "bluefish",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 23
+              }
+            },
+            {
+              "nazwa": "Telmisartan EGIS",
+              "producent": "egis",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Telmix",
+              "producent": "biofarm",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Telmizek",
+              "producent": "adamed",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Tezeo",
+              "producent": "zentiva",
+              "dawki": [
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "losartan",
+          "nazwa": "Losartan",
+          "dawkowanie": "50 – 100 mg 1 × dz.\nlub w 2 dawkach podzielonych",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Bez dostosowania dawki początkowej"
+          },
+          "leki": [
+            {
+              "nazwa": "Lorista",
+              "producent": "krka",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Losacor",
+              "producent": "biofarm",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 16
+            },
+            {
+              "nazwa": "Losartan Genoptim",
+              "producent": "synoptis",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 7,
+                "max": 10
+              }
+            },
+            {
+              "nazwa": "Presartan",
+              "producent": "bausch",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Xartan",
+              "producent": "adamed",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 23
+            }
+          ]
+        },
+        {
+          "id": "kandesartan",
+          "nazwa": "Kandesartan",
+          "dawkowanie": "8 – 32 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Przy niewydolności nerek i dializie dawka pocz. 4 mg\nBrak danych dla eGFR <15"
+          },
+          "leki": [
+            {
+              "nazwa": "Candepres",
+              "producent": "sandoz",
+              "dawki": [
+                "8 mg",
+                "16 mg",
+                "32 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 44
+              }
+            },
+            {
+              "nazwa": "Carzap",
+              "producent": "zentiva",
+              "dawki": [
+                "8 mg",
+                "16 mg",
+                "32 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 49
+              }
+            },
+            {
+              "nazwa": "Kandesar",
+              "producent": "orion",
+              "dawki": [
+                "8 mg",
+                "16 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Karbis",
+              "producent": "krka",
+              "dawki": [
+                "8 mg",
+                "16 mg",
+                "32 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 49
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-bloker",
+      "nazwa": "β-adrenolityki",
+      "skrot": "β-blokery",
+      "aliasy": [
+        "BB",
+        "beta-bloker"
+      ],
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "NT, ChNS, stabilna HFrEF",
+          "tekst": "NT; choroba niedokrwienna serca; stabilna HFrEF",
+          "tagi": [
+            "NT",
+            "ChNS",
+            "HF"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "NT, stabilna ChW",
+          "tekst": "NT; przewlekła stabilna choroba wieńcowa",
+          "tagi": [
+            "NT",
+            "ChNS"
+          ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "NT, stabilna ChW, HF ≥70 l.",
+          "tekst": "NT; przewlekła stabilna choroba wieńcowa; HF jako uzupełnienie standardowej terapii u pacj. ≥70 l.",
+          "tagi": [
+            "NT",
+            "ChNS",
+            "HF"
+          ]
+        },
+        {
+          "nr": 4,
+          "etykieta": "HF NYHA II–IV",
+          "tekst": "udokumentowana HF NYHA II-IV",
+          "tagi": [
+            "HF"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "bisoprolol",
+          "nazwa": "Bisoprolol",
+          "dawkowanie": "2,5 – 10 mg 1 × dz. (maks. 20 mg/d)",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Bibloc",
+              "producent": "sandoz",
+              "dawki": [
+                "1,25 mg",
+                "2,5 mg",
+                "3,75 mg",
+                "5 mg",
+                "7,5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 15,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Bicardef",
+              "producent": "hasco",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Bisocard",
+              "producent": "pharmaswiss",
+              "dawki": [
+                "1,25 mg",
+                "2,5 mg",
+                "3,75 mg",
+                "5 mg",
+                "7,5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 37
+              }
+            },
+            {
+              "nazwa": "Bisoprolol VP",
+              "producent": "bausch",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Bisopromerck",
+              "producent": "merck",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 18,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Bisoratio",
+              "producent": "teva",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Blocard",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 15,
+                "max": 37
+              }
+            },
+            {
+              "nazwa": "Concor",
+              "producent": "merck",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 29,
+                "max": 47
+              }
+            },
+            {
+              "nazwa": "Concor Cor",
+              "producent": "merck",
+              "dawki": [
+                "1,25 mg",
+                "2,5 mg",
+                "3,75 mg",
+                "5 mg",
+                "7,5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 45
+              }
+            },
+            {
+              "nazwa": "Coronal",
+              "producent": "zentiva",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 7,
+                "max": 11
+              }
+            },
+            {
+              "nazwa": "Sobycor",
+              "producent": "krka",
+              "dawki": [
+                "2,5 mg",
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 7,
+                "max": 26
+              }
+            }
+          ]
+        },
+        {
+          "id": "metoprolol-sr",
+          "nazwa": "Metoprolol SR",
+          "dawkowanie": "50–100 mg 1 × dz. (do 200 mg 1 × dz.)",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Betaloc ZOK",
+              "producent": "recordati",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 39
+              }
+            },
+            {
+              "nazwa": "Beto X ZK",
+              "producent": "sandoz",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg",
+                "150 mg",
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 45
+              }
+            },
+            {
+              "nazwa": "Metocard ZK",
+              "producent": "polpharma",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 19,
+                "max": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "nebiwolol",
+          "nazwa": "Nebiwolol",
+          "dawkowanie": "5 mg 1 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Ebivol",
+              "producent": "actavis",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            },
+            {
+              "nazwa": "Nebicard",
+              "producent": "biofarm",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Nebilenin",
+              "producent": "adamed",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 18
+            },
+            {
+              "nazwa": "Nebilet",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 17
+            },
+            {
+              "nazwa": "Nebivolol Aurovitas",
+              "producent": "aurovitas",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            },
+            {
+              "nazwa": "Nebivolol Genoptim",
+              "producent": "synoptis",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12
+            },
+            {
+              "nazwa": "Nebivolol Krka",
+              "producent": "krka",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            },
+            {
+              "nazwa": "Nedal",
+              "producent": "polpharma",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 19,
+                "max": 23
+              }
+            }
+          ]
+        },
+        {
+          "id": "karwedilol",
+          "nazwa": "Karwedilol",
+          "dawkowanie": "6,25–25 mg 1–2 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Avedol",
+              "producent": "polpharma",
+              "dawki": [
+                "6,25 mg",
+                "12,5 mg",
+                "25 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Carvetrend",
+              "producent": "teva",
+              "dawki": [
+                "3,125 mg",
+                "6,25 mg",
+                "12,5 mg",
+                "25 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Vivacor",
+              "producent": "proterapia",
+              "dawki": [
+                "6,25 mg",
+                "12,5 mg",
+                "25 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acei-ccb",
+      "nazwa": "ACEI + bloker kanału wapniowego",
+      "skrot": "ACEI + CCB",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL + NT poza ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach; NT  inne niż w ChPL",
+          "tagi": [
+            "NT"
+          ],
+          "pozaChPL": true
+        }
+      ],
+      "substancje": [
+        {
+          "id": "peryndopryl-amlodypina",
+          "nazwa": "Peryndopryl + Amlodypina",
+          "sklad": [
+            "peryndopryl",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Aldan Combo",
+              "producent": "polfarmex",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Amlessa",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 29
+              }
+            },
+            {
+              "nazwa": "Co-Prestarium",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 21,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Prestozek Combi",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 29
+              }
+            }
+          ]
+        },
+        {
+          "id": "ramipryl-amlodypina",
+          "nazwa": "Ramipryl + Amlodypina",
+          "sklad": [
+            "ramipryl",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Egiramlon",
+              "producent": "proterapia",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 18
+              }
+            },
+            {
+              "nazwa": "Ramizek Combi",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 18
+              }
+            },
+            {
+              "nazwa": "Rimal",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 18
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arb-ccb",
+      "nazwa": "ARB + bloker kanału wapniowego",
+      "skrot": "ARB + CCB",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL + NT poza ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach; NT  inne niż w ChPL",
+          "tagi": [
+            "NT"
+          ],
+          "pozaChPL": true
+        }
+      ],
+      "substancje": [
+        {
+          "id": "kandesartan-amlodypina",
+          "nazwa": "Kandesartan + Amlodypina",
+          "sklad": [
+            "kandesartan",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Candezek Combi",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 34
+              }
+            },
+            {
+              "nazwa": "Caramlo",
+              "producent": "zentiva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 23
+              }
+            }
+          ]
+        },
+        {
+          "id": "losartan-amlodypina",
+          "nazwa": "Losartan + Amlodypina",
+          "sklad": [
+            "losartan",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Alortia",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 31
+              }
+            }
+          ]
+        },
+        {
+          "id": "telmisartan-amlodypina",
+          "nazwa": "Telmisartan + Amlodypina",
+          "sklad": [
+            "telmisartan",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Telam",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 23
+              }
+            },
+            {
+              "nazwa": "Teldipin",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 26
+              }
+            }
+          ]
+        },
+        {
+          "id": "walsartan-amlodypina",
+          "nazwa": "Walsartan + Amlodypina",
+          "sklad": [
+            "walsartan",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Avasart Plus",
+              "producent": "polfarmex",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Dipperam",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acei-d",
+      "nazwa": "ACEI + diuretyk tiazydowy / tiazydopodobny",
+      "skrot": "ACEI + D",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL + NT poza ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach; NT  inne niż w ChPL",
+          "tagi": [
+            "NT"
+          ],
+          "pozaChPL": true
+        }
+      ],
+      "substancje": [
+        {
+          "id": "peryndopryl-indapamid",
+          "nazwa": "Peryndopryl + Indapamid",
+          "sklad": [
+            "peryndopryl",
+            "indapamid"
+          ],
+          "leki": [
+            {
+              "nazwa": "Co-Prenessa",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Indix Combi",
+              "producent": "teva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Noliprel",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": 48
+            },
+            {
+              "nazwa": "Noliprel Forte",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 27
+            },
+            {
+              "nazwa": "Tertensif Kombi",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 27
+            }
+          ]
+        },
+        {
+          "id": "ramipryl-hydrochlorotiazyd",
+          "nazwa": "Ramipryl + Hydrochlorotiazyd",
+          "sklad": [
+            "ramipryl",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Ampril",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Tritace 2,5/5 comb",
+              "producent": "sanofi",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arb-d",
+      "nazwa": "ARB + diuretyk tiazydowy / tiazydopodobny",
+      "skrot": "ARB + D",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL + NT poza ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach; NT  inne niż w ChPL",
+          "tagi": [
+            "NT"
+          ],
+          "pozaChPL": true
+        }
+      ],
+      "substancje": [
+        {
+          "id": "kandesartan-hct",
+          "nazwa": "Kandesartan + HCT",
+          "sklad": [
+            "kandesartan",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Candepres HCT",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 49
+              }
+            },
+            {
+              "nazwa": "Carzap HCT",
+              "producent": "zentiva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 48
+              }
+            },
+            {
+              "nazwa": "Karbicombi",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 53
+              }
+            }
+          ]
+        },
+        {
+          "id": "losartan-hct",
+          "nazwa": "Losartan + HCT",
+          "sklad": [
+            "losartan",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Lorista",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Lozap",
+              "producent": "zentiva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15
+            },
+            {
+              "nazwa": "Presartan",
+              "producent": "bausch",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 29
+              }
+            }
+          ]
+        },
+        {
+          "id": "telmisartan-hct",
+          "nazwa": "Telmisartan + HCT",
+          "sklad": [
+            "telmisartan",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Polsart Plus",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Telmix Plus",
+              "producent": "biofarm",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Telmizek HCT",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 33
+              }
+            },
+            {
+              "nazwa": "Tezeo HCT",
+              "producent": "zentiva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 29
+              }
+            }
+          ]
+        },
+        {
+          "id": "walsartan-hct",
+          "nazwa": "Walsartan + HCT",
+          "sklad": [
+            "walsartan",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Co-Dipper",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 48
+              }
+            },
+            {
+              "nazwa": "Co-Valsacor",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 51
+              }
+            },
+            {
+              "nazwa": "Tensart HCT",
+              "producent": "egis",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 25
+            },
+            {
+              "nazwa": "Vanatex HCT",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 14,
+                "max": 28
+              }
+            }
+          ]
+        },
+        {
+          "id": "telmisartan-indapamid",
+          "nazwa": "Telmisartan + Indapamid",
+          "sklad": [
+            "telmisartan",
+            "indapamid"
+          ],
+          "leki": [
+            {
+              "nazwa": "Ylpio",
+              "producent": "pro-med-cs",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 30
+            }
+          ]
+        },
+        {
+          "id": "walsartan-indapamid",
+          "nazwa": "Walsartan + Indapamid",
+          "sklad": [
+            "walsartan",
+            "indapamid"
+          ],
+          "leki": [
+            {
+              "nazwa": "Vabinxo",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 17,
+                "max": 34
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-bloker-acei",
+      "nazwa": "β-adrenolityk + ACEI",
+      "skrot": "β-bloker + ACEI",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": [
+            "NT"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "bisoprolol-peryndopryl",
+          "nazwa": "Bisoprolol + Peryndopryl",
+          "sklad": [
+            "bisoprolol",
+            "peryndopryl"
+          ],
+          "leki": [
+            {
+              "nazwa": "Bympero",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 19,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Prestilol",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 43,
+                "max": 61
+              }
+            }
+          ]
+        },
+        {
+          "id": "bisoprolol-ramipryl",
+          "nazwa": "Bisoprolol + Ramipryl",
+          "sklad": [
+            "bisoprolol",
+            "ramipryl"
+          ],
+          "leki": [
+            {
+              "nazwa": "ACEBIS",
+              "producent": "bausch",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 34,
+                "max": 48
+              }
+            },
+            {
+              "nazwa": "Ladinorm",
+              "producent": "egis",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 29
+              }
+            },
+            {
+              "nazwa": "Piramil Biso",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 18,
+                "max": 34
+              }
+            },
+            {
+              "nazwa": "Ramizek Plus",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 28
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-bloker-d",
+      "nazwa": "β-adrenolityk + diuretyk tiazydowy",
+      "skrot": "β-bloker + D",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "nebiwolol-hct",
+          "nazwa": "Nebiwolol + HCT",
+          "sklad": [
+            "nebiwolol",
+            "hydrochlorotiazyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Bympero",
+              "producent": "menarini",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": 36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-bloker-ccb",
+      "nazwa": "β-adrenolityk + bloker kanału wapniowego",
+      "skrot": "β-bloker + CCB",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "bisoprolol-amlodypina",
+          "nazwa": "Bisoprolol + Amlodypina",
+          "sklad": [
+            "bisoprolol",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Concoram",
+              "producent": "merck",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 36,
+                "max": 52
+              }
+            },
+            {
+              "nazwa": "Sobycombi",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 19,
+                "max": 38
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-leki",
+      "nazwa": "Preparaty trójskładnikowe",
+      "skrot": "3 leki",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL + NT poza ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach; NT  inne niż w ChPL",
+          "tagi": [
+            "NT"
+          ],
+          "pozaChPL": true
+        }
+      ],
+      "substancje": [
+        {
+          "id": "peryndopryl-indapamid-amlodypina",
+          "nazwa": "Peryndopryl + Indapamid + Amlodypina",
+          "sklad": [
+            "peryndopryl",
+            "indapamid",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Co-Amlessa",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 24,
+                "max": 37
+              }
+            },
+            {
+              "nazwa": "POLTRIQ",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 20,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Triplixam",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 48,
+                "max": 62
+              }
+            },
+            {
+              "nazwa": "IPAM",
+              "producent": "teva",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 20,
+                "max": 26
+              }
+            }
+          ]
+        },
+        {
+          "id": "ramipryl-hct-amlodypina",
+          "nazwa": "Ramipryl + HCT + Amlodypina",
+          "sklad": [
+            "ramipryl",
+            "hydrochlorotiazyd",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Sumilar HCT",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 37,
+                "max": 48
+              }
+            }
+          ]
+        },
+        {
+          "id": "telmisartan-hct-amlodypina",
+          "nazwa": "Telmisartan + HCT + Amlodypina",
+          "sklad": [
+            "telmisartan",
+            "hydrochlorotiazyd",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Tolutris",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 20,
+                "max": 38
+              }
+            }
+          ]
+        },
+        {
+          "id": "walsartan-hct-amlodypina",
+          "nazwa": "Walsartan + HCT + Amlodypina",
+          "sklad": [
+            "walsartan",
+            "hydrochlorotiazyd",
+            "amlodypina"
+          ],
+          "leki": [
+            {
+              "nazwa": "Dipperam HCT",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 25
+              }
+            },
+            {
+              "nazwa": "Valtricom",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 26,
+                "max": 55
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": [
+    {
+      "tytul": "Rozpoznanie NT",
+      "kolumny": [
+        "Metoda pomiaru",
+        "Optymalne",
+        "Podwyższone",
+        "Nadciśnienie"
+      ],
+      "wiersze": [
+        [
+          "Pomiar gabinetowy",
+          "<120/<70",
+          "120–139/70–89",
+          "≥140/90"
+        ],
+        [
+          "Pomiar domowy",
+          "<120/<70",
+          "120–135/70–85",
+          "≥135/85"
+        ],
+        [
+          "ABPM – średnia (24h)",
+          "<115/65",
+          "115–130/65–80",
+          "≥130/80"
+        ],
+        [
+          "ABPM – średnia (dzień)",
+          "<120/70",
+          "120–135/70–85",
+          "≥135/85"
+        ],
+        [
+          "ABPM – średnia (noc)",
+          "<110/60",
+          "110–120/60–70",
+          "≥120/70"
+        ]
+      ]
+    },
+    {
+      "tytul": "Docelowe wartości BP",
+      "kolumny": [
+        "Cel BP [mmHg]",
+        "Dla kogo"
+      ],
+      "wiersze": [
+        [
+          "**120–129/70–79**",
+          "Większość pacjentów"
+        ],
+        [
+          "**<140/90**",
+          "Wiek ≥80 lat\nZespół kruchości (co najmniej łagodny), niezależnie od wieku\nEpizody hipotensji, zła tolerancja niższych wartości\nIzolowane skurczowe NT u osób w podeszłym wieku\nPrzewidywana długość życia <3 lat"
+        ]
+      ],
+      "uwagi": "Przy złej tolerancji należy dążyć do najniższych tolerowanych wartości."
+    },
+    {
+      "tytul": "Równoważne dawki leków hipotensyjnych",
+      "tabele": [
+        {
+          "kolumny": [
+            "ACE-I",
+            "Dawka [mg]"
+          ],
+          "wiersze": [
+            [
+              "Peryndopryl z argininą",
+              "2,5"
+            ],
+            [
+              "Peryndopryl z tert-butyloaminą",
+              "2"
+            ],
+            [
+              "Ramipryl",
+              "2,5"
+            ],
+            [
+              "Cilazapryl",
+              "2,5"
+            ],
+            [
+              "Enalapryl",
+              "5"
+            ],
+            [
+              "Lizynopryl",
+              "10"
+            ],
+            [
+              "Kaptopryl",
+              "3 × 12,5"
+            ]
+          ]
+        },
+        {
+          "kolumny": [
+            "Sartan",
+            "Dawka [mg]"
+          ],
+          "wiersze": [
+            [
+              "Kandesartan",
+              "8"
+            ],
+            [
+              "Olmesartan",
+              "20"
+            ],
+            [
+              "Telmisartan",
+              "40"
+            ],
+            [
+              "Losartan",
+              "50"
+            ],
+            [
+              "Walsartan",
+              "80"
+            ]
+          ]
+        },
+        {
+          "kolumny": [
+            "Antagonista wapnia",
+            "Dawka [mg]"
+          ],
+          "wiersze": [
+            [
+              "Amlodypina",
+              "10"
+            ],
+            [
+              "Lacydypina",
+              "4"
+            ],
+            [
+              "Lerkanidypina",
+              "20"
+            ],
+            [
+              "Nitrendypina",
+              "40"
+            ]
+          ]
+        }
+      ],
+      "uwagi": "Dawki są równoważne tylko w obrębie danej grupy leków."
+    }
+  ]
+}

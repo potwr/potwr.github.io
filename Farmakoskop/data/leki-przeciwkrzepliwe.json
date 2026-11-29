@@ -1,0 +1,845 @@
+{
+  "id": "leki-przeciwkrzepliwe",
+  "nazwa": "Przeciwkrzepliwe",
+  "skrot": "Antykoag.",
+  "grupy": [
+    {
+      "id": "doac",
+      "nazwa": "Doustne bezpośrednie antykoagulanty",
+      "skrot": "DOAC",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Prewencja ŻChZZ po alloplastyce biodra/kolana",
+          "tekst": "Żylne powikłania zakrzepowo-zatorowe u dorosłych pacjentów po przebytej planowej alloplastyce całkowitej stawu biodrowego (do 38 dnia po przebytej alloplastyce) lub kolanowego (do 14 dnia po przebytej alloplastyce) - prewencja pierwotna",
+          "tagi": [
+            "ŻChZZ",
+            "Alloplastyka"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Leczenie i prewencja nawrotu ZŻG/ZP",
+          "tekst": "Leczenie zakrzepicy żył głębokich lub zatorowości płucnej oraz profilaktyka nawrotowej zakrzepicy żył głębokich i zatorowości płucnej",
+          "tagi": [
+            "ŻChZZ"
+          ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "Profilaktyka udaru w AF (≥1 czynnik ryzyka)",
+          "tekst": "Profilaktyka udarów w migotaniu przedsionków\nz ≥1 czynnikiem ryzyka, takim jak:- przebyty udar mózgu lub TIA;\n- wiek ≥75 lat;\n- nadciśnienie tętnicze;\n- cukrzyca;\n- objawowa niewydolność serca (NYHA ≥II);",
+          "tagi": [
+            "AF"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "apiksaban",
+          "nazwa": "Apiksaban",
+          "dawkowanie": "AF: 5 mg  2 × dz.\nŻChZZ: 2,5 mg  2 × dz.",
+          "nerki": {
+            "korekta": "zalezy",
+            "opis": "patrz ←"
+          },
+          "leki": [
+            {
+              "nazwa": "Abatixent",
+              "producent": "sandoz",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                1,
+                2
+              ],
+              "cena": 60
+            },
+            {
+              "nazwa": "Apixaban Adamed",
+              "producent": "adamed",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 60
+            },
+            {
+              "nazwa": "Avoclod",
+              "producent": "zentiva",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                1,
+                2
+              ],
+              "cena": 56
+            },
+            {
+              "nazwa": "Eliquis",
+              "producent": "pfizer",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 150
+            },
+            {
+              "nazwa": "Embavi",
+              "producent": "egis",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 60
+            },
+            {
+              "nazwa": "Poltixa",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                1,
+                2
+              ],
+              "cena": 76
+            }
+          ],
+          "dawkowanieUwaga": "AF z ≥2 poniższymi zmniejsz do 2×2,5 mg\n- wiek ≥80 lat\n- m.c. ≤60 kg\n- kreat. ≥1,5 mg/dl"
+        },
+        {
+          "id": "dabigatran",
+          "nazwa": "Dabigatran",
+          "dawkowanie": "AF: 150 mg  2 × dz.\nŻChZZ: 150 mg  2 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR <30 ml/min - p/wskazane\n\neGFR 30-50 ml/min - bez zmiany dawki, ale ustalać indywidualnie"
+          },
+          "leki": [
+            {
+              "nazwa": "Daxanlo",
+              "producent": "krka",
+              "dawki": [
+                "110 mg",
+                "150 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 65
+            },
+            {
+              "nazwa": "Mirexan",
+              "producent": "biofarm",
+              "dawki": [
+                "110 mg",
+                "150 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 83
+            },
+            {
+              "nazwa": "Pradaxa",
+              "producent": "boehringer-ingelheim",
+              "dawki": [
+                "75 mg",
+                "110 mg",
+                "150 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 108,
+              "uwagi": "Tylko opak. po 30 tabl."
+            },
+            {
+              "nazwa": "Telexer",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "30 szt.: 110 mg, 150 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 58
+            },
+            {
+              "nazwa": "Telexer",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "180 szt."
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 257,
+              "wariant": "180 szt.",
+              "uwagi": "18 zł/mies."
+            }
+          ],
+          "dawkowanieUwaga": "Zmniejszyć dawkę do 110 mg 2 × dz. gdy:\n- wiek ≥80 lat\n- jednocześnie przyjmowany werapamil\n\nDawkę dobową 300/220 mg należy indywidualnie w oparciu o ryzyko krwawienia gdy:\n- wiek 75-80 lat\n- eGFR 30-50 ml/min\n- zapalenie bł. śl. żołądka/przełyku, refluks\n- zwiększone ryzyko krwawień"
+        },
+        {
+          "id": "rywaroksaban",
+          "nazwa": "Rywaroksaban",
+          "dawkowanie": "AF: 20 mg  1 × dz.\nZChZZ: 20 mg  1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR: 30-49 ml/min\n- AF 15 mg 1×dz.\n- ZChZZ 10 mg 1×dz.\n\neGFR 15-29 ml/min - ograniczone dane\n\neGFFR <15 ml/min - p/wskazane"
+          },
+          "leki": [
+            {
+              "nazwa": "Bevimlar",
+              "producent": "stada",
+              "dawki": [
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Diwleiz",
+              "producent": "msn-labs",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                1,
+                2
+              ],
+              "cena": 67,
+              "uwagi": "Słabo dostępny"
+            },
+            {
+              "nazwa": "Kardatuxan",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                1,
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Mibrex",
+              "producent": "polpharma",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 67,
+              "uwagi": "14 szt."
+            },
+            {
+              "nazwa": "Rivanoptim",
+              "producent": "synoptis",
+              "dawki": [
+                "2,5 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Rixacam",
+              "producent": "adamed",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Runaplax",
+              "producent": "sandoz",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Thinban",
+              "producent": "teva",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 49
+            },
+            {
+              "nazwa": "Vixargio",
+              "producent": "viatris",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 58
+            },
+            {
+              "nazwa": "Xanirva",
+              "producent": "zentiva",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 65
+            },
+            {
+              "nazwa": "Xarelto",
+              "producent": "bayer",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 155,
+              "uwagi": "Tylko 14 szt."
+            },
+            {
+              "nazwa": "Xerdoxo",
+              "producent": "krka",
+              "dawki": [
+                "2,5 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 46
+            },
+            {
+              "nazwa": "Xiltess",
+              "producent": "egis",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 67
+            },
+            {
+              "nazwa": "Zarixa",
+              "producent": "celon",
+              "dawki": [
+                "2,5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "senior": [
+                2
+              ],
+              "cena": 70,
+              "uwagi": "(2): 14 szt.\n(3): 28 szt.\nTylko 14 szt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vka",
+      "nazwa": "Antagoniści witaminy K",
+      "skrot": "VKA",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Profilaktyka i leczenie powikłań zakrzepowo-zatorowych",
+          "tekst": "Profilaktyka powikłań zakrzepowo-zatorowych i ich leczenie",
+          "tagi": [
+            "ŻChZZ"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "ZŻG/ZP; po zawale; AF/zastawki",
+          "tekst": "1. Leczenie i zapobieganie zakrzepicy żył głębokich i zatorowości płucnej.\n2. Wtórne zapobieganie zawałowi mięśnia sercowego i zapobieganie powikłaniom zakrzepowo-zatorowym po zawale mięśnia sercowego.\n3. Zapobieganie powikłaniom zakrzepowo-zatorowym u pacjentów z AF, z patologią zastawek lub po protezowaniu zastawek serca.",
+          "tagi": [
+            "ŻChZZ",
+            "ChNS",
+            "AF"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "acenokumarol",
+          "nazwa": "Acenokumarol",
+          "dawkowanie": "wg INR",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Acenocumarol WZF",
+              "producent": "polpharma",
+              "dawki": [
+                "1 mg (-)",
+                "4 mg (R",
+                "S)"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15
+            }
+          ]
+        },
+        {
+          "id": "warfaryna",
+          "nazwa": "Warfaryna",
+          "dawkowanie": "wg INR",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Warfin",
+              "producent": "orion",
+              "dawki": [
+                "3 mg",
+                "5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 30
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": [
+    {
+      "tytul": "Porównanie DOAC",
+      "kolumny": [
+        "Cecha",
+        "Apiksaban",
+        "Rywaroksaban",
+        "Dabigatran"
+      ],
+      "wiersze": [
+        [
+          "Mechanizm działania",
+          "Inhibitor Xa",
+          "Inhibitor Xa",
+          "Inhibitor Iia (trombiny)"
+        ],
+        [
+          "Krwawienie z PP",
+          "Najkorzystniejszy profil",
+          "Większe ryzyko",
+          "Zwiększone ryzyko, szczeg. przy większej ekspozycji"
+        ],
+        [
+          "Krwawienie śródczaszkowe",
+          "Małe ryzyko",
+          "Małe ryzyko",
+          "Małe ryzyko"
+        ],
+        [
+          "Dyspepsja",
+          "—",
+          "—",
+          "+"
+        ],
+        [
+          "Leczenie/prof. ŻChZZ",
+          "+",
+          "+",
+          "+"
+        ],
+        [
+          "Prof. udaru w AF",
+          "+",
+          "+",
+          "+"
+        ],
+        [
+          "Prewencja powikłań CAD/PAD",
+          "—",
+          "+",
+          "—"
+        ]
+      ]
+    },
+    {
+      "tytul": "Zasady odstawiania DOAC przed planowymi zabiegami",
+      "kolumny": [
+        "CrCl [ml/min]",
+        "Apiksaban · małe",
+        "Apiksaban · duże",
+        "Rywaroksaban · małe",
+        "Rywaroksaban · duże",
+        "Dabigatran · małe",
+        "Dabigatran · duże"
+      ],
+      "wiersze": [
+        [
+          "≥80",
+          "≥24 h",
+          "≥48 h",
+          "≥24 h",
+          "≥48 h",
+          "≥24 h",
+          "≥48 h"
+        ],
+        [
+          "50-79",
+          "≥24 h",
+          "≥48 h",
+          "≥24 h",
+          "≥48 h",
+          "≥36 h",
+          "≥72 h"
+        ],
+        [
+          "30-49",
+          "≥24 h",
+          "≥48 h",
+          "≥24 h",
+          "≥48 h",
+          "≥48 h",
+          "≥96 h"
+        ],
+        [
+          "15-29",
+          "≥36 h",
+          "≥48 h",
+          "≥36 h",
+          "≥48 h",
+          "nie stosować",
+          "nie stosować"
+        ],
+        [
+          "<15",
+          "bez wskazań do stosowania",
+          "bez wskazań do stosowania",
+          "bez wskazań do stosowania",
+          "bez wskazań do stosowania",
+          "bez wskazań do stosowania",
+          "bez wskazań do stosowania"
+        ]
+      ],
+      "uwagi": "Małe / duże = ryzyko krwawienia związane z zabiegiem"
+    }
+  ]
+}

@@ -1,0 +1,1281 @@
+{
+  "id": "antybiotyki",
+  "nazwa": "Antybiotyki",
+  "skrot": "Antybiotyki",
+  "grupy": [
+    {
+      "id": "penicyliny",
+      "nazwa": "Penicyliny",
+      "skrot": "Penicyliny",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Zakażenia ucha, nosa, gardła, dróg oddechowych, skóry",
+          "tekst": "Leczenie zakażeń:\n- zakażenia uszu, nosa i gardła, w tym zakażenia paciorkowcowe (płonica, zapalenie zatok);\n- zakażenia dróg oddechowych: bakteryjne zapalenie oskrzeli, bakteryjne zapalenie płuc;\n- zakażenia skóry i tkanek miękkich: róża, różyca, ropne zapalenie skóry (np. liszajec, czyraczność), ropnie, ropowica",
+          "tagi": [
+            "Zakażenia"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Zatoki, gardło, oskrzela, płuca, ZUM, H. pylori, borelioza",
+          "tekst": "Leczenie zakażeń:\n- bakt. zap. zatok, OZUŚ, paciorkowcowe zapalenie migdałków i zapalenie gardła\n- zaostrzenie przewlekłego zapalenia oskrzeli\n- pozaszpitalne zapalenie płuc\n- ostre zapalenie pęcherza moczowego, bezobjawowy bakteriomocz w okresie ciąży, ostre odmiedniczkowe zapalenie nerek,\n- eradykacja H. pylori,\n- choroba z Lyme",
+          "tagi": [
+            "Zakażenia"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "penicylina-v",
+          "nazwa": "Penicylina V",
+          "dawkowanie": "Paciorkowcowe zapalenie migdałków\n1,0 – 1,5 mln j.m. co 12 h | 10 dni",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Ospen",
+              "producent": "sandoz",
+              "dawki": [
+                "tabl. 1,0 mln j.m., 1,5 mln j.m.",
+                "zawiesina 150 mg/ml: 60 ml, 150 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 33,
+                "max": 58
+              }
+            },
+            {
+              "nazwa": "Polcylin",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "zawiesina 100 mg/ml: 60 ml, 125 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 22,
+                "max": 42
+              }
+            }
+          ]
+        },
+        {
+          "id": "amoksycylina",
+          "nazwa": "Amoksycylina",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Amotaks",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500 mg, 1000 mg",
+                "zawiesina 100 mg/ml: 60 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 39
+              }
+            },
+            {
+              "nazwa": "Amotaks Dis",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500 mg, 750 mg, 1000 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Duomox",
+              "producent": "cheplapharm",
+              "dawki": [
+                "tabl. 500 mg, 750 mg, 1000 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Ospamox",
+              "producent": "sandoz",
+              "dawki": [
+                "tabl. 1000 mg",
+                "zawiesina 50 mg/ml: 60 ml",
+                "zawiesina 100 mg/ml: 60 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "amoksycylina-kw-klawulanowy",
+          "nazwa": "Amoksycylina + Kw. klawulanowy",
+          "sklad": [
+            "amoksycylina",
+            "kwas-klawulanowy"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Amoksiklav",
+              "producent": "sandoz",
+              "dawki": [
+                "tabl. 500/125 mg, 875/125 mg",
+                "zawiesina 80/11,4 mg/ml: 35 ml, 70 ml, 140 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 44
+              }
+            },
+            {
+              "nazwa": "Amoksiklav ES",
+              "producent": "sandoz",
+              "dawki": [
+                "zawiesina 120/8,58 mg/ml: 50 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 37
+              }
+            },
+            {
+              "nazwa": "Auglavin PPH",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. 500/125 mg, 875/125 mg",
+                "zawiesina 80/11,4 mg/ml: 70 ml, 140 ml",
+                "saszetki 875/125 mg/sasz."
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 33
+              }
+            },
+            {
+              "nazwa": "Auglavin PPH Extra",
+              "producent": "polpharma",
+              "dawki": [
+                "zawiesina 120/8,58 mg/ml: 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 33
+            },
+            {
+              "nazwa": "Augmentin",
+              "producent": "gsk",
+              "dawki": [
+                "tabl. 250/125 mg, 500/125 mg, 875/125 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 15,
+                "max": 42
+              }
+            },
+            {
+              "nazwa": "Augmentin ES",
+              "producent": "gsk",
+              "dawki": [
+                "zawiesina 120/8,58 mg/ml: 50ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 19,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Augmentin MFF",
+              "producent": "gsk",
+              "dawki": [
+                "zawiesina 80/11,4 mg/ml: 35 ml, 70 ml, 140 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 33,
+                "max": 78
+              }
+            },
+            {
+              "nazwa": "Taromentin",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500/125 mg, 875/125 mg",
+                "zawiesina 80/11,4 mg/ml: 35 ml, 70 ml, 140 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 53
+              }
+            }
+          ]
+        },
+        {
+          "id": "kloksacylina",
+          "nazwa": "Kloksacylina",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Syntarpen",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cefalosporyny",
+      "nazwa": "Cefalosporyny",
+      "skrot": "Cefalosporyny",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "cefadroksyl-i",
+          "nazwa": "Cefadroksyl (I)",
+          "dawkowanie": "500 mg co 12 h",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Duracef",
+              "producent": "bausch",
+              "dawki": [
+                "kaps. 500 mg",
+                "zaw. 50 mg/ml: 60, 100 ml",
+                "zaw. 100 mg/ml: 60, 100 ml",
+                "tabl. do sporz. zaw. doustnej 1 g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 70,
+                "max": 81
+              }
+            }
+          ]
+        },
+        {
+          "id": "cefaklor-ii",
+          "nazwa": "Cefaklor (II)",
+          "dawkowanie": "0,25 – 0,5 g co 8 h",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Ceclor",
+              "producent": "teva",
+              "dawki": [
+                "zaw. 25 mg/ml: 75 ml, 100 ml",
+                "zaw. 50 mg/ml: 75 ml, 100 ml",
+                "zaw. 75 mg/ml: 75 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 60
+              }
+            },
+            {
+              "nazwa": "Ceclor MR",
+              "producent": "teva",
+              "dawki": [
+                "tabl. o przedł. dz. 375 mg, 500 mg, 750 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 25,
+                "max": 47
+              }
+            }
+          ]
+        },
+        {
+          "id": "cefuroksymu-aksetyl-ii",
+          "nazwa": "Cefuroksymu aksetyl (II)",
+          "dawkowanie": "0,5 g co 12 h",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Bioracef",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 31,
+                "max": 53
+              }
+            },
+            {
+              "nazwa": "Cefox",
+              "producent": "s-lab",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 20,
+                "max": 50
+              }
+            },
+            {
+              "nazwa": "Zinnat",
+              "producent": "sandoz",
+              "dawki": [
+                "tabl. 125 mg, 250 mg, 500 mg",
+                "zaw. 25 mg/ml: 50, 100 ml",
+                "zaw. 50 mg/ml: 50 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 15,
+                "max": 51
+              }
+            }
+          ]
+        },
+        {
+          "id": "cefiksym",
+          "nazwa": "Cefiksym",
+          "dawkowanie": "400 mg co 12 h",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Cetix",
+              "producent": "aflofarm",
+              "dawki": [
+                "tabl. 400 mg",
+                "zaw. 20 mg/ml: 60 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 59,
+                "max": 82
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makrolidy",
+      "nazwa": "Makrolidy",
+      "skrot": "Makrolidy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "azytromycyna",
+          "nazwa": "Azytromycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "AzitroLEK",
+              "producent": "sandoz",
+              "dawki": [
+                "tabl. 250 mg, 500 mg",
+                "zaw. 20 mg/ml: 20 ml",
+                "zaw. 40 mg/ml: 20, 30, 37,5 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 53
+              }
+            },
+            {
+              "nazwa": "Azycyna",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 250 mg, 500 mg",
+                "zaw. 40 mg/ml: 20, 30 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 18,
+                "max": 71
+              }
+            },
+            {
+              "nazwa": "Sumamed",
+              "producent": "teva",
+              "dawki": [
+                "tabl. 125 mg, 250 mg, 500 mg",
+                "zaw. 20 mg/ml 20 ml",
+                "tabl. do sporz. zaw. 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 37
+              }
+            }
+          ]
+        },
+        {
+          "id": "erytromycyna",
+          "nazwa": "Erytromycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Aknemycin",
+              "producent": "almirall-hermal",
+              "dawki": [
+                "maść 20 mg/g (2%)",
+                "płyn 20 mg/g (2%)"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 37
+            },
+            {
+              "nazwa": "Cusi Erythromycin 0,5%",
+              "producent": "pharm-supply",
+              "dawki": [
+                "Ung. ophth. 5mg/g (5%)"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 33
+            },
+            {
+              "nazwa": "Erythromycinum TZF",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 34
+            }
+          ]
+        },
+        {
+          "id": "klarytromycyna",
+          "nazwa": "Klarytromycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Klabax",
+              "producent": "ranbaxy",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 38
+              }
+            },
+            {
+              "nazwa": "Klabax EC",
+              "producent": "ranbaxy",
+              "dawki": [
+                "zaw. 25 mg/ml: 60 ml, 100 ml",
+                "zaw. 50 mg/ml: 60 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 18,
+                "max": 54
+              }
+            },
+            {
+              "nazwa": "Klabion Uno",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. o przedł. dz. 500 mg: 5 szt., 7 szt."
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 33,
+                "max": 45
+              }
+            },
+            {
+              "nazwa": "Klacid",
+              "producent": "viatris",
+              "dawki": [
+                "tabl. 250 mg, 500 mg",
+                "zaw. 25 mg/ml: 60 ml, 100 ml",
+                "zaw. 50 mg/ml: 60 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 59
+              }
+            },
+            {
+              "nazwa": "Klacid Uno",
+              "producent": "viatris",
+              "dawki": [
+                "tabl. o przedł. dz. 500 mg: 5 szt., 7 szt."
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 52,
+                "max": 66
+              }
+            },
+            {
+              "nazwa": "Taclar",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "tabl. 500 mg 14 szt."
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkozamidy",
+      "nazwa": "Linkozamidy",
+      "skrot": "Linkozamidy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "klindamycyna",
+          "nazwa": "Klindamycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Clindacne",
+              "producent": "bausch",
+              "dawki": [
+                "żel 10 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 36,
+                "max": 44
+              }
+            },
+            {
+              "nazwa": "Clindalin",
+              "producent": "ziaja",
+              "dawki": [
+                "żel 10 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 26
+            },
+            {
+              "nazwa": "Clindavag",
+              "producent": "aristo-pharma",
+              "dawki": [
+                "glob. vag. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 49
+            },
+            {
+              "nazwa": "Dalacin",
+              "producent": "pfizer",
+              "dawki": [
+                "krem dopochwowy 20 mg/g + 7 aplikatorów"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 98
+            },
+            {
+              "nazwa": "Dalacin C",
+              "producent": "pfizer",
+              "dawki": [
+                "kaps. 75 mg, 150 mg, 300 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 9,
+                "max": 22
+              }
+            },
+            {
+              "nazwa": "Klindacin T",
+              "producent": "polfa-tarchomin",
+              "dawki": [
+                "żel 10 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aminoglikozydy",
+      "nazwa": "Aminoglikozydy",
+      "skrot": "Aminoglikozydy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "gentamycyna",
+          "nazwa": "Gentamycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Gentamicin WZF 0,3%",
+              "producent": "polpharma",
+              "dawki": [
+                "Gutt. 0,3%"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            }
+          ]
+        },
+        {
+          "id": "netylmycyna",
+          "nazwa": "Netylmycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Netenax",
+              "producent": "sifi",
+              "dawki": [
+                "Gutt. 3 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 37,
+                "max": 51
+              }
+            }
+          ]
+        },
+        {
+          "id": "tobramycyna",
+          "nazwa": "Tobramycyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Tobrex",
+              "producent": "novartis",
+              "dawki": [
+                "Gutt. 3 mg/ml",
+                "Ung. ophth. 3mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 53,
+                "max": 55
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ansamycyny",
+      "nazwa": "Ansamycyny",
+      "skrot": "Ansamycyny",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "ryfaksymina",
+          "nazwa": "Ryfaksymina",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Xifaxan",
+              "producent": "alfasigma",
+              "dawki": [
+                "tabl. 200 mg, 400 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 76,
+                "max": 100
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kotrimoksazol",
+      "nazwa": "Kotrimoksazol",
+      "skrot": "Kotrimoksazol",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "trimetoprim",
+          "nazwa": "Trimetoprim",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Urotrim",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. 100 mg, 200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 47,
+                "max": 50
+              }
+            }
+          ]
+        },
+        {
+          "id": "trimetoprim-sulfametoksazol",
+          "nazwa": "Trimetoprim + Sulfametoksazol",
+          "sklad": [
+            "trimetoprim",
+            "sulfametoksazol"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Bactrim",
+              "producent": "eumedica",
+              "dawki": [
+                "tabl. 400+80 mg",
+                "syrop 40+8 mg/ml 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 22
+            },
+            {
+              "nazwa": "Bactrim forte",
+              "producent": "eumedica",
+              "dawki": [
+                "tabl. 800+160 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 22
+            },
+            {
+              "nazwa": "Biseptol",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 100+20 mg, 400+80 mg, 800+160 mg",
+                "zaw. 40+8 mg/ml 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 11,
+                "max": 28
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nitroimidazole",
+      "nazwa": "Nitroimidazole",
+      "skrot": "Nitroimidazole",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "metronidazol",
+          "nazwa": "Metronidazol",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Metronidazol Polpharma",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. 250 mg, 500 mg",
+                "tabl. dopochwowe 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 91
+            },
+            {
+              "nazwa": "Metronidazol Ziaja",
+              "producent": "ziaja",
+              "dawki": [
+                "żel 10 mg/g 15 g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            },
+            {
+              "nazwa": "Vilantrin",
+              "producent": "farmina",
+              "dawki": [
+                "glob. 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 51
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nitrofurany",
+      "nazwa": "Nitrofurany",
+      "skrot": "Nitrofurany",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "furazydyna",
+          "nazwa": "Furazydyna",
+          "dawkowanie": "I doba: 0,1 g co 6 h;\npotem co 8 h (5 dni)",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Dafurag",
+              "producent": "aflofarm",
+              "dawki": [
+                "zaw. 10 mg/ml 140 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 71
+            },
+            {
+              "nazwa": "Furaginum Adamed",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 6
+            },
+            {
+              "nazwa": "Furaginum Hasco",
+              "producent": "hasco",
+              "dawki": [
+                "tabl. 50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            },
+            {
+              "nazwa": "Furaginum Hasco Max",
+              "producent": "hasco",
+              "dawki": [
+                "tabl. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            },
+            {
+              "nazwa": "Furazek",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 11
+            },
+            {
+              "nazwa": "neoFuragina",
+              "producent": "teva",
+              "dawki": [
+                "tabl. 50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 15
+            },
+            {
+              "nazwa": "neoFuragina Max",
+              "producent": "teva",
+              "dawki": [
+                "tabl. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 16
+            },
+            {
+              "nazwa": "uroFuraginum",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 12
+            },
+            {
+              "nazwa": "uroFuraginum Max",
+              "producent": "adamed",
+              "dawki": [
+                "tabl. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 12,
+                "max": 13
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluorochinolony",
+      "nazwa": "Fluorochinolony",
+      "skrot": "Fluorochinolony",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "ciprofloksacyna",
+          "nazwa": "Ciprofloksacyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Cetraxal",
+              "producent": "tactica",
+              "dawki": [
+                "krople do uszu 2 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 46,
+                "max": 60
+              }
+            },
+            {
+              "nazwa": "Ciloxan",
+              "producent": "novartis",
+              "dawki": [
+                "Gutt. ophth. 3 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 40
+            },
+            {
+              "nazwa": "Ciprinol",
+              "producent": "krka",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 8,
+                "max": 12
+              }
+            },
+            {
+              "nazwa": "Cipronex",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. 250 mg, 500 mg",
+                "Gutt. ophth. 3 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 8,
+                "max": 37
+              }
+            }
+          ]
+        },
+        {
+          "id": "lewofloksacyna",
+          "nazwa": "Lewofloksacyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Levalox",
+              "producent": "krka",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 36,
+                "max": 39
+              }
+            },
+            {
+              "nazwa": "Levomer",
+              "producent": "adamed",
+              "dawki": [
+                "Gutt. ophth. 5 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 44
+            },
+            {
+              "nazwa": "Levoxa",
+              "producent": "actavis",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 46,
+                "max": 48
+              }
+            },
+            {
+              "nazwa": "Xyvelam",
+              "producent": "pharma",
+              "dawki": [
+                "tabl. 250 mg, 500 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 45,
+                "max": 55
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miejscowe",
+      "nazwa": "Miejscowe przeciwgronkowcowe i przeciwpaciorkowcowe",
+      "skrot": "Miejscowe",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "mupirocyna",
+          "nazwa": "Mupirocyna",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Bactroban",
+              "producent": "gsk",
+              "dawki": [
+                "maść, maść do nosa"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 84
+            },
+            {
+              "nazwa": "Mupirox",
+              "producent": "bausch",
+              "dawki": [
+                "maść"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 37,
+                "max": 51
+              }
+            },
+            {
+              "nazwa": "Taconal",
+              "producent": "aflofarm",
+              "dawki": [
+                "maść"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 34,
+                "max": 47
+              }
+            }
+          ]
+        },
+        {
+          "id": "kwas-fusydowy",
+          "nazwa": "Kwas fusydowy",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Fusacid",
+              "producent": "chema-elektromet",
+              "dawki": [
+                "maść"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 33,
+                "max": 42
+              }
+            },
+            {
+              "nazwa": "Hylosept",
+              "producent": "aristo-pharma",
+              "dawki": [
+                "maść"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miejscowe-2",
+      "nazwa": "Miejscowe",
+      "skrot": "Miejscowe",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "kw-fusydowy-hydrokortyzon",
+          "nazwa": "Kw. fusydowy + Hydrokortyzon",
+          "sklad": [
+            "kwas-fusydowy",
+            "hydrokortyzon"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Fusacid H",
+              "producent": "chema-elektromet",
+              "dawki": [
+                "maść"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": []
+}

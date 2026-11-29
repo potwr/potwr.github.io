@@ -1,0 +1,1654 @@
+{
+  "id": "leki-przeciwcukrzycowe",
+  "nazwa": "Przeciwcukrzycowe",
+  "skrot": "Cukrzyca",
+  "grupy": [
+    {
+      "id": "biguanidy",
+      "nazwa": "Pochodne biguanidu",
+      "skrot": "Biguanidy",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Cukrzyca; insulinooporność",
+          "tekst": "Cukrzyca; Zespoły insulinooporności w przypadkach innych niż w przebiegu cukrzycy",
+          "tagi": [
+            "Cukrzyca",
+            "Insulinooporność"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "metformina",
+          "nazwa": "Metformina",
+          "dawkowanie": "0,5 – 3 g/d",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 59-45: maks. 2000 mg/dl\neGFR 30-44: maks. 1000 mg/dl\neGFR <30: p/wskazane"
+          },
+          "leki": [
+            {
+              "nazwa": "Avamina",
+              "producent": "bioton",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 8
+              }
+            },
+            {
+              "nazwa": "Avamina SR",
+              "producent": "bioton",
+              "dawki": [
+                "500 mg",
+                "750 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Diabufor XR",
+              "producent": "farmak",
+              "dawki": [
+                "500 mg",
+                "750 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 21
+              }
+            },
+            {
+              "nazwa": "Formetic",
+              "producent": "polpharma",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 9
+              }
+            },
+            {
+              "nazwa": "Glucophage",
+              "producent": "merck",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 18
+              }
+            },
+            {
+              "nazwa": "Glucophage XR",
+              "producent": "merck",
+              "dawki": [
+                "500 mg",
+                "750 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 35
+              }
+            },
+            {
+              "nazwa": "Metformax",
+              "producent": "teva",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 9
+              }
+            },
+            {
+              "nazwa": "Metformax SR",
+              "producent": "teva",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Siofor",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 10
+              }
+            },
+            {
+              "nazwa": "Siofor XR",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "500 mg",
+                "750 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 14
+              }
+            },
+            {
+              "nazwa": "Symformin",
+              "producent": "farmak",
+              "dawki": [
+                "500 mg",
+                "850 mg",
+                "1 g"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glitazony",
+      "nazwa": "Pochodne tiazolidynodionu",
+      "skrot": "Glitazony",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "pioglitazon",
+          "nazwa": "Pioglitazon",
+          "dawkowanie": "15-45 mg/d",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Pioglitazon Bioton",
+              "producent": "bioton",
+              "dawki": [
+                "15 mg",
+                "30 mg",
+                "45 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 34,
+                "max": 52
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpp-4",
+      "nazwa": "Inhibitory DPP-4",
+      "skrot": "Gliptyny",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Cukrzyca (wszystkie z ChPL)",
+          "tekst": "Cukrzyca (we wszystkich wskazaniach z ChPL)",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "DM2 + metformina, HbA1c >7%",
+          "tekst": "W doustnej terapii, w skojarzeniu z metforminą: cukrzyca typu 2 u pacjentów u których zastosowanie metforminy w maksymalnie tolerowanej dawce w monoterapii nie pozwala osiągnąć dobrej kontroli glikemii, wartość HbA1c>7% (przez co najmniej 3 miesiące)",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "linagliptyna",
+          "nazwa": "Linagliptyna",
+          "dawkowanie": "5 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Trajenta",
+              "producent": "boehringer-ingelheim",
+              "dawki": [
+                "5 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 219
+            }
+          ]
+        },
+        {
+          "id": "sitagliptyna",
+          "nazwa": "Sitagliptyna",
+          "dawkowanie": "100 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 44-30: maks. 50 mg\neGFR <30: maks. 25 mg"
+          },
+          "leki": [
+            {
+              "nazwa": "Lonamo",
+              "producent": "egis",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 20,
+                "max": 50
+              }
+            },
+            {
+              "nazwa": "Maysiglu",
+              "producent": "krka",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 19,
+                "max": 37
+              }
+            },
+            {
+              "nazwa": "Sigletic",
+              "producent": "polpharma",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 30
+            },
+            {
+              "nazwa": "Sitagliptin Adamed",
+              "producent": "adamed",
+              "dawki": [
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Symgliptin",
+              "producent": "farmak",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 30
+            }
+          ]
+        },
+        {
+          "id": "wildagliptyna",
+          "nazwa": "Wildagliptyna",
+          "dawkowanie": "50 mg 2 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR <50: maks. 50 mg/d"
+          },
+          "leki": [
+            {
+              "nazwa": "Anvildis",
+              "producent": "vipharm",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 50
+              }
+            },
+            {
+              "nazwa": "Glypvilo",
+              "producent": "krka",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 41
+            },
+            {
+              "nazwa": "Viglita",
+              "producent": "zentiva",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glp-1-ra",
+      "nazwa": "Agoniści receptora GLP-1",
+      "skrot": "GLP-1 RA",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "DM2, ≥2 leki, HbA1c ≥7,5%, BMI ≥30, b. duże ryzyko SN",
+          "tekst": "Cukrzyca typu 2 u pacjentów leczonych co najmniej dwoma lekami hipoglikemizującymi, z HbA1c ≥ 7,5%, z otyłością definiowaną jako BMI ≥30 kg/m2 oraz bardzo wysokim ryzykiem sercowo-naczyniowym rozumianym jako:\n1) potwierdzona choroba sercowo-naczyniowa, lub\n2) uszkodzenie innych narządów objawiające się poprzez:\n- białkomocz lub\n- przerost lewej komory lub\n- retinopatię, lub\n3) obecność 2 lub więcej głównych czynników ryzyka spośród wymienionych poniżej:\n- wiek ≥ 55 lat dla mężczyzn, ≥60 lat dla kobiet,\n- dyslipidemia,\n- nadciśnienie tętnicze,\n- palenie tytoniu",
+          "tagi": [
+            "Cukrzyca",
+            "Otyłość"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "dulaglutyd",
+          "nazwa": "Dulaglutyd",
+          "dawkowanie": "0,75 mg 1 ×/tydz. (monoterapia)\n1,5 mg 1 ×/tydz. (leczenie skojarz.)",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "p/wsk. przy eGFR <15"
+          },
+          "leki": [
+            {
+              "nazwa": "Trulicity",
+              "producent": "eli-lilly",
+              "dawki": [
+                "0,75 mg",
+                "1,5 mg",
+                "3 mg",
+                "4,5 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 197
+            }
+          ]
+        },
+        {
+          "id": "liraglutyd",
+          "nazwa": "Liraglutyd",
+          "dawkowanie": "pocz. 0,6 mg;\n1,2 – 1,8 mg/tydz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Plyzari",
+              "producent": "zentiva",
+              "dawki": [
+                "6 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 290
+            },
+            {
+              "nazwa": "Polidia",
+              "producent": "polpharma",
+              "dawki": [
+                "6 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 319
+            },
+            {
+              "nazwa": "Saxenda",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "6 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 300
+            },
+            {
+              "nazwa": "Victoza",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "6 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 300
+            }
+          ]
+        },
+        {
+          "id": "semaglutyd-s-c",
+          "nazwa": "Semaglutyd s.c.",
+          "dawkowanie": "0,25 – 2,0 mg/tydz.;\n0,25 – 7,2 mg/tydz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Ozempic",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "0,25 mg",
+                "0,5 mg",
+                "1 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 404
+            },
+            {
+              "nazwa": "Wegovy",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "0,25 mg",
+                "0,5 mg",
+                "1 mg",
+                "1,7 mg",
+                "2,4 mg",
+                "7,2 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 529,
+                "max": 839
+              }
+            }
+          ]
+        },
+        {
+          "id": "semaglutyd-p-o",
+          "nazwa": "Semaglutyd p.o.",
+          "dawkowanie": "pocz. 1,5 mg/dz.;\n4 – 9 mg/dz.;\n1,5 – 25 mg/dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Rybelsus",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "1,5 mg",
+                "4 mg",
+                "9 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 589
+            },
+            {
+              "nazwa": "Wegovy",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "1,5 mg",
+                "4 mg",
+                "9 mg",
+                "25 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 529,
+                "max": 860
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gip-glp-1",
+      "nazwa": "Podwójni agoniści receptorów GIP i GLP-1",
+      "skrot": "GIP/GLP-1",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "tirzepatyd",
+          "nazwa": "Tirzepatyd",
+          "dawkowanie": "2,5 – 15 mg/tydz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Mounjaro",
+              "producent": "eli-lilly",
+              "dawki": [
+                "5 mg",
+                "7,5 mg",
+                "10 mg",
+                "12,5 mg",
+                "15 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 1099,
+                "max": 1938
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sglt2",
+      "nazwa": "Inhibitory SGLT2",
+      "skrot": "Flozyny",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "PChN; DM2 b. duże ryzyko SN; HF",
+          "tekst": "Przewlekła choroba nerek u dorosłych pacjentów z\n- eGFR <60 ml/min/1.73m2,\n- albuminurią lub białkomoczem oraz\n- leczonych terapią opartą na ACE-i/ARB nie krócej niż 4 tygodnie lub z przeciwskazaniami do tych terapii.;\nCukrzyca typu 2, u pacjentów stosujących co najmniej jeden lek hipoglikemizujący, z HbA1c ≥7% oraz bardzo wysokim ryzykiem sercowo-naczyniowym rozumianym jako:\n1. potwierdzona choroba sercowo-naczyniowa, lub\n2. uszkodzenie innych narządów objawiające się poprzez:\n     białkomocz lub przerost lewej komory lub retinopatię, lub\n3. obecność 3 lub więcej głównych czynników ryzyka spośród wymienionych poniżej:\n- wiek ≥55 lat dla mężczyzn i ≥60 lat dla kobiet,\n- dyslipidemia,\n- nadciśnienie tętnicze,\n- palenie tytoniu,\n- otyłość;\nPrzewlekła niewydolność serca u dorosłych pacjentów w pełnym zakresie LVEF oraz utrzymującymi się objawami choroby w klasie II-IV NYHA:\n- pomimo zastosowania terapii opartej na ACEi (lub ARB/ARNi) i lekach z grupy betaadrenolityków oraz jeśli wskazane antagonistach receptora mineralokortykoidów (z frakcją wyrzutową z LVEF ≤40%) lub\n- pomimo zastosowania terapii opartej na ACEi (lub ARB/ARNi) i lekach z grupy betaadrenolityków oraz jeśli wskazane diuretykach (z frakcją wyrzutową z LVEF>40%)",
+          "tagi": [
+            "PChN",
+            "Cukrzyca",
+            "HF"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Cukrzyca",
+          "tekst": "Cukrzyca typu 2, u pacjentów stosujących co najmniej jeden lek hipoglikemizujący, z HbA1c ≥7% oraz bardzo wysokim ryzykiem sercowo-naczyniowym rozumianym jako:\n1. potwierdzona choroba sercowo-naczyniowa, lub\n2. uszkodzenie innych narządów objawiające się poprzez:\n     białkomocz lub przerost lewej komory lub retinopatię, lub\n3. obecność 3 lub więcej głównych czynników ryzyka spośród wymienionych poniżej:\n- wiek ≥55 lat dla mężczyzn i ≥60 lat dla kobiet,\n- dyslipidemia,\n- nadciśnienie tętnicze,\n- palenie tytoniu,\n- otyłość;",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "PChN eGFR 20–45; DM2; HF",
+          "tekst": "Przewlekła choroba nerek u dorosłych pacjentów z:\n- eGFR w zakresie od ≥ 20 ml/min/1,73 m2 do < 45 ml/min/1,73 m2, stosujących leczenie oparte na ACEi/ARB co najmniej 4 tygodnie lub z przeciwwskazaniem do stosowania takiej terapii, lub\n- eGFR w zakresie od ≥ 45 ml/min/1,73 m2 do < 90 ml/min/1,73 m2 oraz albuminurią lub białkomoczem, stosujących leczenie oparte na ACEi/ARB co najmniej 4 tygodnie lub z przeciwwskazaniem do stosowania takiej terapii;\nCukrzyca i niewydolność serca jak w (1)",
+          "tagi": [
+            "PChN",
+            "Cukrzyca",
+            "HF"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "dapagliflozyna",
+          "nazwa": "Dapagliflozyna",
+          "dawkowanie": "10 mg 1 × dz.",
+          "nerki": {
+            "korekta": "zalezy",
+            "opis": "- można rozpocząć przy eGFR >= 25\n- kontynuuj przy eGFR <30 przy dobrej tolerancji"
+          },
+          "leki": [
+            {
+              "nazwa": "Daforbis",
+              "producent": "viatris",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 70
+            },
+            {
+              "nazwa": "Dalzior",
+              "producent": "teva",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 65
+            },
+            {
+              "nazwa": "Dapazyna",
+              "producent": "hasco",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 68
+            },
+            {
+              "nazwa": "Diaflix",
+              "producent": "polpharma",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 73
+            },
+            {
+              "nazwa": "Forxiga",
+              "producent": "astrazeneca",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 145
+            }
+          ]
+        },
+        {
+          "id": "empagliflozyna",
+          "nazwa": "Empagliflozyna",
+          "dawkowanie": "10 mg 1 × dz. (do 25 mg)",
+          "nerki": {
+            "korekta": "zalezy",
+            "opis": "- możesz rozpocząć przy eGFR >= 20\n- możesz kontynuować przy eGFR <15 przy dobrej tolerancji"
+          },
+          "leki": [
+            {
+              "nazwa": "Jardiance",
+              "producent": "boehringer-ingelheim",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 145
+            }
+          ]
+        },
+        {
+          "id": "kanagliflozyna",
+          "nazwa": "Kanagliflozyna",
+          "dawkowanie": "100 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "przy eGFR <30 kontynuuj leczenie (100 mg), ale nie rozpoczynaj leczenia; odstaw przy dializach"
+          },
+          "leki": [
+            {
+              "nazwa": "Invokana",
+              "producent": "mundipharma",
+              "dawki": [
+                "100 mg",
+                "300 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su",
+      "nazwa": "Pochodne sulfonylomocznika",
+      "skrot": "SU",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Cukrzyca",
+          "tekst": "Cukrzyca",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "gliklazyd",
+          "nazwa": "Gliklazyd",
+          "dawkowanie": "30 – 120 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR <60: ryzyko hipoglikemii\n\neGFR <30: p/wsk\n\npreferowany w PChN, bo metabolizowany w wątrobie"
+          },
+          "leki": [
+            {
+              "nazwa": "Diaprel MR",
+              "producent": "servier",
+              "dawki": [
+                "30 mg",
+                "60 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 32
+            },
+            {
+              "nazwa": "Gliclada",
+              "producent": "krka",
+              "dawki": [
+                "30 mg",
+                "60 mg",
+                "90 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Symazide MR",
+              "producent": "farmak",
+              "dawki": [
+                "30 mg",
+                "60 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            }
+          ]
+        },
+        {
+          "id": "glimepiryd",
+          "nazwa": "Glimepiryd",
+          "dawkowanie": "1 – 6 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR <60: ryzyko hipoglikemii\n\neGFR <30: p/wsk\n\npreferuj gliklazyd, bo metabolizowany w wątrobie"
+          },
+          "leki": [
+            {
+              "nazwa": "Amaryl",
+              "producent": "sanofi",
+              "dawki": [
+                "1 mg",
+                "2 mg",
+                "3 mg",
+                "4 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 7,
+                "max": 18
+              }
+            },
+            {
+              "nazwa": "Glibetic",
+              "producent": "polpharma",
+              "dawki": [
+                "1 mg",
+                "2 mg",
+                "3 mg",
+                "4 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 20
+              }
+            },
+            {
+              "nazwa": "GlimeHexal",
+              "producent": "sandoz",
+              "dawki": [
+                "1 mg",
+                "2 mg",
+                "3 mg",
+                "4 mg",
+                "6 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 26
+              }
+            },
+            {
+              "nazwa": "Symglic",
+              "producent": "farmak",
+              "dawki": [
+                "1 mg",
+                "2 mg",
+                "3 mg",
+                "4 mg",
+                "6 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 26
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-glukozydaza",
+      "nazwa": "Inhibitory α-glukozydazy",
+      "skrot": "Inhibitory α-glukozydazy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "akarboza",
+          "nazwa": "Akarboza",
+          "dawkowanie": "stopniowo\ndo 100 mg 3 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Adeksa",
+              "producent": "polfarmex",
+              "dawki": [
+                "50 mg",
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 19
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insuliny-bazalne",
+      "nazwa": "Insuliny długo działające",
+      "skrot": "Insuliny bazalne",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Cukrzyca >2 r.ż.",
+          "tekst": "Cukrzyca >2 rż.",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Cukrzyca >6 r.ż.",
+          "tekst": "Cukrzyca >6 rż.",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "Cukrzyca >1 r.ż.",
+          "tekst": "Cukrzyca >1 rż.",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 4,
+          "etykieta": "Cukrzyca >1 r.ż. (tylko 10 wkładów)",
+          "tekst": "Cukrzyca >1 rż. (dot. tylko 10 wkładów)",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "glargine",
+          "nazwa": "Glargine",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Abasaglar",
+              "producent": "eli-lilly",
+              "dawki": [
+                "wkłady; 100 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 310
+            },
+            {
+              "nazwa": "Lantus",
+              "producent": "sanofi",
+              "dawki": [
+                "wkłady; 100 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 196
+            },
+            {
+              "nazwa": "Lantus SoloStar",
+              "producent": "sanofi",
+              "dawki": [
+                "wstrzykiwacze; 100 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 196
+            },
+            {
+              "nazwa": "Toujeo",
+              "producent": "sanofi",
+              "dawki": [
+                "wstrzykiwacze; 300 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 535
+            }
+          ]
+        },
+        {
+          "id": "detemir",
+          "nazwa": "Detemir",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Levemir",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "wkłady; 100 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    3
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 207
+            }
+          ]
+        },
+        {
+          "id": "degludec",
+          "nazwa": "Degludec",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Tresiba",
+              "producent": "novo-nordisk",
+              "dawki": [
+                "wkłady i wstrzykiwacze; 100 j./ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    4
+                  ]
+                }
+              ],
+              "senior": false,
+              "cena": 402
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "met-sglt2",
+      "nazwa": "Metformina + flozyna",
+      "skrot": "MET + SGLT2",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "metformina-dapagliflozyna",
+          "nazwa": "Metformina + Dapagliflozyna",
+          "sklad": [
+            "metformina",
+            "dapagliflozyna"
+          ],
+          "leki": [
+            {
+              "nazwa": "Diaflix Combo",
+              "producent": "polpharma",
+              "dawki": [
+                "5 mg + 850 mg",
+                "5 mg + 1000 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 75
+            },
+            {
+              "nazwa": "Xigduo",
+              "producent": "astrazeneca",
+              "dawki": [
+                "6 mg + 850 mg",
+                "5 mg + 1000 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "met-dpp-4",
+      "nazwa": "Metformina + gliptyna",
+      "skrot": "MET + DPP-4",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "DM2 + metformina, HbA1c >7%",
+          "tekst": "W doustnej terapii, w skojarzeniu z metforminą: cukrzyca typu 2 u pacjentów u których zastosowanie metforminy w maksymalnie tolerowanej dawce w monoterapii nie pozwala osiągnąć dobrej kontroli glikemii, wartość HbA1c>7% (przez co najmniej 3 miesiące)",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "metformina-sitagliptyna",
+          "nazwa": "Metformina + Sitagliptyna",
+          "sklad": [
+            "metformina",
+            "sitagliptyna"
+          ],
+          "leki": [
+            {
+              "nazwa": "Depepsit Met",
+              "producent": "adamed",
+              "dawki": [
+                "50+500 mg",
+                "50+1000 mg",
+                "100+1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 60
+            },
+            {
+              "nazwa": "Jamesi",
+              "producent": "zentiva",
+              "dawki": [
+                "50 mg + 850 mg",
+                "50 mg + 1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 31
+            },
+            {
+              "nazwa": "Lonamo Duo",
+              "producent": "egis",
+              "dawki": [
+                "50 mg + 850 mg",
+                "50 mg + 1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 42
+            },
+            {
+              "nazwa": "Maymetsi",
+              "producent": "krka",
+              "dawki": [
+                "50 mg + 850 mg",
+                "50 mg + 1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 39
+            },
+            {
+              "nazwa": "Metformax Combi",
+              "producent": "teva",
+              "dawki": [
+                "50 mg + 850 mg",
+                "50 mg + 1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 42,
+                "max": 46
+              }
+            },
+            {
+              "nazwa": "Metsigletic",
+              "producent": "polpharma",
+              "dawki": [
+                "50 mg + 850 mg",
+                "50 mg + 1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 31
+            }
+          ]
+        },
+        {
+          "id": "metformina-wildagliptyna",
+          "nazwa": "Metformina + Wildagliptyna",
+          "sklad": [
+            "metformina",
+            "wildagliptyna"
+          ],
+          "leki": [
+            {
+              "nazwa": "Anvildis Duo",
+              "producent": "vipharm",
+              "dawki": [
+                "50+850 mg",
+                "50+1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 33
+            },
+            {
+              "nazwa": "Vimetso",
+              "producent": "krka",
+              "dawki": [
+                "50+850 mg",
+                "50+1000 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insulina-glp-1",
+      "nazwa": "Insulina długo działająca + agonista GLP-1",
+      "skrot": "Insulina + GLP-1",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "DM2, ≥2 leki, HbA1c ≥7,5%, BMI ≥30, b. duże ryzyko SN",
+          "tekst": "Cukrzyca typu 2 u pacjentów leczonych co najmniej dwoma lekami hipoglikemizującymi, z HbA1c ≥ 7,5%, z otyłością definiowaną jako BMI ≥30 kg/m2 oraz bardzo wysokim ryzykiem sercowo-naczyniowym rozumianym jako:\n1) potwierdzona choroba sercowo-naczyniowa, lub\n2) uszkodzenie innych narządów objawiające się poprzez:\n- białkomocz lub\n- przerost lewej komory lub\n- retinopatię, lub\n3) obecność 2 lub więcej głównych czynników ryzyka spośród wymienionych poniżej:\n- wiek ≥ 55 lat dla mężczyzn, ≥60 lat dla kobiet,\n- dyslipidemia,\n- nadciśnienie tętnicze,\n- palenie tytoniu",
+          "tagi": [
+            "Cukrzyca",
+            "Otyłość"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "glargine-liksysenatyd",
+          "nazwa": "Glargine + Liksysenatyd",
+          "sklad": [
+            "glargine",
+            "liksysenatyd"
+          ],
+          "leki": [
+            {
+              "nazwa": "Suliqua",
+              "producent": "sanofi",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 316,
+                "max": 406
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": [
+    {
+      "tytul": "Cele terapeutyczne HbA1c",
+      "kolumny": [
+        "Docelowa wartość HbA1c",
+        "Grupa pacjentów"
+      ],
+      "wiersze": [
+        [
+          "**<6,5%**",
+          "Kobiety z cukrzycą przedciążową lub planujące ciążę"
+        ],
+        [
+          "**<6,0%**",
+          "Kobiety w II i III trymestrze ciąży, jeżeli nie wiąże się to z większym ryzykiem hipoglikemii"
+        ],
+        [
+          "**≤6,5%**",
+          "Chorzy na cukrzycę typu 2 trwającą krótko (<5 lat)"
+        ],
+        [
+          "**8,0–8,5%**",
+          "Osoby w zaawansowanym wieku z wieloletnią cukrzycą i istotnymi powikłaniami (przebyty zawał serca i/lub udar mózgu) i/lub licznymi chorobami towarzyszącymi, gdy przewidywany czas przeżycia jest krótszy niż 10 lat"
+        ],
+        [
+          "**≤7,0%**",
+          "Pozostali pacjenci, w tym osoby z cukrzycą w wieku >65. roku życia, u których przewiduje się przeżycie dłuższe niż 10 lat"
+        ]
+      ]
+    }
+  ]
+}

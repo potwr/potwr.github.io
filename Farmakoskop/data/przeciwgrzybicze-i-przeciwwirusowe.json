@@ -1,0 +1,24 @@
+{
+  "id": "przeciwgrzybicze-i-przeciwwirusowe",
+  "nazwa": "Przeciwgrzybicze i przeciwwirusowe",
+  "skrot": "Grzyby/wirusy",
+  "grupy": [
+    {
+      "id": "przeciwgrzybicze",
+      "nazwa": "Leki przeciwgrzybicze",
+      "skrot": "Przeciwgrzybicze",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "przeciwwirusowe",
+      "nazwa": "Leki przeciwwirusowe",
+      "skrot": "Przeciwwirusowe",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    }
+  ],
+  "sciagi": []
+}

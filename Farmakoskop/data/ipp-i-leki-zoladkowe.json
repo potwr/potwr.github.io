@@ -1,0 +1,393 @@
+{
+  "id": "ipp-i-leki-zoladkowe",
+  "nazwa": "IPP i leki żołądkowe",
+  "skrot": "Żołądkowe",
+  "grupy": [
+    {
+      "id": "ipp",
+      "nazwa": "Inhibitory pompy protonowej",
+      "skrot": "IPP",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "We wszystkich zarejestrowanych wskazaniach",
+          "tekst": "",
+          "tagi": [
+            "Refluks"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "esomeprazol",
+          "nazwa": "Esomeprazol",
+          "dawkowanie": "20 – 40 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Emanera",
+              "producent": "krka",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 47
+              }
+            },
+            {
+              "nazwa": "Helides",
+              "producent": "zentiva",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Mesopral",
+              "producent": "polpharma",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            }
+          ]
+        },
+        {
+          "id": "dekslanzoprazol",
+          "nazwa": "Dekslanzoprazol",
+          "dawkowanie": "30 – 60 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Dexilant",
+              "producent": "takeda-pharma",
+              "dawki": [
+                "30 mg",
+                "60 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            }
+          ]
+        },
+        {
+          "id": "omeprazol",
+          "nazwa": "Omeprazol",
+          "dawkowanie": "20 – 40 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Bioprazol",
+              "producent": "biofarm",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Gasec-20",
+              "producent": "teva",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Helicid 20",
+              "producent": "zentiva",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Ortanol",
+              "producent": "sandoz",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            },
+            {
+              "nazwa": "Polprazol",
+              "producent": "polpharma",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Polprazol PPH",
+              "producent": "polpharma",
+              "dawki": [
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Prazol",
+              "producent": "adamed",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            }
+          ]
+        },
+        {
+          "id": "pantoprazol",
+          "nazwa": "Pantoprazol",
+          "dawkowanie": "20 – 40 mg/d",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Anesteloc",
+              "producent": "adamed",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Contix",
+              "producent": "lek-am",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Controloc",
+              "producent": "takeda-pharma",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "IPP",
+              "producent": "sandoz",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Nolpaza",
+              "producent": "krka",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Ozzion",
+              "producent": "zentiva",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            },
+            {
+              "nazwa": "Panrazol",
+              "producent": "actavis",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prokinetyki",
+      "nazwa": "Leki prokinetyczne",
+      "skrot": "Prokinetyki",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "przeciwwymiotne",
+      "nazwa": "Leki przeciwwymiotne",
+      "skrot": "Przeciwwymiotne",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    }
+  ],
+  "sciagi": []
+}

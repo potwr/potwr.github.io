@@ -1,0 +1,64 @@
+{
+  "id": "astma-i-pochp",
+  "nazwa": "Astma i POChP",
+  "skrot": "Astma/POChP",
+  "grupy": [
+    {
+      "id": "saba",
+      "nazwa": "Krótko działający β2-mimetycy",
+      "skrot": "SABA",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "laba",
+      "nazwa": "Długo działający β2-mimetycy",
+      "skrot": "LABA",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "lama",
+      "nazwa": "Długo działający antagoniści receptorów muskarynowych",
+      "skrot": "LAMA",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "wgks",
+      "nazwa": "Glikokortykosteroidy wziewne",
+      "skrot": "wGKS",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "wgks-laba",
+      "nazwa": "Glikokortykosteroid wziewny + LABA",
+      "skrot": "wGKS + LABA",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "laba-lama",
+      "nazwa": "LABA + LAMA",
+      "skrot": "LABA + LAMA",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "wgks-laba-lama",
+      "nazwa": "Glikokortykosteroid wziewny + LABA + LAMA",
+      "skrot": "wGKS + LABA + LAMA",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": []
+    }
+  ],
+  "sciagi": []
+}

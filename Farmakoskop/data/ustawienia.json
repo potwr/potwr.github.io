@@ -1,0 +1,79 @@
+{
+  "poziomy": [
+    {
+      "id": 1,
+      "nazwa": "Polska",
+      "kraje": [
+        "PL"
+      ]
+    },
+    {
+      "id": 2,
+      "nazwa": "Unia Europejska",
+      "kraje": [
+        "@UE"
+      ]
+    },
+    {
+      "id": 3,
+      "nazwa": "Szwajcaria, Wielka Brytania, Ukraina",
+      "kraje": [
+        "CH",
+        "GB",
+        "UA"
+      ]
+    },
+    {
+      "id": 4,
+      "nazwa": "Kanada, Korea Południowa",
+      "kraje": [
+        "CA",
+        "KR"
+      ]
+    },
+    {
+      "id": 5,
+      "nazwa": "USA, Indie i pozostałe",
+      "kraje": [
+        "US",
+        "IN",
+        "@INNE"
+      ]
+    }
+  ],
+  "unikane": [
+    "IL"
+  ],
+  "tagi": [
+    "NT",
+    "HF",
+    "ChNS",
+    "AF",
+    "ŻChZZ",
+    "Cukrzyca",
+    "Otyłość",
+    "PChN",
+    "Dyslipidemia",
+    "Prewencja SN",
+    "Depresja",
+    "Lęk",
+    "Choroby psychiczne",
+    "Ból neuropatyczny",
+    "Zakażenia",
+    "Insulinooporność",
+    "Półpasiec",
+    "Pneumokoki",
+    "RSV",
+    "Ciąża",
+    "Szczepienia",
+    "Alloplastyka",
+    "Astma",
+    "POChP",
+    "Alergia",
+    "Choroba refluksowa",
+    "Zakażenia grzybicze",
+    "Zakażenia wirusowe",
+    "Niedokrwistość",
+    "Choroby skóry"
+  ]
+}

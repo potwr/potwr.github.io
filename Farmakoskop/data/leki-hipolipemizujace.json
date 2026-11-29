@@ -1,0 +1,1193 @@
+{
+  "id": "leki-hipolipemizujace",
+  "nazwa": "Normolipemizujące",
+  "skrot": "Lipidy",
+  "grupy": [
+    {
+      "id": "statyny",
+      "nazwa": "Statyny",
+      "skrot": "Statyny",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Hipercholesterolemia; prewencja SN",
+          "tekst": "Hipercholesterolemia; zapobieganie zdarzeniom sercowym",
+          "tagi": [
+            "Dyslipidemia",
+            "Prewencja SN"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "atorwastatyna",
+          "nazwa": "Atorwastatyna",
+          "dawkowanie": "10 – 80 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Apo-Atorva",
+              "producent": "aurovitas",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg",
+                "60 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Atoris",
+              "producent": "krka",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg",
+                "60 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 51
+              }
+            },
+            {
+              "nazwa": "Atorvasterol",
+              "producent": "polpharma",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 38
+              }
+            },
+            {
+              "nazwa": "Atorvox",
+              "producent": "teva",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Atrox",
+              "producent": "biofarm",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 41
+              }
+            },
+            {
+              "nazwa": "Lambrinex",
+              "producent": "s-lab",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 7,
+                "max": 23
+              }
+            },
+            {
+              "nazwa": "Torvacard",
+              "producent": "zentiva",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 45
+              }
+            },
+            {
+              "nazwa": "Tulip",
+              "producent": "sandoz",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 52
+              }
+            }
+          ]
+        },
+        {
+          "id": "rozuwastatyna",
+          "nazwa": "Rozuwastatyna",
+          "dawkowanie": "5 – 40 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 30-59 rozpoczynaj od 5 mg\neGFR <30 nie stosuj"
+          },
+          "leki": [
+            {
+              "nazwa": "Romazic",
+              "producent": "polpharma",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 33
+              }
+            },
+            {
+              "nazwa": "Rosutrox",
+              "producent": "biofarm",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Roswera",
+              "producent": "krka",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 34
+              }
+            },
+            {
+              "nazwa": "Suvardio",
+              "producent": "sandoz",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Zahron",
+              "producent": "adamed",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 5,
+                "max": 31
+              }
+            },
+            {
+              "nazwa": "Zaranta",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "15 mg",
+                "20 mg",
+                "30 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 31
+              }
+            }
+          ]
+        },
+        {
+          "id": "lowastatyna",
+          "nazwa": "Lowastatyna",
+          "dawkowanie": "20 – 80 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Liprox",
+              "producent": "biofarm",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15
+            },
+            {
+              "nazwa": "Lovasterol",
+              "producent": "polpharma",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15
+            }
+          ]
+        },
+        {
+          "id": "pitawastatyna",
+          "nazwa": "Pitawastatyna",
+          "dawkowanie": "1 – 4 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Ostrożność przy eGFR <60"
+          },
+          "leki": [
+            {
+              "nazwa": "Pitamet",
+              "producent": "teva",
+              "dawki": [
+                "2 mg",
+                "4 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 28,
+                "max": 41
+              }
+            }
+          ]
+        },
+        {
+          "id": "simwastatyna",
+          "nazwa": "Simwastatyna",
+          "dawkowanie": "5 – 40 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Przy eGFR <30 preferuj do 10 mg"
+          },
+          "leki": [
+            {
+              "nazwa": "Simvacard",
+              "producent": "zentiva",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 21
+              }
+            },
+            {
+              "nazwa": "Simvasterol",
+              "producent": "polpharma",
+              "dawki": [
+                "10 mg",
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 27
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezetymib",
+      "nazwa": "Inhibitory wchłaniania cholesterolu",
+      "skrot": "Ezetymib",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Ze statyną lub nietolerancja ≥2 statyn; ryzyko SN ≥ duże",
+          "tekst": "Leczenie uzupełniające w trakcie leczenia statyną lub włączane jednocześnie ze statyną albo leczenie w przypadku stwierdzenia nietolerancji co najmniej 2 statyn – jednej w najmniejszej początkowej dawce na dobę i drugiej w dowolnej dostępnej dawce przez okres leczenia nie krótszy niż 3 miesiące, w celu zapobiegania zdarzeniom sercowo-naczyniowym u pacjentów, u których ryzyko pierwszego lub kolejnego zdarzenia sercowo-naczyniowego oceniane jest jako co najmniej duże, wraz z działaniami mającymi na celu redukcję innych czynników ryzyka",
+          "tagi": [
+            "Dyslipidemia",
+            "Prewencja SN"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "ezetymib",
+          "nazwa": "Ezetymib",
+          "dawkowanie": "10 mg 1 × dz.",
+          "nerki": {
+            "korekta": "nie"
+          },
+          "leki": [
+            {
+              "nazwa": "Etibax",
+              "producent": "ranbaxy",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 13
+            },
+            {
+              "nazwa": "Ezehron",
+              "producent": "adamed",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 20
+            },
+            {
+              "nazwa": "Ezen",
+              "producent": "zentiva",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 20
+            },
+            {
+              "nazwa": "Lipegis",
+              "producent": "egis",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fibraty",
+      "nazwa": "Fibraty",
+      "skrot": "Fibraty",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Ciężka hipertriglicerydemia; mieszana – gdy statyny p/wsk.",
+          "tekst": "Ciężka hipertrójglicerydemia z niskim stężeniem cholesterolu o wysokiej gęstości (HDL) lub bez. Mieszana hiperlipidemia, jeżeli stosowanie statyn jest przeciwwskazane lub nie są one tolerowane",
+          "tagi": [
+            "Dyslipidemia"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "fenofibrat",
+          "nazwa": "Fenofibrat",
+          "dawkowanie": "145, 160, 200, 215\nlub 267 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 30-59: maks. 100 mg stand. lub 67 mg mikronizowanego\neGFR <30: p/wskazane"
+          },
+          "leki": [
+            {
+              "nazwa": "Grofibrat",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "160 mg",
+                "200 mg",
+                "215 mg",
+                "267 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 20,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Lipanthyl",
+              "producent": "viatris",
+              "dawki": [
+                "145 mg",
+                "160 mg",
+                "200 mg",
+                "215 mg",
+                "267 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 50
+              },
+              "uwagi": "145 mg bez refundacji"
+            }
+          ]
+        },
+        {
+          "id": "ciprofibrat",
+          "nazwa": "Ciprofibrat",
+          "dawkowanie": "100 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "eGFR 30-59: 100 mg co drugi dzień\neGFR <30: p/wskazane"
+          },
+          "leki": [
+            {
+              "nazwa": "Lipanor",
+              "producent": "sanofi",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statyna-eze",
+      "nazwa": "Statyna + ezetymib",
+      "skrot": "Statyna + EZE",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Terapia substytucyjna (hipercholesterolemia, ChNS/OZW)",
+          "tekst": "Leczenie wspomagające do stosowania wraz z dietą u pacjentów dorosłych z pierwotną hipercholesterolemią (heterozygotyczną i homozygotyczną rodzinną i nierodzinną) lub mieszaną hiperlipidemią już kontrolowaną za pomocą atorwastatyny i ezetymibu, które są podawane w takich samych dawkach; Zapobieganie zdarzeniom sercowo-naczyniowym, tj. jako leczenie substytucyjne u pacjentów z chorobą niedokrwienną serca i ostrym zespołem wieńcowym w wywiadzie, u których uzyskano kontrolę choroby stosując jednocześnie pojedyncze substancje czynne w osobnych produktach leczniczych, ale w takich samych dawkach, jak w produkcie złożonym.",
+          "tagi": [
+            "Dyslipidemia",
+            "ChNS",
+            "Prewencja SN"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Prewencja SN; substytucja hipercholesterolemii",
+          "tekst": "Zapobieganie zdarzeniom sercowo-naczyniowym;; leczenie substytucyjne pierwotnej hipercholesterolemii",
+          "tagi": [
+            "Dyslipidemia",
+            "Prewencja SN"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "atorwastatyna-ezetymib",
+          "nazwa": "Atorwastatyna + Ezetymib",
+          "sklad": [
+            "atorwastatyna",
+            "ezetymib"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Coatoris",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 29,
+                "max": 35
+              }
+            },
+            {
+              "nazwa": "Mizetam",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 26
+            },
+            {
+              "nazwa": "Tulip Combo",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 25,
+                "max": 62
+              }
+            }
+          ]
+        },
+        {
+          "id": "rozuwastatyna-ezetymib",
+          "nazwa": "Rozuwastatyna + Ezetymib",
+          "sklad": [
+            "rozuwastatyna",
+            "ezetymib"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Coroswera",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 23,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Ezehron Duo",
+              "producent": "adamed",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 25
+              }
+            },
+            {
+              "nazwa": "Romazic Plus",
+              "producent": "polpharma",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 22
+            },
+            {
+              "nazwa": "Rozesta",
+              "producent": "zentiva",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 23
+            },
+            {
+              "nazwa": "Suvardio Plus",
+              "producent": "sandoz",
+              "dawki": [],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 23,
+                "max": 25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statyna-nt",
+      "nazwa": "Statyna + leki hipotensyjne",
+      "skrot": "Statyna + NT",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "atorwastatyna-amlodypina",
+          "nazwa": "Atorwastatyna + Amlodypina",
+          "sklad": [
+            "atorwastatyna",
+            "amlodypina"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Amlator",
+              "producent": "gedeon-richter",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 31
+              }
+            }
+          ]
+        },
+        {
+          "id": "atorwastatyna-amlodypina-peryndopryl",
+          "nazwa": "Atorwastatyna + Amlodypina + Peryndopryl",
+          "sklad": [
+            "atorwastatyna",
+            "amlodypina",
+            "peryndopryl"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Triveram",
+              "producent": "servier",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 54,
+                "max": 78
+              }
+            }
+          ]
+        },
+        {
+          "id": "rozuwastatyna-walsartan",
+          "nazwa": "Rozuwastatyna + Walsartan",
+          "sklad": [
+            "rozuwastatyna",
+            "walsartan"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Valarox",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 27,
+                "max": 31
+              }
+            }
+          ]
+        },
+        {
+          "id": "rozuwastatyna-peryndopryl-indapamid",
+          "nazwa": "Rozuwastatyna + Peryndopryl + Indapamid",
+          "sklad": [
+            "rozuwastatyna",
+            "peryndopryl",
+            "indapamid"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Roxiper",
+              "producent": "krka",
+              "dawki": [],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 30,
+                "max": 39
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sciagi": [
+    {
+      "tytul": "Strategie interwencji wg ryzyka S-N i stężenia LDL-C",
+      "kolumny": [
+        "Ryzyko S-N",
+        "Stężenie LDL-C [mg/dl] · <55",
+        "Stężenie LDL-C [mg/dl] · 55-70",
+        "Stężenie LDL-C [mg/dl] · 70-100",
+        "Stężenie LDL-C [mg/dl] · 100-116",
+        "Stężenie LDL-C [mg/dl] · 116-190",
+        "Stężenie LDL-C [mg/dl] · >=190"
+      ],
+      "wiersze": [
+        [
+          "MAŁE",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "ZSŻ + ew. leczenie farm.",
+          {
+            "tekst": "n/d",
+            "info": "Nieleczona osoba ze stężeniem LDL-C ≥190 mg/dl jest obciążona co najmniej dużym ryzykiem"
+          }
+        ],
+        [
+          "UMIARKOWANE",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "ZSŻ + ew. leczenie farm.",
+          "ZSŻ + ew. leczenie farm.",
+          {
+            "tekst": "n/d",
+            "info": "Nieleczona osoba ze stężeniem LDL-C ≥190 mg/dl jest obciążona co najmniej dużym ryzykiem"
+          }
+        ],
+        [
+          "DUŻE",
+          "zmiana stylu życia",
+          "zmiana stylu życia",
+          "ZSŻ + ew. leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm."
+        ],
+        [
+          "BARDZO DUŻE\nPREWENCJA PIERWOTNA",
+          "ZSŻ + ew. leczenie farm.",
+          "ZSŻ + ew. leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm."
+        ],
+        [
+          "BARDZO DUŻE\nPREWENCJA WTÓRNA",
+          "ZSŻ + ew. leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm.",
+          "leczenie farm."
+        ]
+      ],
+      "uwagi": "ZSŻ = zmiana stylu życia"
+    },
+    {
+      "tytul": "Cele terapeutyczne leczenia hipercholesterolemii",
+      "kolumny": [
+        "Kategoria ryzyka",
+        "Cel pierwszorzędowy – LDL",
+        "Cel drugorzędowy – nie-HDL",
+        "Cel dodatkowy – TG"
+      ],
+      "wiersze": [
+        [
+          "Niskie",
+          "<115 mg/dl",
+          "<145 mg/dl",
+          "<150 mg/dl"
+        ],
+        [
+          "Umiarkowane",
+          "<100 mg/dl",
+          "<130 mg/dl",
+          "<150 mg/dl"
+        ],
+        [
+          "Duże",
+          "zmniejszenie o ≥50% wartości wyjściowej i <70 mg/dl",
+          "<100 mg/dl",
+          "<150 mg/dl"
+        ],
+        [
+          "Bardzo duże",
+          "zmniejszenie o ≥50% wartości wyjściowej i <55 mg/dl",
+          "<85 mg/dl",
+          "<150 mg/dl"
+        ],
+        [
+          "Ekstremalnie duże",
+          "zmniejszenie o ≥50% wartości wyjściowej i <35 mg/dl",
+          "<65 mg/dl",
+          "<150 mg/dl"
+        ]
+      ]
+    },
+    {
+      "tytul": "Intensywność leczenia",
+      "kolumny": [
+        "Wyjściowe LDL-C [mg/dl]",
+        "Statyna – średnia dawka¹",
+        "Statyna – średnia dawka¹ + ezetymib",
+        "Statyna – wysoka dawka²",
+        "Statyna – wysoka dawka² + ezetymib"
+      ],
+      "wiersze": [
+        [
+          "**175**",
+          "123",
+          "96",
+          "88",
+          "61"
+        ],
+        [
+          "**165**",
+          "116",
+          "91",
+          "83",
+          "58"
+        ],
+        [
+          "**155**",
+          "109",
+          "85",
+          "78",
+          "54"
+        ],
+        [
+          "**145**",
+          "102",
+          "80",
+          "73",
+          "51"
+        ],
+        [
+          "**135**",
+          "95",
+          "74",
+          "68",
+          "47"
+        ],
+        [
+          "**125**",
+          "88",
+          "69",
+          "63",
+          "44"
+        ],
+        [
+          "**115**",
+          "81",
+          "63",
+          "58",
+          "40"
+        ],
+        [
+          "**105**",
+          "74",
+          "58",
+          "53",
+          "37"
+        ],
+        [
+          "**95**",
+          "67",
+          "52",
+          "48",
+          "33"
+        ],
+        [
+          "**85**",
+          "60",
+          "47",
+          "43",
+          "30"
+        ],
+        [
+          "**75**",
+          "53",
+          "41",
+          "38",
+          "26"
+        ]
+      ],
+      "uwagi": "¹ Atorwastatyna 20–40 mg, rosuwastatyna 10–20 mg\n² Atorwastatyna 80 mg, rosuwastatyna 30 lub 40 mg"
+    }
+  ]
+}

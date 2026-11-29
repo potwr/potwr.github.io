@@ -1,0 +1,414 @@
+{
+  "grupy": [
+    {
+      "id": "krazenie",
+      "nazwa": "Układ krążenia",
+      "kody": [
+        {
+          "kod": "I10",
+          "nazwa": "Nadciśnienie tętnicze",
+          "tagi": [
+            "NT"
+          ]
+        },
+        {
+          "kod": "I11",
+          "nazwa": "Nadciśnienie z zajęciem serca",
+          "notatka": "Można refundować szczepionki",
+          "tagi": [
+            "NT"
+          ]
+        },
+        {
+          "kod": "I48",
+          "nazwa": "Migotanie przedsionków (AF)",
+          "tagi": [
+            "AF"
+          ]
+        },
+        {
+          "kod": "I50",
+          "nazwa": "Niewydolność serca (HF)",
+          "tagi": [
+            "HF"
+          ]
+        },
+        {
+          "kod": "I70",
+          "nazwa": "Miażdżyca",
+          "tagi": [
+            "Prewencja SN"
+          ]
+        },
+        {
+          "kod": "R00",
+          "nazwa": "Zaburzenia rytmu serca"
+        },
+        {
+          "kod": "R00.0",
+          "nazwa": "Tachykardia, nieokreślona"
+        },
+        {
+          "kod": "R00.2",
+          "nazwa": "Kołatanie serca"
+        },
+        {
+          "kod": "R00.8",
+          "nazwa": "Inne i nieokreślone zaburzenia rytmu serca"
+        },
+        {
+          "kod": "R03",
+          "nazwa": "Wysokie ciśnienie bez rozpoznanego nadciśnienia"
+        }
+      ]
+    },
+    {
+      "id": "metabolizm",
+      "nazwa": "Metabolizm i endokrynologia",
+      "kody": [
+        {
+          "kod": "E03",
+          "nazwa": "Niedoczynność tarczycy"
+        },
+        {
+          "kod": "E11",
+          "nazwa": "Cukrzyca typu 2",
+          "tagi": [
+            "Cukrzyca"
+          ]
+        },
+        {
+          "kod": "E78",
+          "nazwa": "Zaburzenia metabolizmu lipoprotein i inne lipidemie",
+          "tagi": [
+            "Dyslipidemia"
+          ]
+        },
+        {
+          "kod": "E78.0",
+          "nazwa": "Czysta hipercholesterolemia",
+          "tagi": [
+            "Dyslipidemia"
+          ]
+        },
+        {
+          "kod": "E79.0",
+          "nazwa": "Hiperurykemia bezobjawowa"
+        },
+        {
+          "kod": "E89.0",
+          "nazwa": "Niedoczynność tarczycy po tyreoidektomii"
+        },
+        {
+          "kod": "R73",
+          "nazwa": "Podwyższone stężenie glukozy we krwi (stan przedcukrzycowy)",
+          "tagi": [
+            "Insulinooporność"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oddechowy",
+      "nazwa": "Układ oddechowy",
+      "kody": [
+        {
+          "kod": "J00",
+          "nazwa": "Przeziębienie"
+        },
+        {
+          "kod": "J20.9",
+          "nazwa": "Zapalenie oskrzeli"
+        },
+        {
+          "kod": "J30.4",
+          "nazwa": "Alergiczne zapalenie błony śluzowej nosa",
+          "notatka": "Do refundacji Bellix",
+          "tagi": [
+            "Alergia"
+          ]
+        },
+        {
+          "kod": "J44.8",
+          "nazwa": "POChP",
+          "tagi": [
+            "POChP"
+          ]
+        },
+        {
+          "kod": "J45",
+          "nazwa": "Astma",
+          "tagi": [
+            "Astma"
+          ]
+        },
+        {
+          "kod": "R05",
+          "nazwa": "Kaszel"
+        }
+      ]
+    },
+    {
+      "id": "pokarmowy",
+      "nazwa": "Układ pokarmowy",
+      "kody": [
+        {
+          "kod": "K21",
+          "nazwa": "Choroba refluksowa (GERD)",
+          "tagi": [
+            "Choroba refluksowa"
+          ]
+        },
+        {
+          "kod": "K52",
+          "nazwa": "Nieżyt żołądkowo-jelitowy",
+          "notatka": "Nie trzeba zgłaszać do sanepidu"
+        },
+        {
+          "kod": "R10",
+          "nazwa": "Ból w okolicy brzucha i miednicy"
+        },
+        {
+          "kod": "R10.1",
+          "nazwa": "Ból nadbrzusza"
+        }
+      ]
+    },
+    {
+      "id": "moczowy",
+      "nazwa": "Nerki i drogi moczowe",
+      "kody": [
+        {
+          "kod": "N18",
+          "nazwa": "Przewlekła choroba nerek (PChN)",
+          "tagi": [
+            "PChN"
+          ]
+        },
+        {
+          "kod": "N30",
+          "nazwa": "Zapalenie pęcherza",
+          "tagi": [
+            "Zakażenia"
+          ]
+        },
+        {
+          "kod": "N39.0",
+          "nazwa": "Zakażenie układu moczowego (ZUM), ogólnie",
+          "tagi": [
+            "Zakażenia"
+          ]
+        },
+        {
+          "kod": "N40",
+          "nazwa": "Rozrost gruczołu krokowego (BPH)"
+        }
+      ]
+    },
+    {
+      "id": "ruch",
+      "nazwa": "Układ ruchu",
+      "kody": [
+        {
+          "kod": "M05/M06",
+          "nazwa": "Reumatoidalne zapalenie stawów (RZS)"
+        },
+        {
+          "kod": "M10",
+          "nazwa": "Dna moczanowa"
+        },
+        {
+          "kod": "M25.5",
+          "nazwa": "Ból stawu"
+        },
+        {
+          "kod": "M47",
+          "nazwa": "Zmiany zwyrodnieniowe kręgosłupa"
+        },
+        {
+          "kod": "M54",
+          "nazwa": "Bóle grzbietu"
+        },
+        {
+          "kod": "M54.3",
+          "nazwa": "Rwa kulszowa"
+        },
+        {
+          "kod": "M54.4",
+          "nazwa": "Rwa kulszowa z bólem lędźwiowo-krzyżowym"
+        },
+        {
+          "kod": "M70",
+          "nazwa": "Choroby tkanek miękkich związane z ich używaniem, przemęczeniem i przeciążeniem"
+        },
+        {
+          "kod": "M80/M81",
+          "nazwa": "Osteoporoza"
+        }
+      ]
+    },
+    {
+      "id": "skora",
+      "nazwa": "Skóra",
+      "kody": [
+        {
+          "kod": "L30",
+          "nazwa": "Inne zapalenie skóry",
+          "tagi": [
+            "Choroby skóry"
+          ]
+        },
+        {
+          "kod": "L50",
+          "nazwa": "Pokrzywka",
+          "tagi": [
+            "Alergia"
+          ]
+        },
+        {
+          "kod": "R20",
+          "nazwa": "Zaburzenia czucia skórnego"
+        },
+        {
+          "kod": "R23",
+          "nazwa": "Inne zmiany skórne"
+        },
+        {
+          "kod": "W57",
+          "nazwa": "Ugryzienie lub użądlenie przez niejadowitego owada i innego niejadowitego stawonoga"
+        }
+      ]
+    },
+    {
+      "id": "psychiatria",
+      "nazwa": "Psychiatria i uzależnienia",
+      "kody": [
+        {
+          "kod": "F10",
+          "nazwa": "Zaburzenia spowodowane używaniem alkoholu (ZZA)"
+        },
+        {
+          "kod": "F13",
+          "nazwa": "Zaburzenia spowodowane używaniem leków uspokajających i nasennych (benzodiazepiny)"
+        },
+        {
+          "kod": "F17.2",
+          "nazwa": "Uzależnienie od nikotyny"
+        },
+        {
+          "kod": "F40",
+          "nazwa": "Zaburzenia lękowe w postaci fobii",
+          "tagi": [
+            "Lęk"
+          ]
+        },
+        {
+          "kod": "F41",
+          "nazwa": "Inne zaburzenia lękowe",
+          "tagi": [
+            "Lęk"
+          ]
+        },
+        {
+          "kod": "F43",
+          "nazwa": "Reakcja na ciężki stres i zaburzenia adaptacyjne"
+        },
+        {
+          "kod": "F99",
+          "nazwa": "Zaburzenie psychiczne nieokreślone inaczej"
+        },
+        {
+          "kod": "R45.5",
+          "nazwa": "Wrogość"
+        }
+      ]
+    },
+    {
+      "id": "inne",
+      "nazwa": "Objawy ogólne i inne",
+      "kody": [
+        {
+          "kod": "D64",
+          "nazwa": "Inne niedokrwistości",
+          "tagi": [
+            "Niedokrwistość"
+          ]
+        },
+        {
+          "kod": "H53",
+          "nazwa": "Zaburzenia widzenia"
+        },
+        {
+          "kod": "H53.9",
+          "nazwa": "Zaburzenia widzenia, nieokreślone"
+        },
+        {
+          "kod": "R53",
+          "nazwa": "Złe samopoczucie i zmęczenie"
+        },
+        {
+          "kod": "R68",
+          "nazwa": "Inne objawy i dolegliwości ogólne"
+        }
+      ]
+    },
+    {
+      "id": "z-kody",
+      "nazwa": "Kody Z (administracyjne i profilaktyka)",
+      "kody": [
+        {
+          "kod": "Z02.7",
+          "nazwa": "Wydanie zaświadczenia lekarskiego"
+        },
+        {
+          "kod": "Z03",
+          "nazwa": "Obserwacja"
+        },
+        {
+          "kod": "Z29",
+          "nazwa": "Profilaktyka",
+          "notatka": "Grypa; przy refundacji statyn Z29.8"
+        },
+        {
+          "kod": "Z32.1",
+          "nazwa": "Ciąża potwierdzona",
+          "tagi": [
+            "Ciąża"
+          ]
+        },
+        {
+          "kod": "Z56",
+          "nazwa": "Problemy związane z zatrudnieniem i bezrobociem"
+        },
+        {
+          "kod": "Z71.0",
+          "nazwa": "Osoba konsultująca się w imieniu innej osoby"
+        },
+        {
+          "kod": "Z71.2",
+          "nazwa": "Osoba konsultująca się w celu wyjaśnienia wyników badań"
+        },
+        {
+          "kod": "Z72.4",
+          "nazwa": "Nieodpowiednia dieta lub nawyki żywieniowe"
+        },
+        {
+          "kod": "Z73",
+          "nazwa": "Problemy związane z trudnościami życiowymi"
+        },
+        {
+          "kod": "Z76.0",
+          "nazwa": "Recepta"
+        },
+        {
+          "kod": "Z76.5",
+          "nazwa": "Symulant"
+        },
+        {
+          "kod": "Z91.1",
+          "nazwa": "Niestosowanie się do zaleceń i dyscypliny leczniczej"
+        }
+      ]
+    }
+  ]
+}
