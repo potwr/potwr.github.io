@@ -175,6 +175,11 @@
     "kraj": "US"
   },
   {
+    "id": "karo-pharma",
+    "nazwa": "Karo Pharma",
+    "kraj": "SE"
+  },
+  {
     "id": "krka",
     "nazwa": "Krka",
     "kraj": "SI"
@@ -295,6 +300,11 @@
     "kraj": "IN"
   },
   {
+    "id": "reckitt-benckiser",
+    "nazwa": "Reckitt Benckiser",
+    "kraj": "GB"
+  },
+  {
     "id": "recordati",
     "nazwa": "Recordati",
     "kraj": "IT"
@@ -368,6 +378,11 @@
     "id": "teva",
     "nazwa": "Teva",
     "kraj": "IL"
+  },
+  {
+    "id": "upsa",
+    "nazwa": "UPSA",
+    "kraj": "FR"
   },
   {
     "id": "viatris",

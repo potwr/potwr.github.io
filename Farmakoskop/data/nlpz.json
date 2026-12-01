@@ -1,6 +1,6 @@
 {
   "id": "nlpz",
-  "nazwa": "Przeciwzapalne i przeciwbólowe",
+  "nazwa": "Przeciwbólowe",
   "skrot": "Przeciwbólowe",
   "grupy": [
     {
@@ -124,7 +124,1371 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nlpz",
+      "nazwa": "Niesteroidowe leki przeciwzapalne",
+      "skrot": "NLPZ",
+      "typ": "mono",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie wskazania z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": [
+            "Choroby reumatyczne",
+            "Choroba zwyrodnieniowa stawów",
+            "Ból ostry"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Ból nowotworowy (poza ChPL)",
+          "tekst": "Ból w przebiegu chorób nowotworowych w przypadkach innych niż określone w ChPL",
+          "tagi": [
+            "Ból nowotworowy"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "aceklofenak",
+          "nazwa": "Aceklofenak",
+          "dawkowanie": "100 mg 2 × dz.",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Łagodne zaburzenia: brak danych o zmianie dawki, zachować ostrożność\nCiężkie zaburzenia: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Aceklik",
+              "producent": "orion",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 10,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Biofenac",
+              "producent": "gedeon-richter",
+              "dawki": [
+                "100 mg",
+                "sasz. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 17,
+                "max": 42
+              }
+            },
+            {
+              "nazwa": "Digavar",
+              "producent": "actavis",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 15,
+                "max": 42
+              }
+            }
+          ]
+        },
+        {
+          "id": "acemetacyna",
+          "nazwa": "Acemetacyna",
+          "dawkowanie": "Kaps. twarde: 60 mg 2–3 × dz. (maks. 600 mg/d)\nKaps. o przedłuż. uwalnianiu: 90 mg 1–2 × dz. (maks. 300 mg/d)",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzona czynność nerek: tylko pod ścisłym nadzorem medycznym, regularnie kontrolować czynność nerek\nChPL nie podaje przeciwwskazania nerkowego ani progu CrCl"
+          },
+          "leki": [
+            {
+              "nazwa": "Rantudil Forte",
+              "producent": "viatris",
+              "dawki": [
+                "60 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 34
+            },
+            {
+              "nazwa": "Rantudil Retard",
+              "producent": "viatris",
+              "dawki": [
+                "90 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 45
+            }
+          ]
+        },
+        {
+          "id": "celekoksyb",
+          "nazwa": "Celekoksyb",
+          "dawkowanie": "200 mg 1 × dz. lub 100 mg 2 × dz. (maks. 200 mg 2 × dz.)",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "CrCl <30 ml/min: przeciwwskazany\nLekkie lub umiarkowane zaburzenia: ograniczone doświadczenie, zachować ostrożność"
+          },
+          "leki": [
+            {
+              "nazwa": "Aclexa",
+              "producent": "krka",
+              "dawki": [
+                "100 mg",
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 74
+              }
+            },
+            {
+              "nazwa": "Celebrex",
+              "producent": "viatris",
+              "dawki": [
+                "100 mg",
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 64,
+                "max": 100
+              }
+            }
+          ]
+        },
+        {
+          "id": "deksibuprofen",
+          "nazwa": "Deksibuprofen",
+          "dawkowanie": "200–400 mg 3 × dz. (maks. 1,2 g/d)",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "GFR <30 ml/min: przeciwwskazany\nŁagodna lub umiarkowana niewydolność: dawka jak najmniejsza"
+          },
+          "leki": [
+            {
+              "nazwa": "Seractil",
+              "producent": "biofarm",
+              "dawki": [
+                "400 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 46
+              }
+            }
+          ]
+        },
+        {
+          "id": "deksketoprofen",
+          "nazwa": "Deksketoprofen",
+          "dawkowanie": "25 mg 3 × dz. (maks. 75 mg/d)",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "CrCl 60–89 ml/min: dawka początkowa zmniejszona do 50 mg/d\nCrCl ≤59 ml/min: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Dexak",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "25 mg",
+                "sasz. 25 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 9,
+                "max": 27
+              }
+            },
+            {
+              "nazwa": "Metafen Dexketoprofen",
+              "producent": "polpharma",
+              "dawki": [
+                "25 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 18
+            }
+          ]
+        },
+        {
+          "id": "diklofenak",
+          "nazwa": "Diklofenak",
+          "dawkowanie": "Tabl., kaps.: 50–200 mg/d w 2–3 dawkach podzielonych (maks. 200 mg/d)\nPostacie o przedłuż. uwalnianiu: 75–100 mg 1 × dz. lub 150 mg/d 1 × dz., lub w 2 daw. podz. (maks. 150 mg/d)\nCzopki: 50–150 mg/d w 2–3 daw. podz. (maks. 150 mg/d)",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Niewydolność nerek: przeciwwskazany\nŁagodne do umiarkowanych zaburzenia: brak zaleceń co do dawki, zachować ostrożność"
+          },
+          "leki": [
+            {
+              "nazwa": "Diclac",
+              "producent": "sandoz",
+              "dawki": [
+                "50 mg",
+                "czopki 50 mg",
+                "czopki 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 23,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "Diclac Duo",
+              "producent": "sandoz",
+              "dawki": [
+                "75 mg",
+                "150 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 10,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Dicloberl",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "czopki 50 mg",
+                "czopki 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 28
+              }
+            },
+            {
+              "nazwa": "Dicloberl retard",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 25
+            },
+            {
+              "nazwa": "DicloDuo",
+              "producent": "bausch",
+              "dawki": [
+                "75 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 16
+            },
+            {
+              "nazwa": "Dicloziaja",
+              "producent": "ziaja",
+              "dawki": [
+                "żel 10 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 10
+            },
+            {
+              "nazwa": "Glimbax",
+              "producent": "angelini",
+              "dawki": [
+                "płyn do płukania 0,74 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 27
+            },
+            {
+              "nazwa": "Majamil PPH",
+              "producent": "polpharma",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 28
+            },
+            {
+              "nazwa": "Majamil prolongatum",
+              "producent": "polpharma",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 11
+            },
+            {
+              "nazwa": "Olfen",
+              "producent": "teva",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 19
+            },
+            {
+              "nazwa": "Olfen SR",
+              "producent": "teva",
+              "dawki": [
+                "75 mg",
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 40
+              },
+              "uwagi": "100 mg bez refundacji"
+            }
+          ]
+        },
+        {
+          "id": "etorykoksyb",
+          "nazwa": "Etorykoksyb",
+          "dawkowanie": "30–60 mg 1 × dz. (maks. 120 mg 1 × dz.)",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "CrCl ≥30 ml/min: bez zmiany dawki\nCrCl <30 ml/min: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Coxitex",
+              "producent": "polpharma",
+              "dawki": [
+                "30 mg",
+                "60 mg",
+                "90 mg",
+                "120 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 31,
+                "max": 75
+              }
+            },
+            {
+              "nazwa": "Doloxib",
+              "producent": "zentiva",
+              "dawki": [
+                "30 mg",
+                "60 mg",
+                "90 mg",
+                "120 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 46
+              }
+            },
+            {
+              "nazwa": "Kostarox",
+              "producent": "sandoz",
+              "dawki": [
+                "30 mg",
+                "60 mg",
+                "90 mg",
+                "120 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 30,
+                "max": 58
+              }
+            },
+            {
+              "nazwa": "Roticox",
+              "producent": "krka",
+              "dawki": [
+                "30 mg",
+                "60 mg",
+                "90 mg",
+                "120 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 47
+              }
+            }
+          ]
+        },
+        {
+          "id": "ibuprofen",
+          "nazwa": "Ibuprofen",
+          "dawkowanie": "200–400 mg 3 × dz. (maks. 1,2 g/d)",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Łagodne do umiarkowanych zaburzenia: bez modyfikacji dawki, najmniejsza skuteczna dawka przez możliwie najkrótszy czas\nCiężkie zaburzenia: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Ibufen dla dzieci forte",
+              "producent": "polpharma",
+              "dawki": [
+                "zaw. 40 mg/ml: 40 ml, 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 24
+              }
+            },
+            {
+              "nazwa": "Ibufen Junior",
+              "producent": "polpharma",
+              "dawki": [
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 11
+            },
+            {
+              "nazwa": "Ibum Forte",
+              "producent": "hasco",
+              "dawki": [
+                "zaw. 40 mg/ml: 100 g, 150 g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 24,
+                "max": 36
+              }
+            },
+            {
+              "nazwa": "Ibuprofen Hasco",
+              "producent": "hasco",
+              "dawki": [
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 9
+            },
+            {
+              "nazwa": "Kidofen Max",
+              "producent": "aflofarm",
+              "dawki": [
+                "zaw. 50 mg/ml: 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 27
+            },
+            {
+              "nazwa": "MIG",
+              "producent": "berlin-chemie",
+              "dawki": [
+                "400 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 9,
+                "max": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "indometacyna",
+          "nazwa": "Indometacyna",
+          "dawkowanie": "75 mg 1–2 × dz.",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzenia czynności nerek: możliwie najmniejsze dawki, monitorować czynność nerek\nCiężka niewydolność nerek: przeciwwskazana"
+          },
+          "leki": [
+            {
+              "nazwa": "Elmetacin",
+              "producent": "stada",
+              "dawki": [
+                "aerozol 10 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 43
+            },
+            {
+              "nazwa": "Metindol retard",
+              "producent": "bausch",
+              "dawki": [
+                "75 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 37
+            }
+          ]
+        },
+        {
+          "id": "ketoprofen",
+          "nazwa": "Ketoprofen",
+          "dawkowanie": "50–100 mg 1–3 × dz. (maks. 200 mg/d)",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Przewlekła niewydolność nerek: uważnie kontrolować czynność nerek na początku leczenia\nCiężka niewydolność nerek: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Febrofen",
+              "producent": "polpharma",
+              "dawki": [
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 19
+            },
+            {
+              "nazwa": "Ketoangin",
+              "producent": "adamed",
+              "dawki": [
+                "aerozol do jamy ustnej 1 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 27
+            },
+            {
+              "nazwa": "Ketonal DUO",
+              "producent": "sandoz",
+              "dawki": [
+                "150 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 22
+            },
+            {
+              "nazwa": "Ketonal forte",
+              "producent": "sandoz",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 34
+              }
+            },
+            {
+              "nazwa": "Ketoprofen Ziaja",
+              "producent": "ziaja",
+              "dawki": [
+                "żel 25 mg/g"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Ketospray Forte",
+              "producent": "angelini",
+              "dawki": [
+                "aerozol na skórę 100 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 39
+            }
+          ]
+        },
+        {
+          "id": "meloksykam",
+          "nazwa": "Meloksykam",
+          "dawkowanie": "7,5–15,0 mg 1 × dz.",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "CrCl >25 ml/min: bez zmiany dawki\nHemodializa (schyłkowa niewydolność): maks. 7,5 mg/d\nCiężka niewydolność u niedializowanych: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Aglan",
+              "producent": "zentiva",
+              "dawki": [
+                "15 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Aspicam",
+              "producent": "biofarm",
+              "dawki": [
+                "15 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 13,
+                "max": 32
+              }
+            },
+            {
+              "nazwa": "MEL MED",
+              "producent": "hasco",
+              "dawki": [
+                "15 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 10,
+                "max": 15
+              }
+            },
+            {
+              "nazwa": "Opokan",
+              "producent": "aflofarm",
+              "dawki": [
+                "7,5 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 8,
+                "max": 20
+              }
+            }
+          ]
+        },
+        {
+          "id": "naproksen",
+          "nazwa": "Naproksen",
+          "dawkowanie": "250–500 mg 2 × dz. (maks. 1,5 g/d)",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Zaburzenia czynności nerek: najmniejsza skuteczna dawka, monitorować kreatyninę i (lub) CrCl\nPacjenci ze zmniejszonym przepływem nerkowym (w tym starsi, na diuretykach): zmniejszyć dawkę dobową\nCrCl <30 ml/min: nie zaleca się\nNiewydolność nerek: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Anapran EC",
+              "producent": "adamed",
+              "dawki": [
+                "250 mg",
+                "500 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 16,
+                "max": 38
+              }
+            },
+            {
+              "nazwa": "Apo-Napro",
+              "producent": "aurovitas",
+              "dawki": [
+                "250 mg",
+                "500 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 30
+              }
+            },
+            {
+              "nazwa": "Naproxen Hasco",
+              "producent": "hasco",
+              "dawki": [
+                "250 mg",
+                "500 mg",
+                "czopki 250 mg",
+                "czopki 500 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 20
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slabe-opioidy",
+      "nazwa": "Słabe opioidy",
+      "skrot": "Słabe opioidy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "kodeina",
+          "nazwa": "Kodeina",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": []
+        },
+        {
+          "id": "tramadol",
+          "nazwa": "Tramadol",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Niewydolność nerek: wydłużyć odstępy między dawkami\nCiężka niewydolność nerek: nie zaleca się"
+          },
+          "leki": []
+        }
+      ]
+    },
+    {
+      "id": "silne-opioidy",
+      "nazwa": "Silne opioidy",
+      "skrot": "Silne opioidy",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "buprenorfina",
+          "nazwa": "Buprenorfina",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzenia czynności nerek: zachować ostrożność"
+          },
+          "leki": []
+        },
+        {
+          "id": "morfina",
+          "nazwa": "Morfina",
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Ciężkie zaburzenia czynności nerek: szczególna ostrożność (monitorowanie), w razie potrzeby zmniejszyć dawkę"
+          },
+          "leki": []
+        },
+        {
+          "id": "oksykodon",
+          "nazwa": "Oksykodon",
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Zaburzenia czynności nerek: dawka początkowa zmniejszona o 50%, dalej dostosować do efektu"
+          },
+          "leki": []
+        },
+        {
+          "id": "tapentadol",
+          "nazwa": "Tapentadol",
+          "nerki": {
+            "korekta": "nie",
+            "opis": "Łagodna lub umiarkowana niewydolność nerek: bez zmiany dawki\nCiężka niewydolność nerek: nie zaleca się"
+          },
+          "leki": []
+        }
+      ]
+    },
+    {
+      "id": "nlpz-opioid",
+      "nazwa": "NLPZ + opioid",
+      "skrot": "NLPZ + opioid",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "deksketoprofen-tramadol",
+          "nazwa": "Deksketoprofen + Tramadol",
+          "sklad": [
+            "deksketoprofen",
+            "tramadol"
+          ],
+          "nerki": {
+            "korekta": "tak",
+            "opis": "CrCl 60–89 ml/min: początkowa dawka dobowa zmniejszona do 2 tabl.\nCrCl ≤59 ml/min: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Delanxara",
+              "producent": "krka",
+              "dawki": [
+                "25 + 75 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 21,
+                "max": 51
+              }
+            },
+            {
+              "nazwa": "Skudexa",
+              "producent": "menarini",
+              "dawki": [
+                "25 + 75 mg",
+                "sasz. 25 + 75 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 25,
+                "max": 44
+              }
+            }
+          ]
+        },
+        {
+          "id": "ibuprofen-kodeina",
+          "nazwa": "Ibuprofen + Kodeina",
+          "sklad": [
+            "ibuprofen",
+            "kodeina"
+          ],
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzona czynność nerek: dawkowanie ustalane indywidualnie, ryzyko pogorszenia czynności nerek\nCiężka niewydolność nerek: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Nurofen Plus",
+              "producent": "reckitt-benckiser",
+              "dawki": [
+                "200 + 12,8 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nlpz-ipp",
+      "nazwa": "NLPZ + IPP",
+      "skrot": "NLPZ + IPP",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "diklofenak-omeprazol",
+          "nazwa": "Diklofenak + Omeprazol",
+          "sklad": [
+            "diklofenak",
+            "omeprazol"
+          ],
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Łagodne do umiarkowanych zaburzenia: ostrożnie, monitorować czynność nerek\nCiężkie zaburzenia: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "DicloDuo Combi",
+              "producent": "bausch",
+              "dawki": [
+                "75 + 20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 58,
+                "max": 100
+              }
+            }
+          ]
+        },
+        {
+          "id": "naproksen-esomeprazol",
+          "nazwa": "Naproksen + Esomeprazol",
+          "sklad": [
+            "naproksen",
+            "esomeprazol"
+          ],
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Lekkie do umiarkowanych zaburzenia: ostrożnie, monitorować czynność nerek; rozważyć zmniejszenie dawki dobowej naproksenu (wtedy inny preparat)\nCrCl <30 ml/min: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Emoxen",
+              "producent": "bausch",
+              "dawki": [
+                "500 + 20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 54,
+                "max": 101
+              }
+            },
+            {
+              "nazwa": "Esonalgen",
+              "producent": "sandoz",
+              "dawki": [
+                "500 + 20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 44,
+                "max": 78
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nlpz-paracetamol",
+      "nazwa": "NLPZ + paracetamol",
+      "skrot": "NLPZ + paracetamol",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "ibuprofen-paracetamol",
+          "nazwa": "Ibuprofen + Paracetamol",
+          "sklad": [
+            "ibuprofen",
+            "paracetamol"
+          ],
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzenia czynności nerek: możliwie najmniejsze skuteczne dawki, monitorować czynność nerek\nCiężka niewydolność nerek: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Kidofen Duo",
+              "producent": "aflofarm",
+              "dawki": [
+                "zaw. 20 + 25 mg/ml: 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 44
+            },
+            {
+              "nazwa": "Metafen",
+              "producent": "polpharma",
+              "dawki": [
+                "200 + 325 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 28
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opioid-paracetamol",
+      "nazwa": "Opioid + paracetamol",
+      "skrot": "Opioid + paracetamol",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie wskazania z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": [
+            "Choroby reumatyczne",
+            "Choroba zwyrodnieniowa stawów",
+            "Ból ostry"
+          ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Nowotwory złośliwe",
+          "tekst": "Nowotwory złośliwe",
+          "tagi": [
+            "Ból nowotworowy"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "paracetamol-kodeina",
+          "nazwa": "Paracetamol + Kodeina",
+          "sklad": [
+            "paracetamol",
+            "kodeina"
+          ],
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Zaburzenia czynności nerek: maks. 1 tabl. co najmniej co 6–8 godz.\nCrCl <10 ml/min: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Efferalgan Codeine",
+              "producent": "upsa",
+              "dawki": [
+                "500 + 30 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 21
+            },
+            {
+              "nazwa": "Ultracod",
+              "producent": "zentiva",
+              "dawki": [
+                "500 + 30 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 59
+            }
+          ]
+        },
+        {
+          "id": "tramadol-paracetamol",
+          "nazwa": "Tramadol + paracetamol",
+          "sklad": [
+            "tramadol",
+            "paracetamol"
+          ],
+          "nerki": {
+            "korekta": "tak",
+            "opis": "Niewydolność nerek: wydłużyć odstępy między dawkami\nCrCl <10 ml/min: nie zaleca się"
+          },
+          "leki": [
+            {
+              "nazwa": "Doreta",
+              "producent": "krka",
+              "dawki": [
+                "37,5 + 325 mg",
+                "75 + 650 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 15,
+                "max": 43
+              }
+            },
+            {
+              "nazwa": "Doreta SR",
+              "producent": "krka",
+              "dawki": [
+                "75 + 650 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 37
+            },
+            {
+              "nazwa": "Exbol",
+              "producent": "bausch",
+              "dawki": [
+                "37,5 + 325 mg",
+                "75 + 650 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 43
+              }
+            },
+            {
+              "nazwa": "Poltram Combo",
+              "producent": "polpharma",
+              "dawki": [
+                "37,5 + 325 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 6,
+                "max": 23
+              }
+            },
+            {
+              "nazwa": "Poltram Combo Forte",
+              "producent": "polpharma",
+              "dawki": [
+                "75 + 650 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 11,
+                "max": 43
+              }
+            },
+            {
+              "nazwa": "Zaldiar",
+              "producent": "stada",
+              "dawki": [
+                "37,5 + 325 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 21,
+                "max": 43
+              }
+            },
+            {
+              "nazwa": "Zaldiar Effervescent",
+              "producent": "stada",
+              "dawki": [
+                "37,5 + 325 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 58,
+                "max": 62
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
-  "sciagi": []
+  "sciagi": [
+    {
+      "tytul": "Proponowany wybór NLPZ do przewlekłego stosowania w chorobie zwyrodnieniowej stawów",
+      "kolumny": [
+        "Ryzyko powikłań ze strony przewodu pokarmowego",
+        "Ryzyko sercowo-naczyniowe · małe",
+        "Ryzyko sercowo-naczyniowe · duże"
+      ],
+      "wiersze": [
+        [
+          "małe",
+          "dowolny niewybiórczy NLPZ",
+          "[naproksen](#/k/nlpz/nlpz/naproksen)¹ albo [celekoksyb](#/k/nlpz/nlpz/celekoksyb)²"
+        ],
+        [
+          "duże",
+          "[celekoksyb](#/k/nlpz/nlpz/celekoksyb)³ ± [IPP](#/k/ipp-i-leki-zoladkowe/ipp)",
+          "[naproksen](#/k/nlpz/nlpz/naproksen)¹ + [IPP](#/k/ipp-i-leki-zoladkowe/ipp) albo [celekoksyb](#/k/nlpz/nlpz/celekoksyb)² + [IPP](#/k/ipp-i-leki-zoladkowe/ipp)\njeśli to możliwe – unikaj stosowania NLPZ"
+        ]
+      ],
+      "uwagi": "¹ Nie stosuj u chorych przyjmujących przewlekle kwas acetylosalicylowy.\n² W dawce 200 mg 1 × dz.\n³ Ewentualnie [etorykoksyb](#/k/nlpz/nlpz/etorykoksyb) 30 mg/d."
+    },
+    {
+      "tytul": "Drabina analgetyczna",
+      "przejscie": "ból trwa lub narasta",
+      "drabina": [
+        {
+          "stopien": "I",
+          "tytul": "[Leki nieopioidowe](#/k/nlpz/nieopioidowe-leki-przeciwbolowe)",
+          "tekst": "[paracetamol](#/k/nlpz/nieopioidowe-leki-przeciwbolowe/paracetamol), [niesteroidowe leki przeciwzapalne](#/k/nlpz/nlpz)"
+        },
+        {
+          "stopien": "II",
+          "tytul": "[Słabe opioidy](#/k/nlpz/slabe-opioidy)ᵃ",
+          "tekst": "[tramadol](#/k/nlpz/slabe-opioidy/tramadol), [kodeina](#/k/nlpz/slabe-opioidy/kodeina)\nlub **małe dawki [morfiny](#/k/nlpz/silne-opioidy/morfina), [oksykodonu](#/k/nlpz/silne-opioidy/oksykodon)**\n± analgetyki nieopioidowe"
+        },
+        {
+          "stopien": "III",
+          "tytul": "[Silne opioidy](#/k/nlpz/silne-opioidy)",
+          "tekst": "[morfina](#/k/nlpz/silne-opioidy/morfina), [oksykodon](#/k/nlpz/silne-opioidy/oksykodon), [buprenorfina](#/k/nlpz/silne-opioidy/buprenorfina), [tapentadol](#/k/nlpz/silne-opioidy/tapentadol)\n± analgetyki nieopioidowe"
+        }
+      ],
+      "uwagi": "ᵃ Korzyści z leczenia małymi dawkami morfiny są prawdopodobnie większe i szybsze niż z leczenia słabymi opioidami."
+    }
+  ]
 }

@@ -264,6 +264,26 @@
               "cena": 40
             }
           ]
+        },
+        {
+          "id": "piwmecylinam",
+          "nazwa": "Piwmecylinam",
+          "dawkowanie": "ZUM: 3x1 tabl. przez 3 dni",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "X-Systo",
+              "producent": "karo-pharma",
+              "dawki": [
+                "tabl. 400 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 63
+            }
+          ]
         }
       ]
     },
@@ -1277,5 +1297,51 @@
       ]
     }
   ],
-  "sciagi": []
+  "sciagi": [
+    {
+      "tytul": "Czas trwania antybiotykoterapii wybranych zakażeń",
+      "kolumny": [
+        "Zakażenie",
+        "Długość terapii",
+        "Uwagi"
+      ],
+      "wiersze": [
+        [
+          "Angina paciorkowcowa",
+          "10 dni",
+          "w przypadku azytromycyny leczenie trwa 5 dni; zarezerwowane dla osób z reakcją natychmiastową na β-laktamy"
+        ],
+        [
+          "Ostre zapalenie ucha środkowego",
+          "**≤2. rż.:** 10 dni\n**>2. rż.:** 5 dni",
+          ""
+        ],
+        [
+          "Zapalenie pęcherza moczowego",
+          "**kobiety:**\nfosfomycyna – jednorazowo\nfurazydyna – 5 dni\npiwmecylinam – 3 dni\n**mężczyźni:** 7 dni",
+          "u kobiet długość zależy od antybiotyku"
+        ],
+        [
+          "Zakażenie górnego odcinka układu moczowego",
+          "7–10 dni",
+          "w rzadkich sytuacjach czas leczenia wydłuża się do 10–14 dni"
+        ],
+        [
+          "Zapalenie płuc",
+          "7–10 dni",
+          "w przypadku lekkiego przebiegu 5 dni"
+        ],
+        [
+          "Zapalenie płuc o etiologii nietypowej leczone azytromycyną",
+          "5 dni",
+          ""
+        ]
+      ],
+      "szerokosci": [
+        "28%",
+        "30%",
+        "42%"
+      ]
+    }
+  ]
 }

@@ -59,9 +59,11 @@ var PLURALS = {
   plik: ['plik', 'pliki', 'plików'],
   kod: ['kod', 'kody', 'kodów'],
   wiersz: ['wiersz', 'wiersze', 'wierszy'],
+  stopien: ['stopień', 'stopnie', 'stopni'],
   sciaga: ['ściąga', 'ściągi', 'ściąg'],
   kategoria: ['kategoria', 'kategorie', 'kategorii'],
-  sekcja: ['sekcja', 'sekcje', 'sekcji']
+  sekcja: ['sekcja', 'sekcje', 'sekcji'],
+  skladnik: ['składnik', 'składniki', 'składników']
 };
 function plural(n, word) {
   var f = PLURALS[word] || [word, word, word];
@@ -183,7 +185,7 @@ DB.dirtyFiles = function () { return Object.keys(DB.dirty); };
 DB.reindex = function () {
   DB.prodById = {};
   DB.producenci.forEach(function (p) { DB.prodById[p.id] = p; });
-  DB.leki = []; DB.lekByUid = {}; DB.subst = []; DB.combosBySkladnik = {}; DB.monoBySlug = {}; DB._cbTokens = null;
+  DB.leki = []; DB.lekByUid = {}; DB.subst = []; DB.combosBySkladnik = {}; DB.monoBySlug = {}; DB._cbTokens = null; DB._cbTrade = null;
   DB.kategorie.forEach(function (k) {
     var data = DB.kat[k.id];
     if (!data) return;
@@ -270,6 +272,29 @@ DB.comboTokens = function () {
     list.push({ key: c, typ: 'substancja', name: name, sub: 'tylko w połączeniach', slugs: [c], href: null, n: nCombos([c]), search: searchKey([name, c]) });
   });
   DB._cbTokens = list;
+  return list;
+};
+/* token, który pokrywa składnik (substancja o tym slugu, albo jej wersja -sr) */
+DB.tokenForSklad = function (c) {
+  return DB.tokenOf(c) || DB.comboTokens().find(function (t) { return t.typ === 'substancja' && t.slugs.indexOf(c) >= 0; }) || null;
+};
+/* Nazwy handlowe w wyszukiwarce leków złożonych: wybranie leku dodaje jego składniki
+   (jeden dla monoterapii, dwa–trzy dla preparatu złożonego). Jedna pozycja na parę nazwa + substancja. */
+DB.comboTradeNames = function () {
+  if (DB._cbTrade) return DB._cbTrade;
+  var list = [], seen = {};
+  DB.leki.forEach(function (e) {
+    if (e.kat.id === 'szczepionki' || !e.l.nazwa) return;
+    var id = norm(e.l.nazwa) + '|' + e.s.id;
+    if (seen[id]) return;
+    seen[id] = true;
+    var sklad = e.s.sklad && e.s.sklad.length ? e.s.sklad : [e.s.id];
+    var keys = uniq(sklad.map(function (c) { var t = DB.tokenForSklad(c); return t ? t.key : null; }).filter(Boolean));
+    if (!keys.length) return;
+    list.push({ typ: 'lek', name: e.l.nazwa, subst: e.s.nazwa, sub: e.s.nazwa + ' · ' + e.kat.nazwa, keys: keys,
+      combo: sklad.length > 1, search: norm(e.l.nazwa) });
+  });
+  DB._cbTrade = list;
   return list;
 };
 DB.tokenOf = function (key) {

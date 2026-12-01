@@ -50,7 +50,7 @@
   },
   {
     "id": "nlpz",
-    "nazwa": "Przeciwzapalne i przeciwbólowe",
+    "nazwa": "Przeciwbólowe",
     "skrot": "Przeciwbólowe",
     "plik": "nlpz.json",
     "domyslnyTag": null

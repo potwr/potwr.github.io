@@ -1356,8 +1356,8 @@
               "nazwa": "Diaflix Combo",
               "producent": "polpharma",
               "dawki": [
-                "5 mg + 850 mg",
-                "5 mg + 1000 mg"
+                "5 + 850 mg",
+                "5 + 1000 mg"
               ],
               "refundacja": [],
               "senior": false,
@@ -1367,8 +1367,8 @@
               "nazwa": "Xigduo",
               "producent": "astrazeneca",
               "dawki": [
-                "6 mg + 850 mg",
-                "5 mg + 1000 mg"
+                "6 + 850 mg",
+                "5 + 1000 mg"
               ],
               "refundacja": [],
               "senior": false,
@@ -1414,9 +1414,9 @@
               "nazwa": "Depepsit Met",
               "producent": "adamed",
               "dawki": [
-                "50+500 mg",
-                "50+1000 mg",
-                "100+1000 mg"
+                "50 + 500 mg",
+                "50 + 1000 mg",
+                "100 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1433,8 +1433,8 @@
               "nazwa": "Jamesi",
               "producent": "zentiva",
               "dawki": [
-                "50 mg + 850 mg",
-                "50 mg + 1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1451,8 +1451,8 @@
               "nazwa": "Lonamo Duo",
               "producent": "egis",
               "dawki": [
-                "50 mg + 850 mg",
-                "50 mg + 1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1469,8 +1469,8 @@
               "nazwa": "Maymetsi",
               "producent": "krka",
               "dawki": [
-                "50 mg + 850 mg",
-                "50 mg + 1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1487,8 +1487,8 @@
               "nazwa": "Metformax Combi",
               "producent": "teva",
               "dawki": [
-                "50 mg + 850 mg",
-                "50 mg + 1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1508,8 +1508,8 @@
               "nazwa": "Metsigletic",
               "producent": "polpharma",
               "dawki": [
-                "50 mg + 850 mg",
-                "50 mg + 1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1536,8 +1536,8 @@
               "nazwa": "Anvildis Duo",
               "producent": "vipharm",
               "dawki": [
-                "50+850 mg",
-                "50+1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {
@@ -1554,8 +1554,8 @@
               "nazwa": "Vimetso",
               "producent": "krka",
               "dawki": [
-                "50+850 mg",
-                "50+1000 mg"
+                "50 + 850 mg",
+                "50 + 1000 mg"
               ],
               "refundacja": [
                 {

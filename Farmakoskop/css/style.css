@@ -236,7 +236,12 @@ body.editing .edit-only { display: inline-flex !important; }
   position: sticky; top: var(--top-h); height: calc(100vh - var(--top-h)); overflow-y: auto; padding: 10px 8px 32px; font-size: 13px;
 }
 /* szybki dostęp: Refundacja wg rozpoznania jako wiodący kafelek + trzy małe kafelki */
-.sidebar { padding-top: 12px; padding-inline: 10px; }
+.sidebar { padding-top: 12px; padding-inline: 10px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+/* treść menu rośnie, dopisek trzyma się dołu; gdy menu jest dłuższe niż ekran, dopisek zjeżdża pod nie */
+.nav-main { flex: 1 0 auto; }
+.nav-note { flex: none; margin: 20px 4px 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; line-height: 1.45; color: var(--muted); text-align: justify; }
+.nav-note b { font-weight: 600; color: var(--text); }
+.nav-note a { margin-left: 4px; color: var(--accent); white-space: nowrap; }
 .nav-lead {
   display: flex; align-items: center; gap: 9px; padding: 6px 10px 6px 7px; border: 1px solid var(--border); border-radius: 8px;
   background: var(--surface); color: var(--text); line-height: 1.2; font-weight: 600; transition: border-color .15s, background-color .15s;
@@ -591,6 +596,25 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: max(12px, .9em); 
 .cheat td.c-na { color: var(--muted); }
 .cheat .cheat-main { font-weight: 650; font-size: 1.06em; line-height: 1.3; }
 .cheat .cheat-note { font-size: .78em; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+/* ściąga-drabina: stopnie od lewej do prawej, każdy wyższy i ciemniejszy od poprzedniego */
+.ladder { display: grid; grid-template-columns: repeat(calc(var(--steps) - 1), minmax(0, 1fr) auto) minmax(0, 1fr); align-items: start; gap: 0 6px; padding-top: 4px; }
+.ladder-step {
+  padding: 12px 14px 14px; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(18% + var(--k) * 14%), var(--border));
+  background: color-mix(in srgb, var(--accent) calc(5% + var(--k) * 7%), var(--surface));
+  display: flex; flex-direction: column; gap: 4px; text-wrap: pretty;
+}
+.ladder-num { font-size: .78em; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+.ladder-title { font-weight: 700; font-size: 1.06em; line-height: 1.25; }
+.ladder-text { font-size: .92em; line-height: 1.4; white-space: pre-line; }
+.ladder-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; align-self: start; margin-top: 28px; width: 74px; text-align: center; }
+.ladder-arrow-icon { font-size: 1.4em; line-height: 1; color: var(--accent); }
+.ladder-arrow-label { font-size: max(12px, .74em); line-height: 1.25; color: var(--muted); }
+@media (max-width: 700px) {
+  .ladder { grid-template-columns: 1fr; gap: 0; }
+  .ladder-arrow { flex-direction: row; width: auto; margin: 6px 0; gap: 8px; align-self: center; }
+  .ladder-arrow-icon { transform: rotate(90deg); }
+}
 /* ściąga z panelem po prawej – wygląda jak jedna scalona kolumna tabeli */
 .cheat-with-side { display: flex; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
 .cheat-with-side > .table-wrap { flex: 1 1 auto; min-width: 0; border: 0; border-radius: 0; }

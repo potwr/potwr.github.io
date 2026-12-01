@@ -444,14 +444,29 @@ R.cheatClass = function (v) {
 // ściąga: jedna tabela ({ kolumny, wiersze }) albo kilka obok siebie ({ tabele: [{ kolumny, wiersze }, …] })
 // zwinięta do tytułu (akordeon); open = rozwinięta na starcie
 R.cheat = function (c, i, open) {
-  var body = c.tabele
+  var body = c.drabina ? R.cheatLadder(c) : c.tabele
     ? '<div class="cheat-multi">' + c.tabele.map(R.cheatTable).join('') + '</div>'
     : c.panel ? '<div class="cheat-with-side">' + R.cheatTable(c) + R.cheatSide(c.panel) + '</div>' : R.cheatTable(c);
-  var rows = (c.tabele || [c]).reduce(function (n, t) { return n + t.wiersze.length; }, 0);
+  var meta = c.drabina ? plural(c.drabina.length, 'stopien') :
+    plural((c.tabele || [c]).reduce(function (n, t) { return n + t.wiersze.length; }, 0), 'wiersz');
   return '<details class="card cheat-card" id="sciaga-' + i + '" data-tytul="' + esc(c.tytul) + '"' + (open ? ' open' : '') + '>' +
-    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(c.tytul) + '</span><span class="cheat-meta">' + plural(rows, 'wiersz') + '</span></summary>' +
+    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(c.tytul) + '</span><span class="cheat-meta">' + meta + '</span></summary>' +
     '<div class="cheat-body">' + body +
-    (c.uwagi ? '<div class="small muted pre" style="margin-top:8px;white-space:pre-line">' + esc(c.uwagi) + '</div>' : '') + '</div></details>';
+    (c.uwagi ? '<div class="small muted pre" style="margin-top:8px;white-space:pre-line">' + R.mdInline(c.uwagi) + '</div>' : '') + '</div></details>';
+};
+// drabina (np. analgetyczna): { "drabina": [{ "stopien", "tytul", "tekst" }, …], "przejscie": "…" }
+// stopnie od lewej do prawej, każdy wyżej od poprzedniego; między nimi strzałka z opisem przejścia
+R.cheatLadder = function (c) {
+  var n = c.drabina.length;
+  return '<div class="ladder" style="--steps:' + n + '">' + c.drabina.map(function (st, k) {
+    var step = '<div class="ladder-step" style="--k:' + k + '">' +
+      '<div class="ladder-num">' + esc(st.stopien || String(k + 1)) + '</div>' +
+      '<div class="ladder-title">' + R.mdInline(st.tytul || '') + '</div>' +
+      (st.tekst ? '<div class="ladder-text">' + R.mdInline(st.tekst) + '</div>' : '') + '</div>';
+    var arrow = k < n - 1 ? '<div class="ladder-arrow" style="--k:' + k + '"><span class="ladder-arrow-icon" aria-hidden="true">→</span>' +
+      (c.przejscie ? '<span class="ladder-arrow-label">' + R.mdInline(c.przejscie) + '</span>' : '') + '</div>' : '';
+    return step + arrow;
+  }).join('') + '</div>';
 };
 // panel obok tabeli (jak scalona kolumna po prawej): { "tytul", "opis", "elementy": [ … ] }
 R.cheatSide = function (p) {
@@ -460,7 +475,10 @@ R.cheatSide = function (p) {
     '<ul class="cheat-side-grid">' + (p.elementy || []).map(function (e) { return '<li>' + R.mdInline(e) + '</li>'; }).join('') + '</ul></aside>';
 };
 R.cheatTable = function (c) {
-  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + '"><thead><tr>' + c.kolumny.map(function (k) { return '<th>' + esc(k).replace(/\n/g, '<br>') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + '">' +
+    // szerokosci: opcjonalne szerokości kolumn, np. ["28%", "30%", "42%"]
+    (c.szerokosci ? '<colgroup>' + c.szerokosci.map(function (w) { return '<col style="width:' + esc(w) + '">'; }).join('') + '</colgroup>' : '') +
+    '<thead><tr>' + c.kolumny.map(function (k) { return '<th>' + esc(k).replace(/\n/g, '<br>') + '</th>'; }).join('') + '</tr></thead><tbody>' +
     // kolumnyNaglowkowe: ile pierwszych kolumn to nagłówki wierszy (domyślnie 1)
     c.wiersze.map(function (r) {
       var nh = c.kolumnyNaglowkowe || 1;
@@ -480,9 +498,11 @@ R.cheatTable = function (c) {
 
 /* ---------- prosty Markdown dla treści wskazań ----------
    **pogrubienie**, *kursywa*, ==wyróżnienie==, ### nagłówek,
-   "- " lista, wcięcie (2+ spacje) = podpunkt, pusta linia = odstęp */
+   "- " lista, wcięcie (2+ spacje) = podpunkt, pusta linia = odstęp,
+   [tekst](#/k/…) – link wewnątrz aplikacji (tylko adresy zaczynające się od „#/”) */
 R.mdInline = function (s) {
   return esc(s)
+    .replace(/\[([^\]]+)\]\((#\/[\w\/.?=&;,-]*)\)/g, '<a class="md-link" href="$2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>')
     .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<i>$2</i>')

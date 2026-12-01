@@ -112,7 +112,7 @@ App.renderSidebar = function () {
   function sub(label) { return '<span class="nav-sub-txt">' + label + '</span>'; }
   var onRef = r.name === 'refundacja', onComb = r.name === 'polaczenia';
   var nCheats = DB.kategorie.reduce(function (n, k) { return n + ((DB.kat[k.id] || {}).sciagi || []).length; }, (DB.ogolne.sciagi || []).length);
-  var h = '<div class="nav-tiles">' +
+  var h = '<div class="nav-main"><div class="nav-tiles">' +
       tile('#/', 'home', 'Start', r.name === 'home') +
       tile('#/icd', 'icd', 'ICD-10', r.name === 'icd') +
       tile('#/ulubione', 'star', 'Ulubione', r.name === 'ulubione', DB.favs().length) +
@@ -156,7 +156,8 @@ App.renderSidebar = function () {
     (nCheats ? link('#/sciagi', icn('doc') + 'Ściągi', r.name === 'sciagi', nCheats) : '') +
     link('#/producenci', icn('factory') + 'Producenci', r.name === 'producenci' || r.name === 'producent', DB.producenci.length) +
     link('#/ustawienia', icn('sliders') + 'Ustawienia', r.name === 'ustawienia') +
-    link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz');
+    link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz') +
+    '</div><p class="nav-note">Lista leków i refundacje na podstawie listy refundacyjnej obowiązującej od&nbsp;dnia:<br><b>01/10/2026&nbsp;r.</b> <a href="https://www.gov.pl/web/zdrowie/obwieszczenie-ministra-zdrowia-z-dnia-16-wrzesnia-2026-r-w-sprawie-wykazu-refundowanych-lekow-srodkow-spozywczych-specjalnego-przeznaczenia-zywieniowego-oraz-wyrobow-medycznych-na-1-pazdziernika-2026-r" target="_blank" rel="noopener">Obwieszczenie MZ&nbsp;↗</a></p>';
   App.navFlyHide();
   $('#sidebar').html(h);
 };
@@ -351,17 +352,17 @@ App.comboSel = function () {
 };
 App.viewCombos = function () {
   var sel = App.comboSel();
-  var h = '<div class="page-head"><div class="grow"><h1>Leki złożone</h1><div class="sub">Wpisz substancję lub grupę (np. <b>ACEI</b>) i zatwierdź Enterem, potem kolejną. ' +
+  var h = '<div class="page-head"><div class="grow"><h1>Leki złożone</h1><div class="sub">Wpisz substancję, grupę (np. <b>ACEI</b>) albo nazwę handlową leku i zatwierdź Enterem, potem kolejną. ' +
     'Lista pokazuje preparaty złożone zawierające wszystkie wybrane pozycje, a gdy takich nie ma – najlepsze zestawy.</div></div></div>';
   h += '<div class="cb-search"><div class="cb-field" id="cb-field"><span class="hs-ico">' + icn('search') + '</span>' +
     '<span id="cb-chips">' + App.comboChips(sel) + '</span>' +
-    '<input id="cb-input" type="text" placeholder="' + App.comboPlaceholder(sel) + '" autocomplete="off" spellcheck="false" aria-label="Dodaj substancję lub grupę" aria-autocomplete="list" aria-controls="cb-sugg">' +
+    '<input id="cb-input" type="text" placeholder="' + App.comboPlaceholder(sel) + '" autocomplete="off" spellcheck="false" aria-label="Dodaj substancję, grupę lub lek" aria-autocomplete="list" aria-controls="cb-sugg">' +
     '</div><div id="cb-sugg" class="search-results" role="listbox" hidden></div></div>';
   h += R.filters(App.filters);
   return h + '<div id="cb-results">' + App.comboResults(sel) + '</div>';
 };
 App.comboPlaceholder = function (sel) {
-  return sel.length ? 'Dodaj kolejną substancję lub grupę…' : 'Wpisz substancję lub grupę, np. ACEI, amlodypina, ezetymib…';
+  return sel.length ? 'Dodaj kolejną substancję, grupę lub lek…' : 'Wpisz substancję, grupę lub lek, np. ACEI, amlodypina, Co-Prestarium…';
 };
 App.comboChips = function (sel) {
   return sel.map(function (key) {
@@ -420,7 +421,7 @@ App.comboSet = function (set, tokens, title) {
   return h + '</section>';
 };
 App.comboResults = function (sel) {
-  if (!sel.length) return '<div class="empty">Zacznij wpisywać nazwę substancji lub grupy, np. <b>amlodypina</b> albo <b>ACEI</b>, i zatwierdź Enterem.</div>';
+  if (!sel.length) return '<div class="empty">Zacznij wpisywać nazwę substancji, grupy lub leku, np. <b>amlodypina</b>, <b>ACEI</b> albo <b>Co-Prestarium</b>, i zatwierdź Enterem.</div>';
   var tokens = sel.map(DB.tokenOf);
   var plan = DB.comboPlan(tokens);
   var clear = '<button class="btn btn-sm" data-act="cb-clear">Wyczyść wybór</button>';
@@ -461,7 +462,11 @@ App.comboApply = function (sel) {
   $('#cb-input').val('').attr('placeholder', App.comboPlaceholder(sel)).trigger('focus');
   App.comboSuggest();
 };
-/* podpowiedzi: substancje i grupy; bez już wybranych i nakładających się z nimi (np. peryndopryl, gdy wybrano ACEI) */
+/* podpowiedzi: substancje, grupy i nazwy handlowe; bez już wybranych i nakładających się z nimi (np. peryndopryl, gdy wybrano ACEI) */
+App.comboCovered = function (selT, key) {
+  var t = DB.tokenOf(key);
+  return !t || selT.some(function (s) { return DB.tokensOverlap(s, t); });
+};
 App.comboSuggest = function () {
   var $in = $('#cb-input'), q = norm($in.val().trim());
   var selT = App.comboSel().map(DB.tokenOf);
@@ -469,9 +474,18 @@ App.comboSuggest = function () {
     if (selT.some(function (s) { return DB.tokensOverlap(s, t); })) return false;
     return q ? t.search.indexOf(q) >= 0 : t.n > 0;
   });
+  // nazwy handlowe (dopiero po wpisaniu czegoś); lek, którego wszystkie składniki są już wybrane, nic nie doda
+  if (q) {
+    DB.comboTradeNames().forEach(function (l) {
+      if (l.search.indexOf(q) < 0) return;
+      var add = l.keys.filter(function (k) { return !App.comboCovered(selT, k); });
+      if (add.length) list.push($.extend({}, l, { add: add }));
+    });
+  }
+  var ord = { grupa: 0, substancja: 1, lek: 2 };
   list.sort(function (a, b) {
     var pa = q && norm(a.name).indexOf(q) === 0 ? 0 : 1, pb = q && norm(b.name).indexOf(q) === 0 ? 0 : 1;
-    return pa - pb || (a.typ === 'grupa' ? 0 : 1) - (b.typ === 'grupa' ? 0 : 1) || a.name.localeCompare(b.name, 'pl');
+    return pa - pb || ord[a.typ] - ord[b.typ] || a.name.localeCompare(b.name, 'pl') || a.sub.localeCompare(b.sub, 'pl');
   });
   list = list.slice(0, 60);
   App.cbList = list;
@@ -479,9 +493,13 @@ App.comboSuggest = function () {
   var $s = $('#cb-sugg');
   if (!list.length && !q) { $s.prop('hidden', true); return; }
   $s.html(list.length ? list.map(function (t, i) {
-    return '<div class="sr-item' + (i === 0 ? ' active' : '') + '" role="option" data-i="' + i + '"><span class="sr-type">' + (t.typ === 'grupa' ? 'Grupa' : 'Substancja') + '</span>' +
+    var type = t.typ === 'grupa' ? 'Grupa' : t.typ === 'lek' ? 'Lek' : 'Substancja';
+    var n = t.typ !== 'lek' ? (t.n ? plural(t.n, 'polaczenie') : 'brak połączeń') :
+      t.add.length < t.keys.length ? 'doda ' + t.add.map(function (k) { return DB.tokenOf(k).name; }).join(' + ') :
+      t.combo ? plural(t.keys.length, 'skladnik') : '';
+    return '<div class="sr-item' + (i === 0 ? ' active' : '') + '" role="option" data-i="' + i + '"><span class="sr-type">' + type + '</span>' +
       '<span class="sr-main"><span class="sr-label">' + esc(t.name) + '</span><span class="sr-sub">' + esc(t.sub) + '</span></span>' +
-      '<span class="comb-n">' + (t.n ? plural(t.n, 'polaczenie') : 'brak połączeń') + '</span></div>';
+      '<span class="comb-n">' + esc(n) + '</span></div>';
   }).join('') : '<div class="sr-empty">' + App.comboNoHit(q, selT, $in.val()) + '</div>').prop('hidden', false).each(window.fitList);
 };
 /* pusta lista podpowiedzi: brak w bazie czy już objęte wybraną grupą / substancją */
@@ -489,11 +507,14 @@ App.comboNoHit = function (q, selT, raw) {
   var hit = DB.comboTokens().find(function (t) { return t.search.indexOf(q) >= 0; });
   var owner = hit && selT.find(function (s) { return DB.tokensOverlap(s, hit); });
   if (owner) return esc(hit.name) + ' – już objęte wybraną pozycją <b>' + esc(owner.name) + '</b>';
-  return 'Brak substancji ani grupy „' + esc(raw) + '”';
+  var lek = DB.comboTradeNames().find(function (l) { return l.search.indexOf(q) >= 0; });
+  if (lek) return esc(lek.name) + ' (' + esc(lek.subst) + ') – wszystkie składniki już wybrane';
+  return 'Brak substancji, grupy ani leku „' + esc(raw) + '”';
 };
 App.comboPick = function (i) {
   var t = (App.cbList || [])[i];
-  if (t) App.comboApply(App.comboSel().concat(t.key));
+  if (!t) return;
+  App.comboApply(App.comboSel().concat(t.typ === 'lek' ? t.add : t.key));
 };
 
 /* ściąga kodów ICD-10: klik w kod kopiuje go do schowka */
