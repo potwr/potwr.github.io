@@ -26,7 +26,10 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": null
+              "cena": {
+                "min": 16,
+                "max": 22
+              }
             }
           ]
         },
@@ -47,7 +50,10 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": null
+              "cena": {
+                "min": 27,
+                "max": 44
+              }
             },
             {
               "nazwa": "Pixalzina",

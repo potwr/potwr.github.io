@@ -224,7 +224,7 @@ def country_code(raw):
 KATEGORIE = [
     # id, nazwa, skrót, arkusze, domyślny tag
     ('szczepionki', 'Szczepionki', 'Szczep.', ['Szczepienia'], 'Szczepienia'),
-    ('leki-hipotensyjne', 'Hipotensyjne', 'NT', ['NT', 'NT Łączone'], 'NT'),
+    ('leki-hipotensyjne', 'Hipotensyjne', 'NT', ['NT', 'NT Łączone'], 'Nadciśnienie tętnicze'),
     ('leki-przeciwcukrzycowe', 'Przeciwcukrzycowe', 'Cukrzyca', ['DM2', 'DM2 Łączone'], 'Cukrzyca'),
     ('leki-hipolipemizujace', 'Normolipemizujące', 'Lipidy', ['Hipolipemizujące'], 'Dyslipidemia'),
     ('leki-przeciwkrzepliwe', 'Przeciwkrzepliwe', 'Antykoag.', ['P-krzepliwe'], None),
@@ -302,16 +302,16 @@ SKLADNIKI_ALIAS = {'hct': 'hydrochlorotiazyd'}
 
 # rozpoznania (tagi) wykrywane słowami kluczowymi w treści wskazań
 TAGI = [
-    ('NT', [r'\bNT\b', r'nadciśnieni']),
-    ('HF', [r'\bHF', r'niewydolnoś\w* (mięśnia )?serca', r'niewydolność mięśnia sercowego', r'NYHA']),
-    ('ChNS', [r'wieńcow', r'niedokr\w*enn', r'zawał', r'\bCAD\b']),
-    ('AF', [r'migotani', r'\bAF\b']),
-    ('ŻChZZ', [r'zakrzep', r'zatorowoś']),
+    ('Nadciśnienie tętnicze', [r'\bNT\b', r'nadciśnieni']),
+    ('Niewydolność serca', [r'\bHF', r'niewydolnoś\w* (mięśnia )?serca', r'niewydolność mięśnia sercowego', r'NYHA']),
+    ('Choroba niedokrwienna serca', [r'wieńcow', r'niedokr\w*enn', r'zawał', r'\bCAD\b']),
+    ('Migotanie przedsionków', [r'migotani', r'\bAF\b']),
+    ('Żylna choroba zakrzepowo-zatorowa', [r'zakrzep', r'zatorowoś']),
     ('Cukrzyca', [r'cukrzyc']),
     ('Otyłość', [r'otyłoś', r'BMI']),
-    ('PChN', [r'choroba nerek', r'eGFR']),
+    ('Niewydolność nerek', [r'choroba nerek', r'eGFR']),
     ('Dyslipidemia', [r'cholesterol', r'hiperlipidem', r'hipertrójgliceryd']),
-    ('Prewencja SN', [r'zdarzeniom sercow', r'ryzyk\w* sercowo']),
+    ('Prewencja sercowo-naczyniowa', [r'zdarzeniom sercow', r'ryzyk\w* sercowo']),
     ('Depresja', [r'depres']),
     ('Lęk', [r'lęk']),
     ('Choroby psychiczne', [r'psychiczn']),
@@ -320,15 +320,19 @@ TAGI = [
     ('Insulinooporność', [r'insulinooporn']),
     ('Półpasiec', [r'półpaś']),
     ('Pneumokoki', [r'pneumokok']),
-    ('RSV', [r'\bRSV\b']),
+    ('Zakażenia RSV', [r'\bRSV\b']),
     ('Ciąża', [r'ciąż']),
 ]
+
+
+# skróty pełnych nazw tagów – do wyszukiwania (np. „NT” znajduje „Nadciśnienie tętnicze”)
+TAGI_SKROTY = {"Nadciśnienie tętnicze": "NT", "Niewydolność serca": "HF", "Choroba niedokrwienna serca": "ChNS", "Migotanie przedsionków": "AF", "Żylna choroba zakrzepowo-zatorowa": "ŻChZZ", "Niewydolność nerek": "PChN", "Prewencja sercowo-naczyniowa": "Prewencja SN", "Choroba tętnic obwodowych": "PAD", "Zakażenia RSV": "RSV"}
 
 
 def detect_tags(text, default):
     tags = []
     for tag, pats in TAGI:
-        if any(re.search(p, text, re.I if tag not in ('NT', 'AF', 'HF', 'RSV') else 0) for p in pats):
+        if any(re.search(p, text, re.I if tag not in ('Nadciśnienie tętnicze', 'Migotanie przedsionków', 'Niewydolność serca', 'Zakażenia RSV') else 0) for p in pats):
             tags.append(tag)
     if default and (not tags or 'zarejestrowanych wskazaniach' in text) and default not in tags:
         tags.insert(0, default)
@@ -385,32 +389,32 @@ WSK_OVERRIDE = {
     ('szczepionki', 'szczepienia-doroslych', 1): ('Wszystkie wskazania z ChPL', ['Szczepienia']),
     ('szczepionki', 'szczepienia-doroslych', 2): ('Półpasiec ≥18 l. – grupy ryzyka', ['Szczepienia', 'Półpasiec']),
     ('szczepionki', 'szczepienia-doroslych', 3): ('Pneumokoki ≥65 l. – grupy ryzyka', ['Szczepienia', 'Pneumokoki']),
-    ('szczepionki', 'szczepienia-doroslych', 4): ('RSV ≥60 l.', ['Szczepienia', 'RSV']),
-    ('szczepionki', 'szczepienia-doroslych', 5): ('RSV – ciąża (ochrona niemowlęcia)', ['Szczepienia', 'RSV', 'Ciąża']),
-    ('leki-hipotensyjne', 'ccb', 1): ('Wszystkie z ChPL (NT)', ['NT']),
-    ('leki-hipotensyjne', 'diuretyki', 1): ('Wszystkie z ChPL (NT)', ['NT']),
-    ('leki-hipotensyjne', 'diuretyki', 2): ('NT (dodatkowo); HF NYHA III–IV', ['NT', 'HF']),
-    ('leki-hipotensyjne', 'diuretyki', 3): ('Wszystkie z ChPL (NT, HF)', ['NT', 'HF']),
-    ('leki-hipotensyjne', 'diuretyki', 4): ('Niewydolność serca', ['HF']),
-    ('leki-hipotensyjne', 'acei', 1): ('Wszystkie z ChPL (NT)', ['NT']),
-    ('leki-hipotensyjne', 'arb', 1): ('Wszystkie z ChPL (NT)', ['NT']),
-    ('leki-hipotensyjne', 'b-bloker', 1): ('NT, ChNS, stabilna HFrEF', ['NT', 'ChNS', 'HF']),
-    ('leki-hipotensyjne', 'b-bloker', 2): ('NT, stabilna ChW', ['NT', 'ChNS']),
-    ('leki-hipotensyjne', 'b-bloker', 3): ('NT, stabilna ChW, HF ≥70 l.', ['NT', 'ChNS', 'HF']),
-    ('leki-hipotensyjne', 'b-bloker', 4): ('HF NYHA II–IV', ['HF']),
-    ('leki-hipotensyjne', 'acei-ccb', 1): ('Wszystkie z ChPL + NT poza ChPL', ['NT']),
-    ('leki-hipotensyjne', 'arb-ccb', 1): ('Wszystkie z ChPL + NT poza ChPL', ['NT']),
-    ('leki-hipotensyjne', 'acei-d', 1): ('Wszystkie z ChPL + NT poza ChPL', ['NT']),
-    ('leki-hipotensyjne', 'arb-d', 1): ('Wszystkie z ChPL + NT poza ChPL', ['NT']),
-    ('leki-hipotensyjne', 'b-bloker-acei', 1): ('Wszystkie z ChPL', ['NT']),
-    ('leki-hipotensyjne', '3-leki', 1): ('Wszystkie z ChPL + NT poza ChPL', ['NT']),
+    ('szczepionki', 'szczepienia-doroslych', 4): ('RSV ≥60 l.', ['Szczepienia', 'Zakażenia RSV']),
+    ('szczepionki', 'szczepienia-doroslych', 5): ('RSV – ciąża (ochrona niemowlęcia)', ['Szczepienia', 'Zakażenia RSV', 'Ciąża']),
+    ('leki-hipotensyjne', 'ccb', 1): ('Wszystkie z ChPL (NT)', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'diuretyki', 1): ('Wszystkie z ChPL (NT)', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'diuretyki', 2): ('NT (dodatkowo); HF NYHA III–IV', ['Nadciśnienie tętnicze', 'Niewydolność serca']),
+    ('leki-hipotensyjne', 'diuretyki', 3): ('Wszystkie z ChPL (NT, HF)', ['Nadciśnienie tętnicze', 'Niewydolność serca']),
+    ('leki-hipotensyjne', 'diuretyki', 4): ('Niewydolność serca', ['Niewydolność serca']),
+    ('leki-hipotensyjne', 'acei', 1): ('Wszystkie z ChPL (NT)', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'arb', 1): ('Wszystkie z ChPL (NT)', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'b-bloker', 1): ('NT, ChNS, stabilna HFrEF', ['Nadciśnienie tętnicze', 'Choroba niedokrwienna serca', 'Niewydolność serca']),
+    ('leki-hipotensyjne', 'b-bloker', 2): ('NT, stabilna ChW', ['Nadciśnienie tętnicze', 'Choroba niedokrwienna serca']),
+    ('leki-hipotensyjne', 'b-bloker', 3): ('NT, stabilna ChW, HF ≥70 l.', ['Nadciśnienie tętnicze', 'Choroba niedokrwienna serca', 'Niewydolność serca']),
+    ('leki-hipotensyjne', 'b-bloker', 4): ('HF NYHA II–IV', ['Niewydolność serca']),
+    ('leki-hipotensyjne', 'acei-ccb', 1): ('Wszystkie z ChPL + NT poza ChPL', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'arb-ccb', 1): ('Wszystkie z ChPL + NT poza ChPL', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'acei-d', 1): ('Wszystkie z ChPL + NT poza ChPL', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'arb-d', 1): ('Wszystkie z ChPL + NT poza ChPL', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', 'b-bloker-acei', 1): ('Wszystkie z ChPL', ['Nadciśnienie tętnicze']),
+    ('leki-hipotensyjne', '3-leki', 1): ('Wszystkie z ChPL + NT poza ChPL', ['Nadciśnienie tętnicze']),
     ('leki-przeciwcukrzycowe', 'biguanidy', 1): ('Cukrzyca; insulinooporność', ['Cukrzyca', 'Insulinooporność']),
     ('leki-przeciwcukrzycowe', 'dpp-4', 1): ('Cukrzyca (wszystkie z ChPL)', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'dpp-4', 2): ('DM2 + metformina, HbA1c >7%', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'glp-1-ra', 1): ('DM2, ≥2 leki, HbA1c ≥7,5%, BMI ≥30, b. duże ryzyko SN', ['Cukrzyca', 'Otyłość']),
-    ('leki-przeciwcukrzycowe', 'sglt2', 1): ('PChN; DM2 b. duże ryzyko SN; HF', ['PChN', 'Cukrzyca', 'HF']),
+    ('leki-przeciwcukrzycowe', 'sglt2', 1): ('PChN; DM2 b. duże ryzyko SN; HF', ['Niewydolność nerek', 'Cukrzyca', 'Niewydolność serca']),
     ('leki-przeciwcukrzycowe', 'sglt2', 2): ('Cukrzyca (jak wyżej)', ['Cukrzyca']),
-    ('leki-przeciwcukrzycowe', 'sglt2', 3): ('PChN eGFR 20–45; DM2; HF', ['PChN', 'Cukrzyca', 'HF']),
+    ('leki-przeciwcukrzycowe', 'sglt2', 3): ('PChN eGFR 20–45; DM2; HF', ['Niewydolność nerek', 'Cukrzyca', 'Niewydolność serca']),
     ('leki-przeciwcukrzycowe', 'su', 1): ('Cukrzyca', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'insuliny-bazalne', 1): ('Cukrzyca >2 r.ż.', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'insuliny-bazalne', 2): ('Cukrzyca >6 r.ż.', ['Cukrzyca']),
@@ -421,16 +425,16 @@ WSK_OVERRIDE = {
     ('leki-przeciwcukrzycowe', 'met-sglt2', 1): ('Wszystkie z ChPL', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'met-sglt2', 2): ('DM2 + metformina, HbA1c >7%', ['Cukrzyca']),
     ('leki-przeciwcukrzycowe', 'insulina-glp-1', 1): ('DM2, ≥2 leki, HbA1c ≥7,5%, BMI ≥30, b. duże ryzyko SN', ['Cukrzyca', 'Otyłość']),
-    ('leki-hipolipemizujace', 'statyny', 1): ('Hipercholesterolemia; prewencja SN', ['Dyslipidemia', 'Prewencja SN']),
-    ('leki-hipolipemizujace', 'ezetymib', 1): ('Ze statyną lub nietolerancja ≥2 statyn; ryzyko SN ≥ duże', ['Dyslipidemia', 'Prewencja SN']),
+    ('leki-hipolipemizujace', 'statyny', 1): ('Hipercholesterolemia; prewencja SN', ['Dyslipidemia', 'Prewencja sercowo-naczyniowa']),
+    ('leki-hipolipemizujace', 'ezetymib', 1): ('Ze statyną lub nietolerancja ≥2 statyn; ryzyko SN ≥ duże', ['Dyslipidemia', 'Prewencja sercowo-naczyniowa']),
     ('leki-hipolipemizujace', 'fibraty', 1): ('Ciężka hipertriglicerydemia; mieszana – gdy statyny p/wsk.', ['Dyslipidemia']),
-    ('leki-hipolipemizujace', 'statyna-eze', 1): ('Terapia substytucyjna (hipercholesterolemia, ChNS/OZW)', ['Dyslipidemia', 'ChNS', 'Prewencja SN']),
-    ('leki-hipolipemizujace', 'statyna-eze', 2): ('Prewencja SN; substytucja hipercholesterolemii', ['Dyslipidemia', 'Prewencja SN']),
-    ('leki-przeciwkrzepliwe', 'doac', 1): ('Prewencja ŻChZZ po alloplastyce biodra/kolana', ['ŻChZZ', 'Alloplastyka']),
-    ('leki-przeciwkrzepliwe', 'doac', 2): ('Leczenie i prewencja nawrotu ZŻG/ZP', ['ŻChZZ']),
-    ('leki-przeciwkrzepliwe', 'doac', 3): ('Profilaktyka udaru w AF (≥1 czynnik ryzyka)', ['AF']),
-    ('leki-przeciwkrzepliwe', 'vka', 1): ('Profilaktyka i leczenie powikłań zakrzepowo-zatorowych', ['ŻChZZ']),
-    ('leki-przeciwkrzepliwe', 'vka', 2): ('ZŻG/ZP; po zawale; AF/zastawki', ['ŻChZZ', 'ChNS', 'AF']),
+    ('leki-hipolipemizujace', 'statyna-eze', 1): ('Terapia substytucyjna (hipercholesterolemia, ChNS/OZW)', ['Dyslipidemia', 'Choroba niedokrwienna serca', 'Prewencja sercowo-naczyniowa']),
+    ('leki-hipolipemizujace', 'statyna-eze', 2): ('Prewencja SN; substytucja hipercholesterolemii', ['Dyslipidemia', 'Prewencja sercowo-naczyniowa']),
+    ('leki-przeciwkrzepliwe', 'doac', 1): ('Prewencja ŻChZZ po alloplastyce biodra/kolana', ['Żylna choroba zakrzepowo-zatorowa', 'Alloplastyka']),
+    ('leki-przeciwkrzepliwe', 'doac', 2): ('Leczenie i prewencja nawrotu ZŻG/ZP', ['Żylna choroba zakrzepowo-zatorowa']),
+    ('leki-przeciwkrzepliwe', 'doac', 3): ('Profilaktyka udaru w AF (≥1 czynnik ryzyka)', ['Migotanie przedsionków']),
+    ('leki-przeciwkrzepliwe', 'vka', 1): ('Profilaktyka i leczenie powikłań zakrzepowo-zatorowych', ['Żylna choroba zakrzepowo-zatorowa']),
+    ('leki-przeciwkrzepliwe', 'vka', 2): ('ZŻG/ZP; po zawale; AF/zastawki', ['Żylna choroba zakrzepowo-zatorowa', 'Choroba niedokrwienna serca', 'Migotanie przedsionków']),
     ('leki-przeciwdepresyjne', 'ssri', 1): ('Choroby psychiczne lub upośledzenia umysłowe', ['Choroby psychiczne', 'Depresja', 'Lęk']),
     ('leki-przeciwdepresyjne', 'snri', 1): ('Lęk <18 r.ż.; depresja u dorosłych (F32, F33)', ['Depresja', 'Lęk']),
     ('leki-przeciwdepresyjne', 'snri', 2): ('Choroby psychiczne; polineuropatia cukrzycowa; neuralgia twarzy', ['Choroby psychiczne', 'Depresja', 'Ból neuropatyczny']),
@@ -906,6 +910,7 @@ def main(xlsx, out_dir):
             ],
             'unikane': ['IL'],
             'tagi': [t for t, _ in TAGI] + ['Szczepienia', 'Alloplastyka'],
+            'tagiSkroty': TAGI_SKROTY,
         }
         with open(ust_path, 'w', encoding='utf-8') as f:
             json.dump(ust, f, ensure_ascii=False, indent=2)

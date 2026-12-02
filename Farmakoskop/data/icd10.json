@@ -8,7 +8,7 @@
           "kod": "I10",
           "nazwa": "Nadciśnienie tętnicze",
           "tagi": [
-            "NT"
+            "Nadciśnienie tętnicze"
           ]
         },
         {
@@ -16,28 +16,28 @@
           "nazwa": "Nadciśnienie z zajęciem serca",
           "notatka": "Można refundować szczepionki",
           "tagi": [
-            "NT"
+            "Nadciśnienie tętnicze"
           ]
         },
         {
           "kod": "I48",
           "nazwa": "Migotanie przedsionków (AF)",
           "tagi": [
-            "AF"
+            "Migotanie przedsionków"
           ]
         },
         {
           "kod": "I50",
           "nazwa": "Niewydolność serca (HF)",
           "tagi": [
-            "HF"
+            "Niewydolność serca"
           ]
         },
         {
           "kod": "I70",
           "nazwa": "Miażdżyca",
           "tagi": [
-            "Prewencja SN"
+            "Prewencja sercowo-naczyniowa"
           ]
         },
         {
@@ -182,7 +182,7 @@
           "kod": "N18",
           "nazwa": "Przewlekła choroba nerek (PChN)",
           "tagi": [
-            "PChN"
+            "Niewydolność nerek"
           ]
         },
         {

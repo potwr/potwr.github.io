@@ -333,6 +333,10 @@ Editor.lekForm = function (g, sid, lek, uid, opts) {
     '<div class="form-grid">' + field('Cena (zł)', input('cena', priceToText(lek.cena), 'np. 60 lub 19-28')) +
     (vacc ? field('Cena po refundacji (zł)', input('cenaPoRefundacji', priceToText(lek.cenaPoRefundacji))) : field('Uwaga do S (opcjonalnie)', input('seniorUwaga', ''))) + '</div>' +
     field('Uwagi', textarea('uwagi', lek.uwagi)) +
+    (vacc ? '' : '<details class="form-row"' + ((lek.chpl || {}).tekst ? ' open' : '') + '><summary class="form-label">ChPL – link i wskazania tego preparatu</summary>' +
+      field('Link do ChPL (PDF z Rejestru albo EMA)', input('chplUrl', (lek.chpl || {}).url, 'https://…')) +
+      field('Tytuł wskazań – tylko gdy inny niż dla substancji', input('chplTytul', (lek.chpl || {}).tytul)) +
+      field('Treść wskazań z ChPL tego preparatu (pkt 4.1)', textarea('chplTekst', (lek.chpl || {}).tekst)) + '</details>') +
     (twins.length ? '<div class="form-row rf-bulk"><label class="checks"><input type="checkbox" name="rfBulk"> Zmień refundację i S także w pozostałych lekach tej substancji, które mają dziś taką samą refundację (' + twins.length + ')' +
       '</label><div class="small muted">' + twins.map(function (l) { return esc(l.nazwa + (l.wariant ? ' ' + l.wariant : '')); }).join(', ') + '</div></div>' : '') +
     '<div class="modal-actions">' + (isNew ? '' : '<button type="button" class="btn btn-danger left" data-act="lek-del" data-label="Usuń lek">Usuń lek</button>') +
@@ -416,6 +420,10 @@ Editor.readLek = function ($f) {
   o.cena = DB.parsePrice($f.find('[name=cena]').val());
   var uw = $f.find('[name=uwagi]').val().trim();
   if (uw) o.uwagi = uw;
+  if ($f.find('[name=chplUrl]').length) {
+    var cu = $f.find('[name=chplUrl]').val().trim(), ct = $f.find('[name=chplTytul]').val().trim(), cx = $f.find('[name=chplTekst]').val().trim();
+    if (cu || ct || cx) { o.chpl = {}; if (cu) o.chpl.url = cu; if (ct) o.chpl.tytul = ct; if (cx) o.chpl.tekst = cx; }
+  }
   return o;
 };
 Editor.updateSeniorPreview = function () {
@@ -490,7 +498,9 @@ $(document).on('submit', '#f-lek', function (ev) {
   var sid = $f.find('[name=sid]').val();
   var s = g.substancje.find(function (x) { return x.id === sid; });
   var orig = uid && DB.lekByUid[uid] ? DB.lekByUid[uid].l : null; // oryginalny obiekt (formularz edytuje kopię)
-  var dup = (s.leki || []).some(function (l) { return l !== orig && l.nazwa === o.nazwa && (l.wariant || '') === (o.wariant || ''); });
+  var dup = (s.leki || []).some(function (l) {
+    return l !== orig && l.nazwa === o.nazwa && (l.wariant || '') === (o.wariant || '') && (l.dawki || []).join(',') === (o.dawki || []).join(',');
+  });
   if (dup) { errorAt($f, 'nazwa', 'Taki lek już jest przy tej substancji'); ok = false; }
   if (!ok) { $f.find('.has-err')[0] && $f.find('.has-err')[0].scrollIntoView({ block: 'center' }); return; }
   delete o._prod; delete o._prodTxt;
@@ -557,6 +567,8 @@ Editor.substForm = function (g, s) {
           return '<option value="' + o[0] + '"' + ((nerki.korekta || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join('') + '</select>') +
       field('Szczegóły (progi eGFR/CrCl – każdy w nowej linii, np. „eGFR 30–44: maks. 1000 mg”)', textarea('nerkiOpis', nerki.opis)) + '</div>') +
+    (g.typ === 'szczepionki' ? '' : field('Wskazania z ChPL – krótki tytuł (dymek „ChPL ↗”)', input('chplTytul', (s.chpl || {}).tytul, 'np. NT, HF, ChNS – prewencja')) +
+      field('Wskazania z ChPL (pkt 4.1) – treść wspólna dla preparatów tej substancji', textarea('chplTekst', (s.chpl || {}).tekst))) +
     field('Uwagi', textarea('uwagi', s.uwagi)) +
     '<div class="modal-actions">' + (isNew ? '' : '<button type="button" class="btn btn-danger left" data-act="subst-del" data-label="Usuń substancję">Usuń substancję</button>') +
     '<button type="button" class="btn" data-act="close-modal">Anuluj</button><button type="submit" class="btn btn-primary">Zapisz</button></div></form>';
@@ -597,6 +609,10 @@ $(document).on('submit', '#f-subst', function (ev) {
     o.nerki = { korekta: $f.find('[name=korekta]').val() || null };
     var op = $f.find('[name=nerkiOpis]').val().trim();
     if (op) o.nerki.opis = op;
+  }
+  if ($f.find('[name=chplTekst]').length) {
+    var ct = $f.find('[name=chplTytul]').val().trim(), cx = $f.find('[name=chplTekst]').val().trim();
+    if (ct || cx) { o.chpl = {}; if (ct) o.chpl.tytul = ct; if (cx) o.chpl.tekst = cx; } else delete o.chpl;
   }
   if (!s) g.substancje.push(o);
   // kolejność kluczy: id, nazwa na początku

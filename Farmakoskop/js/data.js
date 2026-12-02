@@ -473,6 +473,9 @@ DB.allTags = function () {
   });
   return tags;
 };
+/* skrót tagu (np. „Nadciśnienie tętnicze” → „NT”) – do wyszukiwania i podpowiedzi */
+DB.tagAlias = function (t) { return ((DB.ustawienia.tagiSkroty || {})[t]) || ''; };
+DB.tagKey = function (t) { return t + ' ' + DB.tagAlias(t); };
 DB.tagCounts = function () {
   var c = {};
   DB.kategorie.forEach(function (k) {
@@ -484,7 +487,12 @@ DB.tagCounts = function () {
 };
 
 /* ---------- ulubione ---------- */
-DB.favKey = function (e) { return e.kat.id + '|' + e.g.id + '|' + e.s.id + '|' + e.l.nazwa + '|' + (e.l.wariant || ''); };
+DB.favKey = function (e) {
+  var k = e.kat.id + '|' + e.g.id + '|' + e.s.id + '|' + e.l.nazwa + '|' + (e.l.wariant || '');
+  /* ten sam lek rozdzielony na dawki (bez wariantu) – rozróżniamy po dawkach */
+  var twins = (e.s.leki || []).filter(function (x) { return x.nazwa === e.l.nazwa && (x.wariant || '') === (e.l.wariant || ''); });
+  return twins.length > 1 ? k + '|' + (e.l.dawki || []).join(',') : k;
+};
 DB.favs = function () { return load(FAV_KEY, []); };
 DB.isFav = function (e) { return DB.favs().indexOf(DB.favKey(e)) >= 0; };
 DB.toggleFav = function (e) {
@@ -536,7 +544,7 @@ DB.buildSearch = function () {
   });
   (DB.ogolne.sciagi || []).forEach(function (c, i) {
     if (!c.tytul) return;
-    idx.push({ type: 'Ściąga', label: c.tytul, sub: 'Ogólne', key: norm(c.tytul + ' sciaga tabela'),
+    idx.push({ type: 'Ściąga', label: c.tytul, sub: 'Inne', key: norm(c.tytul + ' sciaga tabela'),
       href: '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i, rank: 2 });
   });
   DB.kategorie.forEach(function (k) {
@@ -551,7 +559,7 @@ DB.buildSearch = function () {
       idx.push({ type: 'Grupa', label: g.nazwa, sub: k.nazwa, key: norm(g.nazwa + ' ' + g.skrot), href: '#/k/' + k.id + '/' + g.id, rank: 2 });
       (g.wskazania || []).forEach(function (w) {
         idx.push({ type: 'Wskazanie', label: '(' + w.nr + ') ' + w.etykieta, sub: g.skrot + ' · ' + k.skrot,
-          key: norm(w.etykieta + ' ' + w.tekst + ' ' + (w.tagi || []).join(' ')),
+          key: norm(w.etykieta + ' ' + w.tekst + ' ' + (w.tagi || []).map(DB.tagKey).join(' ')),
           href: '#/k/' + k.id + '/' + g.id + '?wsk=' + w.nr, rank: 4 });
       });
     });
@@ -559,7 +567,7 @@ DB.buildSearch = function () {
   (DB.icd.grupy || []).forEach(function (g) {
     (g.kody || []).forEach(function (c) {
       idx.push({ type: 'ICD-10', label: c.kod + ' · ' + c.nazwa, sub: g.nazwa + (c.notatka ? ' · ' + c.notatka : ''),
-        key: norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.tagi || []).join(' ')),
+        key: norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.tagi || []).map(DB.tagKey).join(' ')),
         href: '#/icd?kod=' + encodeURIComponent(c.kod), icd: c.kod, rank: 3 });
     });
   });
@@ -603,7 +611,7 @@ DB.validate = function () {
         var names = {};
         (s.leki || []).forEach(function (l) {
           var w2 = where + ' › ' + s.nazwa + ' › ' + l.nazwa;
-          var key = l.nazwa + '|' + (l.wariant || '');
+          var key = l.nazwa + '|' + (l.wariant || '') + '|' + (l.dawki || []).join(',');
           if (names[key]) add('warn', w2, 'Zdublowany lek w tej substancji', href);
           names[key] = true;
           if (!l.producent) add('err', w2, 'Brak producenta', href);

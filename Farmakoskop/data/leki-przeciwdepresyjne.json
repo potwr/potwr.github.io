@@ -44,7 +44,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 20
+              "cena": 20,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/1076/characteristic",
+                "tekst": "Dorośli:\nEpizody dużej depresji.\nZaburzenia obsesyjno-kompulsyjne.\nBulimia (żarłoczność psychiczna): Stosowanie produktu Bioxetin jest wskazane jako uzupełnienie psychoterapii w celu ograniczenia częstości ataków bulimii, zwracania spożytych pokarmów lub zażywania środków przeczyszczających..\nDzieci w wieku 8 lat i starsze oraz młodzież:\nEpizod dużej depresji o nasileniu umiarkowanym do ciężkiego, jeśli po 4-6 sesjach pacjent nie odpowiada na psychoterapię. Leki przeciwdepresyjne można zalecać dzieciom i młodzieży z depresją umiarkowaną lub ciężką jedynie łącznie z psychoterapią.",
+                "tytul": "depresja; OCD; bulimia"
+              }
             },
             {
               "nazwa": "Fluoksetyna EGIS",
@@ -62,7 +67,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 16
+              "cena": 16,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/22595/characteristic",
+                "tekst": "Dorośli\n- Epizody dużej depresji.\n- Zaburzenia obsesyjno-kompulsyjne.\n- Bulimia (żarłoczność psychiczna): fluoksetyna jest wskazana jako uzupełnienie psychoterapii w celu ograniczenia napadów żarłoczności i częstego prowokowania wymiotów.\n**Dzieci i młodzież w wieku 8 lat i powyżej**\nUmiarkowany do ciężkiego epizod dużej depresji, jeżeli depresja nie ustępuje po 4-6 sesjach psychoterapii. U dzieci i młodych osób z depresją o nasileniu od umiarkowanego do ciężkiego leczenie przeciwdepresyjne należy stosować tylko w połączeniu z jednoczesną psychoterapią.",
+                "tytul": "depresja; OCD; bulimia"
+              }
             },
             {
               "nazwa": "Fluoxetin Polpharma",
@@ -79,7 +89,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 20
+              "cena": 20,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19672/characteristic",
+                "tekst": "Dorośli\n- Epizody dużej depresji.\n- Zaburzenia obsesyjno-kompulsyjne.\n- Bulimia (żarłoczność psychiczna): stosowanie produktu leczniczego jest wskazane jako uzupełnienie psychoterapii w celu zmniejszenia chęci objadania się i zwracania spożytych pokarmów.\nDzieci w wieku 8 lat i starsze oraz młodzież\n- Epizod dużej depresji o nasileniu umiarkowanym do ciężkiego, jeśli po 4-6 sesjach pacjent nie odpowiada na psychoterapię. Leki przeciwdepresyjne powinny być zalecane dzieciom i młodzieży z depresją umiarkowaną lub ciężką jedynie łącznie z psychoterapią.",
+                "tytul": "depresja; OCD; bulimia"
+              }
             },
             {
               "nazwa": "Fluxemed",
@@ -96,7 +111,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 15
+              "cena": 15,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21853/characteristic",
+                "tekst": "Dorośli:\nEpizody dużej depresji.\nZaburzenia obsesyjno-kompulsyjne.\nŻarłoczność psychiczna (łac. Bulimia nervosa): fluoksetyna jest wskazana jako leczenie uzupełniające psychoterapii w celu zmniejszenia napadów żarłoczności i częstości stosowania zabiegów przeczyszczających.\nDzieci i młodzież w wieku 8 lat i powyżej:\nEpizody depresji umiarkowane do ciężkich, jeśli objawy depresji nie ustępują po 4-6 sesjach psychoterapii. U dzieci i młodych osób z depresją o nasileniu od umiarkowanego do ciężkiego leczenie przeciwdepresyjne należy stosować tylko w połączeniu z jednoczesną terapią psychologiczną.",
+                "tytul": "depresja; OCD; bulimia"
+              }
             },
             {
               "nazwa": "Seronil",
@@ -117,6 +137,11 @@
               "cena": {
                 "min": 16,
                 "max": 34
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/6081/characteristic",
+                "tekst": "Dorośli:\n- Epizody dużej depresji.\n- Zaburzenia obsesyjno-kompulsyjne.\n- Bulimia nervosa: Seronil jest wskazany jako uzupełnienie psychoterapii w celu zmniejszenia chęci objadania się i zwracania spożytych pokarmów.\nDzieci w wieku 8 lat i starsze oraz młodzież:\n- Epizod dużej depresji o nasileniu umiarkowanym do ciężkiego, jeśli po 4-6 sesjach pacjent nie odpowiada na psychoterapię. Leki przeciwdepresyjne można zalecać dzieciom i młodzieży z depresją umiarkowaną lub ciężką jedynie łącznie z psychoterapią.",
+                "tytul": "depresja; OCD; bulimia"
               }
             }
           ]
@@ -148,6 +173,11 @@
               "cena": {
                 "min": 12,
                 "max": 22
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/37371/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- Epizodów dużej depresji. Zapobieganiu nawrotowi epizodów dużej depresji.\n- Lęku napadowego z towarzyszącą (lub nie) agorafobią.\n- Zaburzeń obsesyjno-kompulsyjnych (ZO-K) u pacjentów dorosłych oraz dzieci i młodzieży w wieku 6-17 lat.\n- Zespołu lęku społecznego.\n- Zespołu stresu pourazowego (ang. Post-Traumatic Stress Disorder, PTSD).",
+                "tytul": "depresja; zapobieganie nawrotom; lęk napadowy; fobia społeczna; OCD; PTSD"
               }
             },
             {
@@ -169,6 +199,10 @@
               "cena": {
                 "min": 14,
                 "max": 27
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/11057/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- Epizodów dużej depresji. Zapobieganiu nawrotowi epizodów dużej depresji.\n- Lęku napadowego z towarzyszącą (lub nie) agorafobią.\n- Zaburzeń obsesyjno-kompulsyjnych (ZO-K) u pacjentów dorosłych oraz dzieci i młodzieży w wieku 6-17 lat.\n- Zespołu lęku społecznego.\n- Zespołu stresu pourazowego (PTSD)."
               }
             },
             {
@@ -190,6 +224,10 @@
               "cena": {
                 "min": 15,
                 "max": 30
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/13112/characteristic",
+                "tekst": "- Epizody dużej depresji. Zapobieganie nawrotom epizodów dużej depresji.\n- Lęk napadowy z towarzyszącą (lub nie) agorafobią.\n- Zaburzenia obsesyjno-kompulsyjne (ZO-K) u dorosłych i pacjentów pediatrycznych w wieku 6-17 lat.\n- Zespół lęku społecznego.\n- Zespół lęku pourazowego, tzw. post-traumatic stress disorder (PTSD)."
               }
             },
             {
@@ -211,6 +249,11 @@
               "cena": {
                 "min": 14,
                 "max": 26
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23266/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- epizodów ciężkiej depresji. Zapobieganiu nawrotowi epizodów ciężkiej depresji.\n- zaburzeń lękowych z napadami lęku (lęk paniczny) z agorafobią lub bez agorafobii\n- zaburzeń obsesyjno-kompulsyjnych (ZO-K) u dorosłych i pacjentów pediatrycznych w wieku 6-17 lat\n- fobii społecznej\n- zaburzeń stresowych pourazowych tzw. post-traumatic stress disorder (PTSD).",
+                "tytul": "depresja; zapobieganie nawrotom; fobia społeczna; PTSD"
               }
             },
             {
@@ -232,6 +275,11 @@
               "cena": {
                 "min": 12,
                 "max": 23
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17595/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\nEpizodów dużej depresji. Zapobieganiu nawrotowi epizodów dużej depresji.\nLęku napadowego z towarzyszącą (lub nie) agorafobią.\nZaburzeń obsesyjno-kompulsywnych (ZO-K) u dorosłych oraz dzieci i młodzieży w wieku 6-17 lat.\nZespołu lęku społecznego.\nZespołu lęku pourazowego, tzw. Post-traumatic stress disorder (PTSD).",
+                "tytul": "depresja; zapobieganie nawrotom; lęk napadowy; fobia społeczna; OCD; PTSD"
               }
             },
             {
@@ -253,6 +301,11 @@
               "cena": {
                 "min": 14,
                 "max": 26
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19908/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- epizodów dużej depresji; zapobieganiu nawrotowi epizodów dużej depresji\n- lęku napadowego z towarzyszącą agorafobią lub bez agorafobii\n- zaburzeń obsesyjno-kompulsyjnych (ZO-K) u dorosłych i pacjentów pediatrycznych w wieku 6-17 lat\n- zespołu lęku społecznego\n- zespołu lęku pourazowego, tzw. post-traumatic stress disorder (PTSD)",
+                "tytul": "depresja; zapobieganie nawrotom; lęk napadowy; fobia społeczna; PTSD"
               }
             },
             {
@@ -274,6 +327,11 @@
               "cena": {
                 "min": 14,
                 "max": 28
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/15990/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu następujących chorób:\nDuże epizody depresyjne. Zapobieganie nawrotom dużych epizodów depresyjnych.\nZaburzenie lękowe z napadami lęku z agorafobią lub bez agorafobii.\nZaburzenie obsesyjno-kompulsyjne (ZO-K) u pacjentów dorosłych i pacjentów pediatrycznych w wieku od 6 do 17 lat.\nFobia społeczna.\nZaburzenie stresowe pourazowe (PTSD, ang. post traumatic stress disorder).",
+                "tytul": "depresja; zapobieganie nawrotom; fobia społeczna; PTSD"
               }
             },
             {
@@ -295,6 +353,11 @@
               "cena": {
                 "min": 18,
                 "max": 32
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/7971/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- Epizodów dużej depresji. Zapobieganiu nawrotowi epizodów dużej depresji.\n- Lęku napadowego z towarzyszącą (lub nie) agorafobią.\n- Zaburzeń obsesyjno-kompulsyjnych (ZO-K) u pacjentów dorosłych oraz dzieci i młodzieży w wieku 6-17 lat.\n- Zespołu lęku społecznego.\n- Zespołu lęku pourazowego, tzw. post-traumatic stress disorder (PTSD).",
+                "tytul": "depresja; zapobieganie nawrotom; lęk napadowy; fobia społeczna; OCD; PTSD"
               }
             },
             {
@@ -313,7 +376,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 19
+              "cena": 19,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/13108/characteristic",
+                "tekst": "Sertralina jest wskazana w leczeniu:\n- Epizodów dużej depresji. Zapobieganiu nawrotowi epizodów dużej depresji.\n- Lęku napadowego z towarzyszącą (lub nie) agorafobią.\n- Zaburzeń obsesyjno-kompulsyjnych (ZO-K) u dorosłych i pacjentów pediatrycznych w wieku 6-17 lat.\n- Zespołu lęku społecznego.\n- Zespołu lęku pourazowego, tzw. post-traumatic stress disorder (PTSD).",
+                "tytul": "depresja; zapobieganie nawrotom; lęk napadowy; fobia społeczna; OCD; PTSD"
+              }
             }
           ]
         },
@@ -334,7 +402,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 48
+              "cena": 48,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/12250/characteristic",
+                "tekst": "- Leczenie depresji oraz zapobieganie nawrotom zaburzeń depresyjnych.\n- Leczenie zespołu lęku napadowego z agorafobią lub bez agorafobii."
+              }
             },
             {
               "nazwa": "Citabax",
@@ -349,6 +421,10 @@
               "cena": {
                 "min": 18,
                 "max": 34
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/12866/characteristic",
+                "tekst": "Leczenie zaburzeń depresyjnych oraz zespołu lęku napadowego z agorafobią lub bez agorafobii."
               }
             },
             {
@@ -359,7 +435,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 33
+              "cena": 33,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10382/characteristic",
+                "tekst": "Leczenie depresji i profilaktyka nawrotów zaburzeń depresyjnych nawracających.\nZaburzenie lękowe z napadami lęku z agorafobią lub bez agorafobii."
+              }
             },
             {
               "nazwa": "Citaxin",
@@ -369,7 +449,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 34
+              "cena": 34,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/22258/characteristic",
+                "tekst": "Leczenie depresji i profilaktyka nawrotów zaburzeń depresyjnych nawracających.\nZaburzenie lękowe z napadami lęku z agorafobią lub bez agorafobii."
+              }
             }
           ]
         },
@@ -389,7 +473,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 25
+              "cena": 25,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/22155/characteristic",
+                "tekst": "Leczenie dużych epizodów depresji.\nLeczenie zaburzeń lęku napadowego (lęku panicznego) z agorafobią lub bez agorafobii.\nLeczenie fobii społecznej.\nLeczenie zaburzenia lękowego uogólnionego.\nLeczenie zaburzeń obsesyjno-kompulsyjnych."
+              }
             },
             {
               "nazwa": "Depralin",
@@ -399,7 +487,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 39
+              "cena": 39,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21928/characteristic",
+                "tekst": "Leczenie dużych epizodów depresji.\nLeczenie zaburzeń lękowych z napadami lęku (lęk paniczny) z agorafobią lub bez agorafobii.\nLeczenie społecznego zaburzenia lękowego (fobii społecznej).\nLeczenie uogólnionego zaburzenia lękowego.\nLeczenie zaburzenia obsesyjno - kompulsyjnego."
+              }
             },
             {
               "nazwa": "Depralin ODT",
@@ -411,7 +503,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 58
+              "cena": 58,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30365/characteristic",
+                "tekst": "Leczenie dużych epizodów depresji.\nLeczenie zaburzeń lękowych z napadami lęku (lęk paniczny) z agorafobią lub bez agorafobii.\nLeczenie społecznego zaburzenia lękowego (fobii społecznej).\nLeczenie uogólnionego zaburzenia lękowego.\nLeczenie zaburzenia obsesyjno - kompulsyjnego."
+              }
             },
             {
               "nazwa": "Elicea",
@@ -426,6 +522,10 @@
               "cena": {
                 "min": 24,
                 "max": 84
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21958/characteristic",
+                "tekst": "**Leczenie epizodów dużej depresji**\nLeczenie zaburzenia lękowego z napadami lęku (lęk paniczny) z agorafobią lub bez agorafobii Leczenie fobii społecznej Leczenie zaburzenia lękowego uogólnionego Leczenie zaburzenia obsesyjno-kompulsyjnego"
               }
             },
             {
@@ -441,6 +541,10 @@
               "cena": {
                 "min": 24,
                 "max": 41
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17869/characteristic",
+                "tekst": "Leczenie epizodów ciężkiej depresji.\nLeczenie lęku napadowego z agorafobią lub bez agorafobii.\nLeczenie fobii społecznej.\nLeczenie zaburzenia lękowego uogólnionego.\nLeczenie zaburzenia obsesyjno-kompulsyjnego."
               }
             },
             {
@@ -455,6 +559,10 @@
               "cena": {
                 "min": 28,
                 "max": 60
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21781/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nLeczenie zaburzeń lęku panicznego z agorafobią lub bez agorafobii.\nLeczenie społecznego zaburzenia lękowego (fobii społecznej).\n**Leczenie uogólnionego zaburzenia lękowego**\nLeczenie zaburzenia obsesyjno-kompulsyjnego."
               }
             },
             {
@@ -470,6 +578,10 @@
               "cena": {
                 "min": 28,
                 "max": 48
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21681/characteristic",
+                "tekst": "Leczenie dużych epizodów depresji.\nLeczenie zaburzeń lęku napadowego (lęku panicznego) z agorafobią lub bez agorafobii.\nLeczenie zespołu lęku społecznego (fobii społecznej).\nLeczenie zaburzeń obsesyjno-kompulsyjnych."
               }
             },
             {
@@ -480,7 +592,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 30
+              "cena": 30,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30559/characteristic",
+                "tekst": "Leczenie ciężkich epizodów depresyjnych.\nLeczenie zaburzenia lękowego z napadami lęku z agorafobią lub bez agorafobii.\nLeczenie zaburzenia lęku społecznego (fobii społecznej).\nLeczenie zaburzenia lękowego uogólnionego.\nLeczenie zaburzenia obsesyjno-kompulsyjnego."
+              }
             },
             {
               "nazwa": "Nexpram",
@@ -494,6 +610,10 @@
               "cena": {
                 "min": 24,
                 "max": 39
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23991/characteristic",
+                "tekst": "Leczenie dużych epizodów depresyjnych.\nLeczenie zespołu lęku napadowego z agorafobią lub bez agorafobii.\nLeczenie zespołu lęku społecznego (fobii społecznej).\nLeczenie zaburzenia lękowego uogólnionego.\nLeczenie zaburzeń obsesyjno-kompulsyjnych."
               }
             }
           ]
@@ -508,22 +628,38 @@
       "wskazania": [
         {
           "nr": 1,
-          "etykieta": "Lęk <18 r.ż.; depresja u dorosłych (F32, F33)",
-          "tekst": "1. Zaburzenia lękowe i adaptacyjne (F40; F41; F43) - do ukończenia 18. r.ż.;\n2. Leczenie epizodu depresyjnego lub zaburzeń depresyjnych nawracających u dorosłych (F32, F33)",
+          "etykieta": "Depresja u dorosłych (F32, F33)",
+          "tekst": "Leczenie epizodu depresyjnego lub zaburzeń depresyjnych nawracających u dorosłych (ICD-10 F32, F33)",
           "tagi": [
-            "Depresja",
-            "Lęk"
+            "Depresja"
           ]
         },
         {
           "nr": 2,
-          "etykieta": "Choroby psychiczne; polineuropatia cukrzycowa; neuralgia twarzy",
-          "tekst": "1. Choroby psychiczne lub upośledzenia umysłowe;\n2. Bólowa polineuropatia cukrzycowa;\n3. Neuralgia lub neuropatia w obrębie twarzy",
+          "etykieta": "Choroby psychiczne lub upośledzenia umysłowe",
+          "tekst": "Choroby psychiczne lub upośledzenia umysłowe",
           "tagi": [
             "Choroby psychiczne",
-            "Depresja",
-            "Ból neuropatyczny"
+            "Depresja"
           ]
+        },
+        {
+          "nr": 3,
+          "etykieta": "Bólowa polineuropatia cukrzycowa",
+          "tekst": "Bólowa polineuropatia cukrzycowa",
+          "tagi": [
+            "Ból neuropatyczny"
+          ],
+          "pozaChPL": true
+        },
+        {
+          "nr": 4,
+          "etykieta": "Neuralgia / neuropatia twarzy",
+          "tekst": "Neuralgia lub neuropatia w obrębie twarzy",
+          "tagi": [
+            "Ból neuropatyczny"
+          ],
+          "pozaChPL": true
         }
       ],
       "substancje": [
@@ -554,6 +690,11 @@
               "cena": {
                 "min": 21,
                 "max": 41
+              },
+              "seniorUwaga": "S nie obejmuje opakowania 30 mg, 28 szt.",
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/36470/characteristic",
+                "tekst": "Leczenie dużych zaburzeń depresyjnych.\nLeczenie bólu w obwodowej neuropatii cukrzycowej.\nLeczenie zaburzeń lękowych uogólnionych.\nProdukt leczniczy Depratal jest wskazany do stosowania u dorosłych.\nDodatkowe informacje, patrz punkt 5.1."
               }
             },
             {
@@ -575,6 +716,10 @@
               "cena": {
                 "min": 16,
                 "max": 29
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/32843/characteristic",
+                "tekst": "Leczenie dużych zaburzeń depresyjnych.\nLeczenie bólu w obwodowej neuropatii cukrzycowej.\nLeczenie zaburzeń lękowych uogólnionych.\nProdukt leczniczy Dulofor jest wskazany do stosowania u dorosłych.\nDodatkowe informacje, patrz punkt 5.1."
               }
             },
             {
@@ -597,6 +742,10 @@
               "cena": {
                 "min": 16,
                 "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/34117/characteristic",
+                "tekst": "Leczenie dużych zaburzeń depresyjnych.\nLeczenie bólu w obwodowej neuropatii cukrzycowej.\nLeczenie zaburzeń lękowych uogólnionych.\nProdukt leczniczy Dulsevia jest wskazany do stosowania u dorosłych.\nDodatkowe informacje, patrz punkt 5.1."
               }
             },
             {
@@ -620,6 +769,10 @@
               "cena": {
                 "min": 15,
                 "max": 53
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/40614/characteristic",
+                "tekst": "Leczenie dużych zaburzeń depresyjnych.\nLeczenie bólu w obwodowej neuropatii cukrzycowej.\nLeczenie zaburzeń lękowych uogólnionych.\nProdukt leczniczy Dulxetenon jest wskazany do stosowania u dorosłych.\nDodatkowe informacje, patrz punkt 5.1."
               }
             },
             {
@@ -641,6 +794,10 @@
               "cena": {
                 "min": 17,
                 "max": 31
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/34354/characteristic",
+                "tekst": "Leczenie dużych zaburzeń depresyjnych.\nLeczenie bólu w obwodowej neuropatii cukrzycowej.\nLeczenie zaburzeń lękowych uogólnionych.\nProdukt leczniczy Dutilox jest wskazany do stosowania u dorosłych.\nDodatkowe informacje, patrz punkt 5.1."
               }
             }
           ]
@@ -665,7 +822,9 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
@@ -673,6 +832,11 @@
               "cena": {
                 "min": 12,
                 "max": 42
+              },
+              "seniorUwaga": "S tylko dla opakowania 75 mg, 60 szt.",
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17620/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie fobii społecznej.\nLeczenie lęku napadowego z lub bez towarzyszącej agorafobii."
               }
             },
             {
@@ -687,7 +851,9 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
@@ -695,6 +861,10 @@
               "cena": {
                 "min": 13,
                 "max": 46
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19025/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie fobii społecznej.\nLeczenie napadów paniki z agorafobią lub bez agorafobii."
               }
             },
             {
@@ -709,14 +879,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 25,
                 "max": 44
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/9490/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie fobii społecznej.\nLeczenie lęku napadowego z lub bez towarzyszącej agorafobii."
               }
             },
             {
@@ -731,14 +907,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 13,
                 "max": 46
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/20739/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji. (ICD-10 „Umiarkowane do ciężkich epizodów depresyjnych”) Zapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie zaburzeń lękowych o charakterze fobii społecznej.\nLeczenie lęku napadowego z lub bez towarzyszącej agorafobii."
               }
             },
             {
@@ -754,14 +936,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 10,
                 "max": 37
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/15896/characteristic",
+                "tekst": "Oriven jest wskazany w:\n- leczeniu epizodów dużej depresji.\n- zapobieganiu nawrotom epizodów dużej depresji.\n- leczeniu zaburzenia lękowego uogólnionego.\n- leczeniu fobii społecznej.\n- leczeniu zaburzenia lękowego z napadami lęku, z agorafobią lub bez agorafobii."
               }
             },
             {
@@ -776,14 +964,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 14,
                 "max": 50
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21543/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie fobii społecznej.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie lęku napadowego z lub bez towarzyszącej agorafobii."
               }
             },
             {
@@ -798,14 +992,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 10,
                 "max": 32
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30511/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie fobii społecznej.\nLeczenie lęku napadowego, z agorafobią lub bez towarzyszącej agorafobii."
               }
             },
             {
@@ -820,14 +1020,20 @@
                 {
                   "poziom": "30%",
                   "wskazania": [
-                    2
+                    2,
+                    3,
+                    4
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 12,
                 "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17773/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji.\nZapobieganie nawrotom epizodów dużej depresji.\nLeczenie uogólnionych zaburzeń lękowych.\nLeczenie fobii społecznej.\nLeczenie lęku napadowego z lub bez towarzyszącej agorafobii."
               }
             }
           ]
@@ -860,6 +1066,10 @@
               "cena": {
                 "min": 29,
                 "max": 40
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/9832/characteristic",
+                "tekst": "Reboksetyna jest wskazana w intensywnym leczeniu depresji (w tym ciężkiej postaci) oraz w leczeniu podtrzymującym u pacjentów, którzy dobrze zareagowali na leczenie początkowe."
               }
             }
           ]
@@ -899,18 +1109,15 @@
                 "100 mg",
                 "150 mg"
               ],
-              "refundacja": [
-                {
-                  "poziom": "30%",
-                  "wskazania": [
-                    1
-                  ]
-                }
-              ],
-              "senior": "auto",
+              "refundacja": [],
+              "senior": false,
               "cena": {
                 "min": 24,
                 "max": 46
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/37572/characteristic",
+                "tekst": "Epizod ciężkiej depresji u dorosłych."
               }
             },
             {
@@ -929,7 +1136,12 @@
                 }
               ],
               "senior": "auto",
-              "cena": 19
+              "cena": 19,
+              "seniorUwaga": "S tylko dla opakowania 75 mg, 30 szt.",
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10620/characteristic",
+                "tekst": "Zaburzenia depresyjne o różnej etiologii, w tym depresja przebiegająca z lękiem."
+              }
             },
             {
               "nazwa": "Trittico XR",
@@ -946,10 +1158,14 @@
                   ]
                 }
               ],
-              "senior": "auto",
+              "senior": false,
               "cena": {
                 "min": 35,
                 "max": 65
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30625/characteristic",
+                "tekst": "Zaburzenia depresyjne o różnej etiologii, w tym depresja przebiegająca z lękiem."
               }
             }
           ],
@@ -1000,6 +1216,10 @@
               "cena": {
                 "min": 26,
                 "max": 50
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/48903/characteristic",
+                "tekst": "Produkt leczniczy Bucidar jest wskazany w leczeniu epizodów dużej depresji."
               }
             },
             {
@@ -1021,6 +1241,10 @@
               "cena": {
                 "min": 39,
                 "max": 64
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/43808/characteristic",
+                "tekst": "Bupropion Neuraxpharm jest wskazany w leczeniu dużych epizodów depresji."
               }
             },
             {
@@ -1038,7 +1262,11 @@
                 }
               ],
               "senior": false,
-              "cena": 26
+              "cena": 26,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/34536/characteristic",
+                "tekst": "Oribion jest wskazany w leczeniu ciężkich epizodów depresji."
+              }
             },
             {
               "nazwa": "Welbox",
@@ -1055,7 +1283,11 @@
                 }
               ],
               "senior": false,
-              "cena": 26
+              "cena": 26,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/41192/characteristic",
+                "tekst": "Welbox jest wskazany w leczeniu dużych epizodów depresji."
+              }
             },
             {
               "nazwa": "Wellbutrin XR",
@@ -1064,18 +1296,15 @@
                 "150 mg",
                 "300 mg"
               ],
-              "refundacja": [
-                {
-                  "poziom": "30%",
-                  "wskazania": [
-                    1
-                  ]
-                }
-              ],
+              "refundacja": [],
               "senior": false,
               "cena": {
                 "min": 96,
                 "max": 183
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17524/characteristic",
+                "tekst": "Wellbutrin XR jest wskazany w leczeniu epizodów dużej depresji."
               }
             }
           ]
@@ -1110,6 +1339,10 @@
               "cena": {
                 "min": 37,
                 "max": 54
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/18036/characteristic",
+                "tekst": "Leczenie epizodów dużej depresji u dorosłych."
               }
             },
             {
@@ -1122,7 +1355,11 @@
               ],
               "refundacja": [],
               "senior": false,
-              "cena": 49
+              "cena": 49,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/17335/characteristic",
+                "tekst": "Mirtor jest wskazany do stosowania u dorosłych w leczeniu epizodów dużej depresji."
+              }
             }
           ]
         }
@@ -1173,6 +1410,11 @@
               "cena": {
                 "min": 10,
                 "max": 50
+              },
+              "seniorUwaga": "S nie obejmuje opakowania 10 mg, 90 szt.",
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/13293/characteristic",
+                "tekst": "Leczenie zespołu depresyjnego."
               }
             },
             {
@@ -1194,6 +1436,10 @@
               "cena": {
                 "min": 10,
                 "max": 28
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/8442/characteristic",
+                "tekst": "Objawy depresyjne o różnym podłożu, w których wskazane jest leczenie farmakologiczne."
               }
             },
             {
@@ -1216,6 +1462,10 @@
               "cena": {
                 "min": 12,
                 "max": 50
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10263/characteristic",
+                "tekst": "Miansegen jest wskazany w leczeniu objawów zaburzeń depresyjnych."
               }
             }
           ]
@@ -1249,6 +1499,11 @@
               "cena": {
                 "min": 21,
                 "max": 29
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/12223/characteristic",
+                "tekst": "Produkt leczniczy Amitriptylinum VP jest wskazany do stosowania:\n- w leczeniu dużych zaburzeń depresyjnych u dorosłych\n- w leczeniu bólu neuropatycznego u dorosłych\n- w profilaktyce przewlekłych napięciowych bólów głowy (NBG) u dorosłych\n- w profilaktycznym leczeniu migreny u dorosłych\n- w leczeniu moczenia nocnego u dzieci w wieku 6 lat i starszych w przypadku wykluczenia patologii organicznej, takiej jak rozszczep kręgosłupa, i wobec braku odpowiedzi na inne terapie niefarmakologiczne i farmakologiczne, w tym leki przeciwskurczowe oraz wazopresynę i produkty powiązane. Niniejszy produkt leczniczy może przepisywać tylko lekarz dysponujący doświadczeniem w zakresie leczenia przetrwałej enurezy.",
+                "tytul": "depresja; ból neuropatyczny; profilaktyka migreny; moczenie nocne"
               }
             }
           ]
@@ -1299,6 +1554,10 @@
               "cena": {
                 "min": 79,
                 "max": 132
+              },
+              "chpl": {
+                "url": "https://www.ema.europa.eu/pl/documents/product-information/brintellix-epar-product-information_pl.pdf",
+                "tekst": "Produkt leczniczy Brintellix jest wskazany w leczeniu dużych epizodów depresyjnych u dorosłych."
               }
             }
           ],

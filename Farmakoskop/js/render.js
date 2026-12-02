@@ -42,13 +42,18 @@ var NOREF_TIP = '<br>Lek nierefundowany – pełna odpłatność';
 function tipAttr(html) { return ' data-tip="' + esc(html) + '"'; }
 
 /* ---------- odznaki ---------- */
+/* cichy dopisek „poza ChPL”: pełne zdanie pod treścią wskazania, nie osobna odznaka w toku czytania */
+R.chplNote = function (w) {
+  if (!w || !w.pozaChPL) return '';
+  return '<div class="chpl-note"><span class="ico">ⓘ</span><span>Obejmuje stosowanie poza wskazaniami rejestracyjnymi (ChPL).</span></div>';
+};
 R.wskTip = function (g, w) {
   if (!w) return '<b>Brak opisu wskazania w tej grupie</b>';
   return '<h4>(' + w.nr + ') ' + esc(w.etykieta) + '</h4>' +
-    (w.pozaChPL ? '<div><span class="badge flag-off">poza ChPL</span></div>' : '') +
     R.md(w.tekst) +
     ((w.tagi || []).length ? '<div class="tagchips">' + w.tagi.map(function (t) { return '<span class="tagchip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
-    '<div class="muted small" style="margin-top:6px">Kliknij, aby otworzyć szczegóły i checklistę kryteriów.</div>';
+    '<div class="muted small" style="margin-top:6px">Kliknij, aby otworzyć szczegóły i checklistę kryteriów.</div>' +
+    R.chplNote(w);
 };
 R.levelBadge = function (lv, extraTip) {
   return '<span class="badge rf ' + (LEVEL_CLASS[lv] || 'rf-100') + '"' + tipAttr('<b>' + esc(LEVEL_NAME[lv] || lv) + '</b>' + (extraTip || '')) + '>' + esc(lv) + '</span>';
@@ -80,7 +85,7 @@ R.seniorTip = function (e) {
     return '<li class="' + (yes ? 'yes' : 'no') + '">' + (yes ? '✓ ' : '✗ ') + '(' + n + ') ' + esc(w ? w.etykieta : '?') +
       (yes ? '' : ' <span class="muted">– płatne wg poziomu ' + esc(lv) + '</span>') + '</li>';
   }
-  var h = '<h4>' + (si.typ === 'full' ? 'S – bezpłatnie dla seniorów 65+' : 'S* – bezpłatnie dla 65+ tylko w części wskazań') + '</h4>';
+  var h = '<h4>' + (si.typ === 'full' ? 'S – bezpłatnie dla seniorów 65+' : 'S – bezpłatne dla 65+ tylko w części wskazań') + '</h4>';
   if (si.typ === 'full') h += '<div>We wszystkich wskazaniach refundacyjnych:</div><ul>' + si.tak.map(function (n) { return li(n, true); }).join('') + '</ul>';
   else h += '<div>S przysługuje:</div><ul>' + si.tak.map(function (n) { return li(n, true); }).join('') + '</ul>' +
     '<div>S <b>nie</b> przysługuje:</div><ul>' + si.nie.map(function (n) { return li(n, false); }).join('') + '</ul>';
@@ -90,7 +95,7 @@ R.seniorTip = function (e) {
 R.senior = function (e) {
   var si = DB.seniorInfo(e.l), h = '';
   if (si.typ === 'full') h += '<span class="badge s-badge s-full"' + tipAttr(R.seniorTip(e)) + '>S</span>';
-  else if (si.typ === 'partial') h += '<span class="badge s-badge s-part"' + tipAttr(R.seniorTip(e)) + '>S*</span>';
+  else if (si.typ === 'partial') h += '<span class="badge s-badge s-part"' + tipAttr(R.seniorTip(e)) + '>S</span>';
   if (e.l.dzieci) h += '<span class="badge dz-badge"' + tipAttr('<b>DZ</b> – bezpłatnie dla dzieci i młodzieży do 18 r.ż.') + '>DZ</span>';
   if (e.l.ciaza) h += '<span class="badge c-badge"' + tipAttr('<b>C</b> – bezpłatnie dla kobiet w ciąży') + '>C</span>';
   return h;
@@ -174,8 +179,8 @@ R.legend = function () {
       row(R.levelBadge('100%'), 'pełna odpłatność') +
     '</dl></section>' +
     '<section><h3>Seniorzy 65+</h3><dl class="legend-dl">' +
-      row(badge('s-full', 'S'), 'bezpłatnie we wszystkich wskazaniach') +
-      row(badge('s-part', 'S*'), 'bezpłatnie tylko w części wskazań') +
+      row(badge('s-badge s-full', 'S'), 'bezpłatnie we wszystkich wskazaniach') +
+      row(badge('s-badge s-part', 'S'), 'bezpłatnie tylko w części wskazań') +
     '</dl></section>' +
     '<section><h3>Nerki – korekta dawki</h3><div class="legend">' +
       badge('k-nie', 'Bez korekty') + badge('k-tak', 'Wymaga korekty') + badge('k-ostroznie', 'Ostrożnie') + badge('k-zalezy', 'Zależnie od wskazania') +
@@ -201,7 +206,7 @@ R.isVaccList = function (entries) {
   return entries.length > 0 && entries.every(function (e) { return e.g.typ === 'szczepionki'; });
 };
 R.drugHead = function (vacc) {
-  return '<div class="drug-head' + (vacc ? ' vacc' : '') + '"><span>Lek</span><span>Kraj · producent</span><span>' + (vacc ? 'Schemat' : 'Dawki') + '</span><span>Refundacja</span><span' + (vacc ? ' title="Bezpłatnie: S – 65+, DZ – dzieci, C – w ciąży">Ref' : '>65+') + '</span><span class="r">Cena</span></div>';
+  return '<div class="drug-head' + (vacc ? ' vacc' : '') + '"><span>Lek</span><span class="c">ChPL</span><span>Kraj · producent</span><span>' + (vacc ? 'Schemat' : 'Dawki') + '</span><span>Refundacja</span><span' + (vacc ? ' title="Bezpłatnie: S – 65+, DZ – dzieci, C – w ciąży">Ref' : '>65+') + '</span><span class="r">Cena</span></div>';
 };
 /* cena w wierszu: zakres pokazany jako średnia (≈), pełny zakres w tooltipie */
 R.priceCell = function (c) {
@@ -211,6 +216,75 @@ R.priceCell = function (c) {
   return '<div class="price"><span class="price-avg"' +
     tipAttr('<b>' + esc(txt) + '</b><br>Cena pełna (100%), bez refundacji – zakres zależy od dawki i opakowania') +
     '>≈' + avg + ' zł</span></div>';
+};
+/* ---------- ChPL: link do druku + wskazania z pkt 4.1 ----------
+   substancja.chpl = { tytul, tekst } – domyślne dla wszystkich preparatów substancji,
+   lek.chpl = { url, tytul?, tekst? } – link do ChPL; tytul/tekst tylko gdy ChPL preparatu się różni */
+R.chplInfo = function (e) {
+  var lc = e.l.chpl || {}, sc = e.s.chpl || {};
+  return { url: lc.url || '', tytul: lc.tytul || sc.tytul || '', tekst: lc.tekst || sc.tekst || '', proza: e.g.typ === 'szczepionki' };
+};
+/* tekst ChPL z PDF często traci wcięcia podpunktów: punkt zaczynający się małą literą,
+   który następuje po punkcie zakończonym „:”, staje się podpunktem (aż do punktu od wielkiej litery) */
+/* kolejne wskazania zapisane jako osobne akapity (bez myślników) zamieniamy na punkty listy:
+   co najmniej 2 akapity z rzędu albo akapity po zdaniu wprowadzającym zakończonym „:”.
+   Zostają akapitami: zdania wprowadzające (z „:”), uwagi (oficjalne zalecenia, „patrz punkt” itp.),
+   nagłówki i tekst już będący listą. */
+R.CHPL_NOTE = /zgodn\w* z (oficjaln|aktualn|lokaln|krajow|zalecen)|należy (stosować|uwzględni|rozważy|przerwać)|powin\w* (być )?(stosowan|zgodn)|^(informacje|wyniki|dane) |patrz punkt|wytyczn/i;
+R.CHPL_LIST_AVG = 180;   // dłuższe akapity (średnio) to proza, nie lista – chyba że stoją po zdaniu z „:”
+R.chplListify = function (lines) {
+  var out = lines.slice(), grp = [], intro = false;
+  function flush() {
+    var avg = grp.reduce(function (s, i) { return s + lines[i].trim().length; }, 0) / (grp.length || 1);
+    if ((grp.length >= 2 && avg <= R.CHPL_LIST_AVG) || (intro && grp.length)) grp.forEach(function (i) { out[i] = '- ' + out[i].trim(); });
+    grp = [];
+  }
+  lines.forEach(function (line, i) {
+    var t = line.trim(), next = (lines[i + 1] || '').trim();
+    if (!t || /^\s*-\s/.test(line) || /^\*\*.*\*\*$/.test(t) || /^#/.test(t)) { flush(); intro = false; return; }
+    /* krótka linia („Nadciśnienie tętnicze.”), pod którą jest dłuższy opis TEGO SAMEGO rozpoznania
+       (następna linia powtarza główne słowo, np. „…nadciśnienia…”) → nagłówek */
+    var key = (t.toLowerCase().match(/[a-ząćęłńóśźż]{5,}/g) || []).filter(function (w) { return !/^(leczeni|zapobieg|profilakt|przewlek|stabiln|objawow)/.test(w); })[0];
+    if (key && !intro && !/^(leczeni|zapobieg|profilakt|stosowan|prewencj|w leczeniu)/i.test(t) &&
+        t.length <= 45 && t.split(/\s+/).length <= 6 && next.length > t.length + 20 && !/^\s*-\s/.test(lines[i + 1] || '') &&
+        next.toLowerCase().indexOf(key.slice(0, 6)) >= 0) {
+      flush(); intro = false; out[i] = '**' + t.replace(/[.:]\s*$/, '') + '**'; return;
+    }
+    if (/:\s*$/.test(t)) { flush(); intro = true; return; }
+    if (R.CHPL_NOTE.test(t)) { flush(); intro = false; return; }
+    grp.push(i);
+  });
+  flush();
+  return out;
+};
+R.chplNest = function (text, noList) {
+  var sub = false;
+  var lines = String(text || '').split('\n').filter(function (l) { return !/^\s*\d*\s*[A-Z]{2}\/H\/\S+/.test(l); }); // numery procedur z PDF
+  return (noList ? lines : R.chplListify(lines)).map(function (line) {
+    var m = line.match(/^-\s+(.*)$/);              // tylko punkty 1. poziomu (bez wcięcia)
+    if (!m) { if (!/^\s+-\s/.test(line)) sub = false; return line; }
+    var body = m[1], first = body.charAt(0);
+    if (sub && first && first === first.toLowerCase() && first !== first.toUpperCase()) return '   - ' + body;
+    sub = /:\s*$/.test(body);
+    return line;
+  }).join('\n');
+};
+R.CHPL_TIP_MAX = 900;
+R.chplTip = function (c) {
+  var t = R.chplNest(c.tekst, c.proza), cut = t.length > R.CHPL_TIP_MAX;
+  if (cut) t = t.slice(0, t.lastIndexOf('\n', R.CHPL_TIP_MAX) > 300 ? t.lastIndexOf('\n', R.CHPL_TIP_MAX) : R.CHPL_TIP_MAX) + ' …';
+  return '<h4>Wskazania z ChPL (pkt 4.1)</h4>' +
+    (c.tytul ? '<div><b>' + esc(c.tytul) + '</b></div>' : '') +
+    (t ? '<div class="chpl-tip-txt">' + R.md(t) + '</div>' : '<div class="muted">Treść wskazań nie jest jeszcze uzupełniona.</div>') +
+    (cut ? '<div class="muted small" style="margin-top:4px">Pełny tekst w szczegółach leku.</div>' : '') +
+    (c.url ? '<div class="muted small" style="margin-top:6px">Kliknij, aby otworzyć ChPL.</div>' : '');
+};
+R.chplLink = function (e) {
+  var c = R.chplInfo(e);
+  if (!c.url && !c.tekst) return '';
+  var tip = tipAttr(R.chplTip(c));
+  return c.url ? '<a class="chpl-link" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Otwórz ChPL"' + tip + '>' + icn('doc') + '</a>'
+    : '<span class="chpl-link no-url"' + tip + '>' + icn('doc') + '</span>';
 };
 R.drugRow = function (e, o) {
   o = o || {};
@@ -231,6 +305,7 @@ R.drugRow = function (e, o) {
     (l.wariant ? ' <span class="var">' + esc(l.wariant) + '</span>' : '') +
     (l.uwagi ? ' <span class="info-dot"' + tipAttr('<div class="pre">' + esc(l.uwagi) + '</div>') + '>ⓘ</span>' : '') +
     (o.showSubst ? '<div class="var">' + esc(e.s.nazwa) + '</div>' : '') + '</div>' +
+    '<div class="chpl-cell">' + R.chplLink(e) + '</div>' +
     R.prod(l.producent) +
     (e.g.typ === 'szczepionki' ? R.schedule(l) : R.doses(l)) +
     '<div class="refunds">' + R.refunds(e, o.hlNr) + '</div>' +
@@ -399,11 +474,11 @@ R.wskPanel = function (kat, g, hlNr) {
     h += '<div class="wsk-item' + (hlNr === w.nr ? ' on' : '') + '" data-nr="' + w.nr + '">' +
       '<div class="lbl"><span class="nr">' + w.nr + '</span><span>' + esc(w.etykieta) + '</span>' +
       '<span class="cnt">' + cnt.length + ' lek. · S: ' + sCnt + '</span></div>' +
-      (w.pozaChPL ? '<span class="badge flag-off">poza ChPL</span>' : '') +
       R.wskRozpoznania(w.tekst) +
       ((w.tagi || []).length ? '<div class="tagchips">' + w.tagi.map(function (t) { return '<a class="tagchip" href="#/refundacja?tagi=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="acts"><button class="btn btn-sm" data-act="wsk-open" data-nr="' + w.nr + '">Szczegóły i checklista</button>' +
-      '<button class="btn btn-sm edit-only" data-act="edit-wsk" data-nr="' + w.nr + '">' + icn('edit') + 'Edytuj</button></div></div>';
+      '<button class="btn btn-sm edit-only" data-act="edit-wsk" data-nr="' + w.nr + '">' + icn('edit') + 'Edytuj</button></div>' +
+      R.chplNote(w) + '</div>';
   });
   return h + '</aside>';
 };
@@ -578,6 +653,10 @@ R.drugDetail = function (e) {
     (l.cenaPoRefundacji ? ' · po refundacji <b>' + esc(DB.priceText(l.cenaPoRefundacji)) + '</b>' : '') + '</dd>';
   h += '<dt>65+ (S)</dt><dd>' + (si.typ === 'none' ? '<span class="muted">nie przysługuje</span>' : R.senior(e) + ' <span class="small muted">' + (si.typ === 'full' ? 'we wszystkich wskazaniach refundacyjnych' : 'tylko w części wskazań') + '</span>') + '</dd>';
   if (l.uwagi) h += '<dt>Uwagi</dt><dd style="white-space:pre-line">' + esc(l.uwagi) + '</dd>';
+  var ch = R.chplInfo(e);
+  if (ch.url || ch.tekst) h += '<dt>ChPL</dt><dd>' + (ch.url ? '<a href="' + esc(ch.url) + '" target="_blank" rel="noopener">Otwórz ChPL&nbsp;↗</a>' : '') +
+    (ch.tytul ? '<div style="margin-top:4px"><b>' + esc(ch.tytul) + '</b></div>' : '') +
+    (ch.tekst ? '<div class="small chpl-full">' + R.md(R.chplNest(ch.tekst, ch.proza)) + '</div>' : '') + '</dd>';
   h += '</dl><h3 style="margin:8px 0">Refundacja</h3>';
   if (!DB.isRefunded(l)) h += '<div class="rf-block"><div class="head">' + R.levelBadge('100%', NOREF_TIP) + '<span class="muted">pełna odpłatność</span></div></div>';
   (l.refundacja || []).forEach(function (r) {
@@ -585,9 +664,8 @@ R.drugDetail = function (e) {
       var w = DB.wskOf(e.g, n), s = DB.seniorFor(l, n);
       h += '<div class="rf-block"><div class="head">' + R.levelBadge(r.poziom) + '<b>(' + n + ') ' + esc(w ? w.etykieta : '?') + '</b>' +
         (s ? '<span class="badge s-full">S</span>' : (si.typ !== 'none' ? '<span class="no-s">bez S</span>' : '')) +
-        (w && w.pozaChPL ? '<span class="badge flag-off">poza ChPL</span>' : '') +
         '<button class="btn btn-sm" style="margin-left:auto" data-act="wsk-open" data-kat="' + e.kat.id + '" data-g="' + e.g.id + '" data-nr="' + n + '">Checklista</button></div>' +
-        (w ? '<div class="txt">' + R.md(w.tekst) + '</div>' : '') + '</div>';
+        (w ? '<div class="txt">' + R.md(w.tekst) + '</div>' : '') + R.chplNote(w) + '</div>';
     });
   });
   // zamienniki
@@ -629,9 +707,9 @@ R.wskModal = function (kat, g, nr) {
   return '<div class="crumbs">' + esc(kat.nazwa) + ' › ' + esc(g.nazwa) + '</div>' +
     '<h2>(' + w.nr + ') ' + esc(w.etykieta) + '</h2>' +
     ((w.tagi || []).length ? '<div class="tagchips">' + w.tagi.map(function (t) { return '<span class="tagchip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
-    (w.pozaChPL ? '<div style="margin-top:6px"><span class="badge flag-off">refundacja poza ChPL</span></div>' : '') +
     '<h3 style="margin:14px 0 4px">Kryteria <span class="muted small">(zaznaczenia nie są zapisywane)</span></h3>' +
     R.checklist(w.tekst) +
+    R.chplNote(w) +
     '<h3 style="margin:14px 0 6px">Leki refundowane w tym wskazaniu (' + entries.length + ')</h3>' +
     '<div class="alt-list">' + entries.map(function (x) {
       var t = DB.tierOfProducer(x.l.producent), s = DB.seniorFor(x.l, nr);

@@ -30,6 +30,8 @@
   --k-ostr: #a16207; --k-ostr-bg: #fef9c3;
   --k-zal: #1d4ed8; --k-zal-bg: #dbeafe;
   --k-null: #64748b; --k-null-bg: #f1f5f9;
+  /* poza ChPL (off-label) */
+  --chpl: #a16207;
 
   --s-full: #15803d; --s-part: #c2410c;
   --s-badge: #15803d; --dz-badge: #0e7490; --c-badge: #be185d;
@@ -51,6 +53,7 @@
     --k-nie: #86efac; --k-nie-bg: #0b3a1e; --k-tak: #fdba74; --k-tak-bg: #431407;
     --k-ostr: #fde047; --k-ostr-bg: #3a2f05; --k-zal: #93c5fd; --k-zal-bg: #172554;
     --k-null: #94a3b8; --k-null-bg: #1e293b;
+    --chpl: #fde047;
     --s-full: #4ade80; --s-part: #fb923c; --hl: #3a3410; --pl-bg: #141d30; --pl-bg-hover: #1a263e;
     --s-badge: #18803f; --dz-badge: #0f7491; --c-badge: #b8215f;
     --tx-text: #fb8a8a;
@@ -67,6 +70,7 @@
   --k-nie: #86efac; --k-nie-bg: #0b3a1e; --k-tak: #fdba74; --k-tak-bg: #431407;
   --k-ostr: #fde047; --k-ostr-bg: #3a2f05; --k-zal: #93c5fd; --k-zal-bg: #172554;
   --k-null: #94a3b8; --k-null-bg: #1e293b;
+  --chpl: #fde047;
   --s-full: #4ade80; --s-part: #fb923c; --hl: #3a3410; --pl-bg: #141d30; --pl-bg-hover: #1a263e;
   --s-badge: #18803f; --dz-badge: #0f7491; --c-badge: #b8215f;
     --tx-text: #fb8a8a;
@@ -436,7 +440,7 @@ a.chip:hover, .chip.click:hover { border-color: var(--accent); text-decoration: 
 
 .drug-list { border-top: 1px solid var(--border); }
 .drug {
-  display: grid; grid-template-columns: minmax(100px, 1.35fr) minmax(140px, 1.15fr) minmax(115px, 1.25fr) minmax(140px, .8fr) 28px 62px;
+  display: grid; grid-template-columns: minmax(100px, 1.35fr) 36px minmax(140px, 1.15fr) minmax(115px, 1.25fr) minmax(140px, .8fr) 28px 62px;
   gap: 4px 12px; align-items: center; padding: 8px 16px 8px 13px; border-left: 4px solid transparent;
   border-bottom: 1px solid var(--border); cursor: pointer; position: relative;
 }
@@ -489,20 +493,21 @@ a.chip:hover, .chip.click:hover { border-color: var(--accent); text-decoration: 
 .price-avg { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 /* S tuż przy cenie */
 .drug > .s-cell { justify-self: end; margin-right: -6px; }
-.drug-head > span:nth-child(5) { justify-self: end; margin-right: -6px; }
+.drug-head:not(.vacc) > span:nth-child(6) { justify-self: end; margin-right: -6px; }
 .drug-head {
-  display: grid; grid-template-columns: minmax(100px, 1.35fr) minmax(140px, 1.15fr) minmax(115px, 1.25fr) minmax(140px, .8fr) 28px 62px;
+  display: grid; grid-template-columns: minmax(100px, 1.35fr) 36px minmax(140px, 1.15fr) minmax(115px, 1.25fr) minmax(140px, .8fr) 28px 62px;
   gap: 12px; padding: 6px 16px 6px 17px; font-size: max(12px, .72em); text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
   border-top: 1px solid var(--border);
 }
 .drug-head .r { text-align: right; }
+.drug-head .c { text-align: center; }
 .vacc-extra { grid-column: 1 / -1; font-size: max(12px, .82em); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .row-edit { position: absolute; right: 6px; top: 6px; }
 
 /* ---------- odznaki ---------- */
 .badge {
   display: inline-flex; align-items: center; gap: 3px; border-radius: 6px; padding: 1px 7px; font-size: max(12px, .78em);
-  font-weight: 700; white-space: nowrap; line-height: 1.5; border: 1px solid transparent;
+  font-weight: 700; white-space: nowrap; line-height: 1.5;
 }
 .rf { cursor: help; }
 .rf-R { color: var(--rf-R); background: var(--rf-R-bg); }
@@ -519,15 +524,20 @@ a.chip:hover, .chip.click:hover { border-color: var(--accent); text-decoration: 
 .wsk.on { background: var(--accent); color: #fff; border-color: var(--accent); border-style: solid; }
 .wsk .nr { color: var(--muted); margin-right: 3px; }
 .wsk.on .nr { color: #dbe6ff; }
+/* S i puste S (częściowe) w identycznym pudełku – różni je tylko wypełnienie; wysokość jak każda odznaka (1.5em + 2px) */
 .s-badge { cursor: help; }
-.s-full { background: var(--s-badge); color: #fff; }
-.s-part { background: transparent; color: var(--s-part); border: 1.5px solid var(--s-part); }
+.s-full, .s-part {
+  width: 2em; height: calc(1.5em + 2px); padding: 0; justify-content: center; line-height: 1;
+  border: 1.5px solid var(--s-full);
+}
+.s-full { background: var(--s-badge); border-color: var(--s-badge); color: #fff; }
+.s-part { background: transparent; color: var(--s-full); }
 .dz-badge { background: var(--dz-badge); color: #fff; }
 .c-badge { background: var(--c-badge); color: #fff; }
 .s-cell { display: flex; gap: 3px; flex-wrap: nowrap; }
-.drug.vacc, .drug-head.vacc { grid-template-columns: minmax(100px, 1.35fr) minmax(140px, 1.15fr) minmax(115px, 1.25fr) minmax(140px, .8fr) 66px 62px; }
-.drug.vacc > .s-cell, .drug-head.vacc > span:nth-child(5) { justify-self: start; justify-content: flex-start; margin-right: 0; }
-.drug.vacc .s-cell .badge { padding: 1px 4px; letter-spacing: -.01em; }
+.drug.vacc, .drug-head.vacc { grid-template-columns: minmax(100px, 1.35fr) 36px minmax(125px, 1.15fr) minmax(105px, 1.25fr) minmax(105px, .8fr) 66px 62px; }
+.drug.vacc > .s-cell, .drug-head.vacc > span:nth-child(6) { justify-self: start; justify-content: flex-start; margin-right: 0; }
+.drug.vacc .s-cell .badge:not(.s-badge) { padding: 1px 4px; letter-spacing: -.01em; }
 .kidney { cursor: help; }
 .k-nie { color: var(--k-nie); background: var(--k-nie-bg); }
 .k-tak { color: var(--k-tak); background: var(--k-tak-bg); }
@@ -538,7 +548,29 @@ a.chip:hover, .chip.click:hover { border-color: var(--accent); text-decoration: 
 .tier-badge.t1 { background: var(--t1); } .tier-badge.t2 { background: var(--t2); } .tier-badge.t3 { background: var(--t3); }
 .tier-badge.t4 { background: var(--t4); } .tier-badge.t5 { background: var(--t5); } .tier-badge.tx { background: var(--tx); }
 .info-dot { cursor: help; color: var(--accent); font-weight: 700; }
-.flag-off { background: var(--rf-50-bg); color: var(--rf-50); }
+/* link do ChPL; dymek z pkt 4.1 */
+/* kolumna ChPL: ikona dokumentu wyśrodkowana, kolor akcentu dopiero przy najechaniu */
+.chpl-cell { display: flex; justify-content: center; }
+.chpl-link { display: inline-flex; padding: 4px; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.chpl-link .icn { width: 16px; height: 16px; }
+a.chpl-link:hover { color: var(--accent); background: var(--accent-soft); }
+a.chpl-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chpl-link.no-url { cursor: help; opacity: .55; }
+.chpl-tip-txt { margin-top: 4px; }
+.chpl-full { margin-top: 4px; }
+/* listy w treści ChPL: kropki na 1. poziomie, kółka na 2. (dymek .tip domyślnie gasi znaczniki) */
+.tip .chpl-tip-txt ul, .chpl-full ul { list-style: disc; padding-left: 17px; margin: 3px 0 5px; }
+.tip .chpl-tip-txt ul ul, .chpl-full ul ul { list-style: circle; padding-left: 15px; margin: 1px 0 2px; }
+.chpl-tip-txt li, .chpl-full li { margin: 2px 0; padding-left: 1px; }
+.chpl-tip-txt li::marker, .chpl-full li::marker { color: var(--muted); }
+.chpl-tip-txt .md > div + div, .chpl-full .md > div + div { margin-top: 3px; }
+.chpl-tip-txt .md-h, .chpl-full .md-h { margin-top: 6px; }
+/* poza ChPL: cichy dopisek pod treścią wskazania, nie odznaka w toku czytania */
+.chpl-note {
+  display: flex; gap: 7px; align-items: flex-start; margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed var(--border); font-size: max(12px, .82em); color: var(--muted);
+}
+.chpl-note .ico { flex: none; color: var(--chpl); }
 
 /* ---------- panel wskazań ---------- */
 .wsk-panel { position: sticky; top: calc(var(--top-h) + 16px); max-height: calc(100vh - var(--top-h) - 32px); overflow: auto; }
@@ -752,8 +784,12 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: max(12px, .9em); 
 .checklist li.done span { text-decoration: line-through; color: var(--muted); }
 
 /* ---------- refundacja wg rozpoznania ---------- */
-.tag-picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
-.tag-picker .chip { font-size: max(12px, .9em); padding: 4px 12px; cursor: pointer; }
+.tag-picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.tag-picker .chip { font: inherit; font-size: max(12px, .9em); padding: 4px 12px; cursor: pointer; }
+.tag-picker .chip[hidden], .tag-picker .chip.over { display: none; }
+.tag-more { display: flex; align-items: center; gap: 8px; margin: 6px 0 16px; min-height: 4px; }
+.tag-more .btn { padding-left: 0; padding-right: 0; border-color: transparent; color: var(--accent); }
+.tag-more .btn:hover { text-decoration: underline; }
 .result-group { margin-bottom: 14px; }
 .result-group .head { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .result-group .head .grow { flex: 1; }
@@ -881,12 +917,13 @@ body.route-home .view-body { display: flex; flex-direction: column; }
   .filters label:has(select) select { flex: 1; }
   html, body { overflow-x: hidden; }
   .drug-head { display: none; }
-  .drug { grid-template-columns: 1fr auto; gap: 4px 8px; padding: 10px 12px 10px 10px; }
-  .drug .prod { grid-column: 1; }
+  .drug { grid-template-columns: 1fr auto auto; gap: 4px 8px; padding: 10px 12px 10px 10px; }
+  .drug .chpl-cell { grid-column: 2; grid-row: 1; margin: -4px 0; }
+  .drug .prod { grid-column: 1 / 3; }
   .drug .doses, .drug .schedule { grid-column: 1 / -1; }
   .drug .refunds { grid-column: 1 / -1; }
-  .drug .s-cell { grid-column: 2; grid-row: 1; justify-self: end; }
-  .drug .price { grid-column: 2; grid-row: 2; }
+  .drug .s-cell { grid-column: 3; grid-row: 1; justify-self: end; }
+  .drug .price { grid-column: 3; grid-row: 2; }
   .form-grid { grid-template-columns: 1fr; }
   .dl { grid-template-columns: 1fr; gap: 2px; }
   .dl dt { margin-top: 6px; }
@@ -970,6 +1007,10 @@ body.route-home .view-body { display: flex; flex-direction: column; }
 .cb-field:focus-within { outline: 2px solid var(--accent); border-color: var(--accent); }
 .cb-field .hs-ico { position: absolute; left: 12px; top: 21px; transform: translateY(-50%); color: var(--muted); line-height: 0; pointer-events: none; }
 .cb-field #cb-chips { display: contents; }
+.cb-clear-btn { margin-left: auto; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 5px; border-radius: 999px; }
+.cb-clear-btn[hidden] { display: none; }
+.cb-clear-btn:hover { color: var(--text); background: var(--border); }
+.cb-clear-btn .icn { width: 14px; height: 14px; }
 .cb-field input { flex: 1; min-width: 160px; border: 0; outline: 0; background: none; font: inherit; color: var(--text); padding: 3px 0; }
 .cb-chip { font-size: max(13px, .9em); padding: 2px 4px 2px 10px; }
 .cb-chip button { display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; padding: 2px; border-radius: 999px; opacity: .8; }
