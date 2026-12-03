@@ -901,14 +901,6 @@ def main(xlsx, out_dir):
     ust_path = os.path.join(out_dir, 'ustawienia.json')
     if not os.path.exists(ust_path):
         ust = {
-            'poziomy': [
-                {'id': 1, 'nazwa': 'Polska', 'kraje': ['PL']},
-                {'id': 2, 'nazwa': 'Unia Europejska', 'kraje': ['@UE']},
-                {'id': 3, 'nazwa': 'Szwajcaria, Wielka Brytania, Ukraina', 'kraje': ['CH', 'GB', 'UA']},
-                {'id': 4, 'nazwa': 'Kanada, Korea Południowa', 'kraje': ['CA', 'KR']},
-                {'id': 5, 'nazwa': 'USA, Indie i pozostałe', 'kraje': ['US', 'IN', '@INNE']},
-            ],
-            'unikane': ['IL'],
             'tagi': [t for t, _ in TAGI] + ['Szczepienia', 'Alloplastyka'],
             'tagiSkroty': TAGI_SKROTY,
         }

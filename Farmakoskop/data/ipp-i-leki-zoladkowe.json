@@ -16,6 +16,13 @@
           "tagi": [
             "Choroba refluksowa"
           ]
+        },
+        {
+          "nr": 2,
+          "etykieta": "Zapalenie błony śluzowej żołądka u dzieci",
+          "tekst": "Zapalenie błony śluzowej żołądka u dzieci poniżej 2 roku życia",
+          "tagi": [],
+          "pozaChPL": true
         }
       ],
       "substancje": [
@@ -190,6 +197,29 @@
                 "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/8708/characteristic",
                 "tekst": "Gasec-20 Gastrocaps, kapsułki, jest wskazany do stosowania w następujących przypadkach:\nDorośli\n- Leczenie owrzodzenia dwunastnicy\n- Zapobieganie nawrotom owrzodzenia dwunastnicy\n- Leczenie owrzodzenia żołądka\n- Zapobieganie nawrotom owrzodzenia żołądka\n- W skojarzeniu z odpowiednimi antybiotykami, terapia eradykacyjna Helicobacter pylori (H. pylori) w chorobie wrzodowej\n- Leczenie owrzodzeń żołądka i dwunastnicy związanych z przyjmowaniem (NLPZ) (niesteroidowych leków przeciwzapalnych)\n- Zapobieganie powstawaniu owrzodzeń żołądka i dwunastnicy związanych z przyjmowaniem NLPZ (niesteroidowych leków przeciwzapalnych) u pacjentów narażonych na ryzyko ich wystąpienia\n- Leczenie refluksowego zapalenia przełyku\n- Długoterminowe leczenie podtrzymujące pacjentów po wygojeniu refluksowego zapalenia przełyku\n- Leczenie objawowej choroby refluksowej przełyku\n- Leczenie zespołu Zollingera-Ellisona Dzieci Dzieci w wieku powyżej 1 roku oraz o masie ciała ≥ 10 kg\n- Leczenie refluksowego zapalenia przełyku.\n- Leczenie objawowe zgagi i zarzucania kwaśnej treści żołądkowej w chorobie refluksowej przełyku Dzieci i młodzież w wieku powyżej 4 lat\n- W skojarzeniu z antybiotykami w leczeniu owrzodzenia dwunastnicy wywołanego przez H. pylori",
                 "tytul": "GERD / refluks; choroba wrzodowa; eradykacja H. pylori; NLPZ – owrzodzenia; zespół Zollingera-Ellisona; zgaga / dyspepsja"
+              }
+            },
+            {
+              "nazwa": "Goprazol",
+              "producent": "s-lab",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 12,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/18110/characteristic",
+                "tekst": "Produkt leczniczy Goprazol jest wskazany w:\nDorośli\n- Leczenie owrzodzenia dwunastnicy\n- Zapobieganie nawrotom owrzodzenia dwunastnicy\n- Leczenie owrzodzenia żołądka\n- Zapobieganie nawrotom owrzodzenia żołądka\n- W skojarzeniu z odpowiednimi antybiotykami, terapia eradykacyjna Helicobacter pylori (H. pylori) w chorobie wrzodowej\n- Leczenie owrzodzeń żołądka i dwunastnicy związanych z przyjmowaniem NLPZ (niesteroidowych leków przeciwzapalnych)\n- Zapobieganie powstawaniu owrzodzeń żołądka i dwunastnicy związanych z przyjmowaniem NLPZ (niesteroidowych leków przeciwzapalnych) u pacjentów narażonych na ryzyko ich wystąpienia\n- Leczenie refluksowego zapalenia przełyku\n- Długoterminowe leczenie podtrzymujące pacjentów po wygojeniu refluksowego zapalenia przełyku\n- Leczenie objawowej choroby refluksowej przełyku\n- Leczenie zespołu Zollingera-Ellisona.\nDzieci i młodzież\nDzieci w wieku powyżej 1 roku oraz o masie ciała ≥ 10 kg\n- Leczenie refluksowego zapalenia przełyku\n- Leczenie objawowe zgagi i zarzucania kwaśnej treści żołądkowej w chorobie refluksowej przełyku.\nDzieci i młodzież w wieku powyżej 4 lat\n- W skojarzeniu z antybiotykami w leczeniu owrzodzenia dwunastnicy wywołanego przez H. pylori.",
+                "tytul": "Choroba wrzodowa; eradykacja H. pylori; NLPZ – owrzodzenia; GERD; zespół Zollingera-Ellisona"
               }
             },
             {
@@ -387,6 +417,30 @@
               }
             },
             {
+              "nazwa": "Gerdin",
+              "producent": "s-lab",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 7,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/34773/characteristic",
+                "tekst": "Dorośli i młodzież w wieku 12 lat i powyżej\nObjawowa postać choroby refluksowej przełyku.\nDługotrwałe leczenie i zapobieganie nawrotom refluksowego zapalenia przełyku.\nDorośli\nZapobieganie owrzodzeniom żołądka i dwunastnicy wywołanym stosowaniem nieselektywnych niesteroidowych leków przeciwzapalnych (NLPZ) u pacjentów z grupy zwiększonego ryzyka, wymagających długotrwałego stosowania NLPZ (patrz punkt 4.4).",
+                "tytul": "GERD (dorośli i młodzież ≥ 12 r.ż.); zapobieganie owrzodzeniom po NLPZ"
+              }
+            },
+            {
               "nazwa": "IPP",
               "producent": "sandoz",
               "dawki": [
@@ -463,6 +517,33 @@
               }
             },
             {
+              "nazwa": "Panprazox",
+              "producent": "polpharma",
+              "dawki": [
+                "20 mg",
+                "40 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 8,
+                "max": 15
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23561/characteristic",
+                "tekst": "Panprazox 20 mg jest wskazany do stosowania u dorosłych i młodzieży w wieku 12 lat i powyżej w:\n- objawowej postaci choroby refluksowej przełyku.\n- długotrwałym leczeniu i zapobieganiu nawrotom refluksowego zapalenia przełyku.\nPanprazox 20 mg jest wskazany do stosowania u dorosłych w:\n- zapobieganiu owrzodzeniom żołądka i dwunastnicy wywołanym stosowaniem nieselektywnych niesteroidowych leków przeciwzapalnych (NLPZ) u pacjentów z grupy zwiększonego ryzyka, wymagających długotrwałego stosowania NLPZ (patrz punkt 4.4).",
+                "tytul": "GERD (dorośli i młodzież ≥ 12 r.ż.); zapobieganie owrzodzeniom po NLPZ"
+              }
+            },
+            {
               "nazwa": "Panrazol",
               "producent": "actavis",
               "dawki": [
@@ -498,15 +579,262 @@
       "skrot": "Prokinetyki",
       "typ": "mono",
       "wskazania": [],
-      "substancje": []
+      "substancje": [
+        {
+          "id": "itopryd",
+          "nazwa": "Itopryd",
+          "dawkowanie": "50 mg 3 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Predox",
+              "producent": "polpharma",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 26,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/44858/characteristic",
+                "tekst": "Leczenie objawów żołądkowo-jelitowych czynnościowej niestrawności niezwiązanej z chorobą wrzodową, takich jak uczucie wzdęcia brzucha, uczucie nadmiernej pełności w żołądku, ból w nadbrzuszu, dyskomfort, brak łaknienia, zgaga, nudności i wymioty.\nLeczenie objawowe choroby refluksowej przełyku w monoterapii lub jako terapia dodana u pacjentów leczonych inhibitorami pompy protonowej (ang. proton pump inhibitors, PPI).\nProdukt leczniczy jest wskazany do stosowania u dorosłych.",
+                "tytul": "Czynnościowa niestrawność; GERD (dodatkowo do IPP)"
+              }
+            },
+            {
+              "nazwa": "Prokit",
+              "producent": "pro-med-cs",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 30,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30715/characteristic",
+                "tekst": "Leczenie objawów żołądkowo-jelitowych czynnościowej, niestrawności nie związanej z chorobą wrzodową, takich jak uczucie wzdęcia brzucha, uczucie nadmiernej pełności w żołądku, ból w nadbrzuszu, dyskomfort, brak łaknienia, zgaga, nudności i wymioty.\nLeczenie objawowe choroby refluksowej przełyku w monoterapii lub jako terapia dodana u pacjentów leczonych inhibitorami pompy protonowej (ang. proton pump inhibitors, PPI).\nProdukt leczniczy jest wskazany do stosowania u dorosłych.",
+                "tytul": "Czynnościowa niestrawność; GERD (dodatkowo do IPP)"
+              }
+            },
+            {
+              "nazwa": "Zirid",
+              "producent": "zentiva",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 35,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23645/characteristic",
+                "tekst": "Zirid przeznaczony jest do leczenia objawów żołądkowo-jelitowych czynnościowej niewrzodowej niestrawności, takich jak uczucie wzdęcia brzucha, uczucie nadmiernej pełności w żołądku, ból w nadbrzuszu, dyskomfort, brak łaknienia, zgaga, nudności i wymioty.\nZirid jest wskazany do stosowania u dorosłych.",
+                "tytul": "Czynnościowa niestrawność"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "przeciwwymiotne",
       "nazwa": "Leki przeciwwymiotne",
       "skrot": "Przeciwwymiotne",
       "typ": "mono",
-      "wskazania": [],
-      "substancje": []
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Nowotwory złośliwe",
+          "tekst": "Nowotwory złośliwe",
+          "tagi": []
+        },
+        {
+          "nr": 2,
+          "etykieta": "Chemioterapia",
+          "tekst": "Chemioterapia",
+          "tagi": []
+        }
+      ],
+      "substancje": [
+        {
+          "id": "ondansetron",
+          "nazwa": "Ondansetron",
+          "dawkowanie": "4 – 8 mg 2 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Atossa",
+              "producent": "egis",
+              "dawki": [
+                "8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 45,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/7838/characteristic",
+                "tekst": "Dorośli\nZapobieganie i leczenie nudności oraz wymiotów wywołanych chemioterapią i radioterapią nowotworów.\nZapobieganie i leczenie nudności oraz wymiotów w okresie pooperacyjnym.\nDzieci i młodzież\nZapobieganie i leczenie nudności i wymiotów wywołanych chemioterapią nowotworów u dzieci o powierzchni ciała większej niż 1,2 m2.\nNie przeprowadzono badań dotyczących stosowania ondansetronu doustnie w zapobieganiu i leczeniu pooperacyjnych nudności i wymiotów; zaleca się stosowanie w tym wskazaniu ondansetronu w powolnym wstrzyknięciu dożylnym.",
+                "tytul": "Nudności i wymioty po chemio- i radioterapii oraz pooperacyjne"
+              }
+            },
+            {
+              "nazwa": "Ondansetron Bluefish",
+              "producent": "bluefish",
+              "dawki": [
+                "ODT 4 mg",
+                "ODT 8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 39
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/22606/characteristic",
+                "tekst": "Dorośli:\nLeczenie nudności i wymiotów wywoływanych przez chemioterapię cytotoksyczną i radioterapię oraz zapobieganie nudnościom i wymiotom w okresie pooperacyjnym u dorosłych.\nDzieci:\nLeczenie nudności i wymiotów wywoływanych przez chemioterapię u dzieci w wieku ≥ 6 miesięcy.\nZapobieganie i leczenie nudności i wymiotów w okresie pooperacyjnym u dzieci w wieku ≥ 1 miesiąca.",
+                "tytul": "Nudności i wymioty po chemio- i radioterapii oraz pooperacyjne"
+              }
+            },
+            {
+              "nazwa": "Setronon",
+              "producent": "teva",
+              "dawki": [
+                "8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 45,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/11369/characteristic",
+                "tekst": "Dorośli\nZapobieganie i hamowanie nudności oraz wymiotów wywołanych chemioterapią i radioterapią nowotworów.\nZapobieganie nudnościom i wymiotom okresu pooperacyjnego.\nDzieci i młodzież\nStosowanie ondansetronu w celu zapobiegania i hamowania nudności oraz wymiotów wywołanych chemioterapią nowotworów wskazane jest u dzieci w wieku ≥ 6 miesięcy.\nNie przeprowadzono badań dotyczących stosowania ondansetronu doustnie w zapobieganiu i leczeniu nudności i wymiotów w okresie pooperacyjnym. W celu zapobiegania i leczenia nudności i wymiotów w okresie pooperacyjnym zalecane jest podawanie ondansetronu w postaci wstrzyknięć dożylnych.",
+                "tytul": "Nudności i wymioty po chemio- i radioterapii oraz pooperacyjne"
+              }
+            },
+            {
+              "nazwa": "Zofran",
+              "producent": "sandoz",
+              "dawki": [
+                "4 mg",
+                "8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/7470/characteristic",
+                "tekst": "Dorośli\nZapobieganie i hamowanie nudności oraz wymiotów wywołanych chemioterapią i radioterapią nowotworów.\nZapobieganie nudnościom i wymiotom okresu pooperacyjnego.\nDzieci i młodzież\nStosowanie ondansetronu jest wskazane w celu zapobiegania i hamowania nudności oraz wymiotów wywołanych chemioterapią nowotworów u dzieci w wieku ≥ 6 miesięcy.\nNie przeprowadzono badań dotyczących stosowania ondansetronu doustnie w zapobieganiu i leczeniu pooperacyjnych nudności i wymiotów; zaleca się stosowanie w tym wskazaniu ondansetronu w powolnym wstrzyknięciu dożylnym.\n- 2 -",
+                "tytul": "Nudności i wymioty po chemio- i radioterapii oraz pooperacyjne"
+              }
+            },
+            {
+              "nazwa": "Zofran Zydis",
+              "producent": "sandoz",
+              "dawki": [
+                "liof. 8 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 45,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10313/characteristic",
+                "tekst": "Dorośli\nZapobieganie i hamowanie nudności oraz wymiotów wywołanych chemioterapią i radioterapią nowotworów.\nZapobieganie nudnościom i wymiotom okresu pooperacyjnego.\nDzieci i młodzież\nStosowanie ondansetronu jest wskazane w celu zapobiegania i hamowania nudności oraz wymiotów wywołanych chemioterapią nowotworów u dzieci w wieku ≥ 6 miesięcy.\nNie przeprowadzono badań dotyczących stosowania ondansetronu doustnie w zapobieganiu i leczeniu pooperacyjnych nudności i wymiotów. Zaleca się stosowanie w tym wskazaniu ondansetronu w powolnym wstrzyknięciu dożylnym.",
+                "tytul": "Nudności i wymioty po chemio- i radioterapii oraz pooperacyjne"
+              }
+            }
+          ]
+        },
+        {
+          "id": "metoklopramid",
+          "nazwa": "Metoklopramid",
+          "dawkowanie": "10 mg 3 × dz.",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Metoclopramidum Polpharma",
+              "producent": "polpharma",
+              "dawki": [
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 11,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/4344/characteristic",
+                "tekst": "Dorośli\nMetoclopramidum Polpharma jest wskazany do stosowania u dorosłych w następujących przypadkach:\n- Zapobieganie opóźnionym nudnościom i wymiotom po chemioterapii (ang. CINV - chemotherapy induced nausea and vomiting).\n- Zapobieganie nudnościom i wymiotom związanym z radioterapią (ang. RINV - radiotherapy induced nausea and vomiting).\n- Objawowe leczenie nudności i wymiotów, w tym nudności i wymiotów związanych z ostrym napadem migreny. Metoklopramid może być stosowany w skojarzeniu z doustnymi lekami przeciwbólowymi w celu zwiększenia wchłaniania leków przeciwbólowych w ostrych napadach migreny.\nMłodzież\nMetoclopramidum Polpharma tabletki jest wskazany do stosowania u młodzieży (w wieku od 15 do 18 lat) w następujących przypadkach:\n- Zapobieganie opóźnionym nudnościom i wymiotom po chemioterapii (CINV), jako lek drugiego rzutu.",
+                "tytul": "Nudności i wymioty (po chemio-/radioterapii, pooperacyjne, w migrenie)"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "sciagi": []

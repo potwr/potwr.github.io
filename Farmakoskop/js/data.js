@@ -17,7 +17,6 @@ var DB = {
 };
 
 var DRAFT_KEY = 'farmakologia.szkice';
-var FAV_KEY = 'farmakologia.ulubione';
 var RECENT_KEY = 'farmakologia.ostatnie';
 var CHEAT_KEY = 'farmakologia.sciagi-otwarte'; // { idKategorii: [tytuły rozwiniętych ściąg] }
 var RECENT_MAX = 8;
@@ -365,31 +364,9 @@ DB.flag = function (code) {
   return '<img class="flag" src="img/flagi/' + code.toLowerCase() + '.svg" alt="" width="18" height="13" loading="lazy">';
 };
 
-DB.tierOfCountry = function (code) {
-  var u = DB.ustawienia;
-  if ((u.unikane || []).indexOf(code) >= 0) return { poziom: 99, unikany: true };
-  var tiers = u.poziomy || [];
-  var i, t;
-  for (i = 0; i < tiers.length; i++) if (tiers[i].kraje.indexOf(code) >= 0) return { poziom: tiers[i].id, nazwa: tiers[i].nazwa };
-  if (DB.country(code).ue) {
-    for (i = 0; i < tiers.length; i++) if (tiers[i].kraje.indexOf('@UE') >= 0) return { poziom: tiers[i].id, nazwa: tiers[i].nazwa };
-  }
-  for (i = 0; i < tiers.length; i++) if (tiers[i].kraje.indexOf('@INNE') >= 0) return { poziom: tiers[i].id, nazwa: tiers[i].nazwa };
-  t = tiers.length ? tiers[tiers.length - 1] : { id: 5, nazwa: '' };
-  return { poziom: t.id, nazwa: t.nazwa };
-};
-DB.tierOfProducer = function (pid) {
-  var p = DB.prodById[pid];
-  if (!p) return { poziom: 98, nazwa: 'nieznany producent' };
-  var t = DB.tierOfCountry(p.kraj);
-  t.kraj = p.kraj;
-  return t;
-};
-/** klasy CSS wiersza: 'pl' (tło dla polskiego producenta), 'avoid' (kraj unikany) */
-DB.tierClass = function (tier) {
-  if (tier.unikany) return 'avoid';
-  return 'tier-' + Math.min(tier.poziom, 5) + (tier.kraj === 'PL' ? ' pl' : '');
-};
+/** czy producent jest polski (kraj PL) */
+DB.isPolish = function (pid) { var p = DB.prodById[pid]; return !!p && p.kraj === 'PL'; };
+DB.prodName = function (pid) { var p = DB.prodById[pid]; return p ? p.nazwa : ''; };
 
 /* ---------- refundacja i S ---------- */
 DB.refundNrs = function (l) {
@@ -442,22 +419,56 @@ DB.parsePrice = function (txt) {
 };
 
 /* ---------- sortowanie leków ---------- */
+DB.SORTS = [
+  ['pl', 'Preferuj polskich producentów'],
+  ['ref', 'Preferuj refundację'],
+  ['nazwa', 'Alfabetycznie wg leku'],
+  ['producent', 'Alfabetycznie wg producenta'],
+  ['cena', 'Cena rosnąco'],
+  ['doplata', 'Najniższa dopłata pacjenta']
+];
 DB.sortLeki = function (entries, mode) {
+  var pl = function (a, b) { return a.localeCompare(b, 'pl'); };
+  var flag = function (x) { return x ? 0 : 1; };
+  var full = function (l) { return DB.seniorInfo(l).typ === 'full' ? 0 : 1; };
+  var ref = function (l) { return DB.isRefunded(l) ? 0 : 1; };
   return entries.slice().sort(function (a, b) {
-    var la = a.l, lb = b.l;
-    if (mode === 'nazwa') return la.nazwa.localeCompare(lb.nazwa, 'pl');
-    if (mode === 'cena') {
-      var d = DB.priceValue(la.cena) - DB.priceValue(lb.cena);
-      if (d) return d;
+    var la = a.l, lb = b.l, d;
+    switch (mode) {
+      case 'nazwa': return pl(la.nazwa, lb.nazwa);
+      case 'producent':
+        d = pl(DB.prodName(la.producent), DB.prodName(lb.producent));
+        return d || pl(la.nazwa, lb.nazwa);
+      case 'cena':
+        d = DB.priceValue(la.cena) - DB.priceValue(lb.cena);
+        if (d) return d;
+        return pl(la.nazwa, lb.nazwa);
+      case 'doplata':
+        // brak ceny po refundacji → cena pełna (lek nierefundowany) → koniec
+        var pa = la.cenaPoRefundacji ? DB.priceValue(la.cenaPoRefundacji) : DB.priceValue(la.cena);
+        var pb = lb.cenaPoRefundacji ? DB.priceValue(lb.cenaPoRefundacji) : DB.priceValue(lb.cena);
+        d = pa - pb;
+        if (d) return d;
+        return pl(la.nazwa, lb.nazwa);
+      case 'ref':
+        d = DB.levelRank(DB.bestLevel(la)) - DB.levelRank(DB.bestLevel(lb));
+        if (d) return d;
+        d = full(la) - full(lb);
+        return d || pl(la.nazwa, lb.nazwa);
+      default: // 'pl'
+        d = flag(DB.isPolish(la.producent)) - flag(DB.isPolish(lb.producent));
+        if (d) return d;
+        d = ref(la) - ref(lb);
+        if (d) return d;
+        d = full(la) - full(lb);
+        return d || pl(la.nazwa, lb.nazwa);
     }
-    var ta = DB.tierOfProducer(la.producent), tb = DB.tierOfProducer(lb.producent);
-    if (ta.poziom !== tb.poziom) return ta.poziom - tb.poziom;
-    var ra = DB.isRefunded(la) ? 0 : 1, rb = DB.isRefunded(lb) ? 0 : 1;
-    if (ra !== rb) return ra - rb;
-    var sa = DB.seniorInfo(la).typ === 'full' ? 0 : 1, sb = DB.seniorInfo(lb).typ === 'full' ? 0 : 1;
-    if (sa !== sb) return sa - sb;
-    return la.nazwa.localeCompare(lb.nazwa, 'pl');
   });
+};
+/* substancje z preparatami przed pustymi (kolejność wewnątrz obu części bez zmian) */
+DB.substOrder = function (g) {
+  var all = g.substancje || [];
+  return all.filter(function (s) { return (s.leki || []).length; }).concat(all.filter(function (s) { return !(s.leki || []).length; }));
 };
 DB.entriesOfSubst = function (katId, gid, sid) {
   return DB.leki.filter(function (e) { return e.kat.id === katId && e.g.id === gid && e.s.id === sid; });
@@ -486,29 +497,22 @@ DB.tagCounts = function () {
   return c;
 };
 
-/* ---------- ulubione ---------- */
-DB.favKey = function (e) {
+/* ---------- klucz leku (stabilny po edycji) – używany przez „ostatnio otwierane" ---------- */
+DB.lekKey = function (e) {
   var k = e.kat.id + '|' + e.g.id + '|' + e.s.id + '|' + e.l.nazwa + '|' + (e.l.wariant || '');
   /* ten sam lek rozdzielony na dawki (bez wariantu) – rozróżniamy po dawkach */
   var twins = (e.s.leki || []).filter(function (x) { return x.nazwa === e.l.nazwa && (x.wariant || '') === (e.l.wariant || ''); });
   return twins.length > 1 ? k + '|' + (e.l.dawki || []).join(',') : k;
 };
-DB.favs = function () { return load(FAV_KEY, []); };
-DB.isFav = function (e) { return DB.favs().indexOf(DB.favKey(e)) >= 0; };
-DB.toggleFav = function (e) {
-  var f = DB.favs(), k = DB.favKey(e), i = f.indexOf(k);
-  if (i >= 0) f.splice(i, 1); else f.push(k);
-  store(FAV_KEY, f);
-  return i < 0;
-};
+store('farmakologia.ulubione', undefined); // sprzątanie po usuniętej funkcji „Ulubione"
 
 /* ---------- ostatnio otwierane (strona startowa) ----------
-   Zapis: lek jako klucz ulubionych (stabilny po edycji), reszta jako href z indeksu wyszukiwarki.
+   Zapis: lek jako klucz leku (stabilny po edycji), reszta jako href z indeksu wyszukiwarki.
    Przy odczycie pozycje są dopasowywane do aktualnego indeksu – usunięte z bazy po prostu znikają. */
 DB.recentRaw = function () { return load(RECENT_KEY, []); };
 DB.addRecent = function (it) {
   var id;
-  if (it.uid) { var e = DB.lekByUid[it.uid]; if (!e) return; id = 'lek:' + DB.favKey(e); }
+  if (it.uid) { var e = DB.lekByUid[it.uid]; if (!e) return; id = 'lek:' + DB.lekKey(e); }
   else if (it.href) id = it.href;
   else return;
   var list = DB.recentRaw().filter(function (x) { return x !== id; });
@@ -519,7 +523,7 @@ DB.clearRecent = function () { store(RECENT_KEY, undefined); };
 DB.recent = function () {
   return DB.recentRaw().map(function (id) {
     if (id.indexOf('lek:') === 0) {
-      var e = DB.leki.find(function (x) { return 'lek:' + DB.favKey(x) === id; });
+      var e = DB.leki.find(function (x) { return 'lek:' + DB.lekKey(x) === id; });
       return e && DB.searchIndex.find(function (it) { return it.uid === e.uid; });
     }
     return DB.searchIndex.find(function (it) { return it.href === id; });
@@ -558,7 +562,7 @@ DB.buildSearch = function () {
     ((DB.kat[k.id] || {}).grupy || []).forEach(function (g) {
       idx.push({ type: 'Grupa', label: g.nazwa, sub: k.nazwa, key: norm(g.nazwa + ' ' + g.skrot), href: '#/k/' + k.id + '/' + g.id, rank: 2 });
       (g.wskazania || []).forEach(function (w) {
-        idx.push({ type: 'Wskazanie', label: '(' + w.nr + ') ' + w.etykieta, sub: g.skrot + ' · ' + k.skrot,
+        idx.push({ type: 'Wskazanie', label: w.etykieta, nr: w.nr, sub: g.skrot + ' · ' + k.skrot,
           key: norm(w.etykieta + ' ' + w.tekst + ' ' + (w.tagi || []).map(DB.tagKey).join(' ')),
           href: '#/k/' + k.id + '/' + g.id + '?wsk=' + w.nr, rank: 4 });
       });
@@ -591,7 +595,7 @@ DB.search = function (q, limit) {
 /* ---------- walidacja bazy ---------- */
 DB.validate = function () {
   var issues = [];
-  function add(lvl, where, msg, href) { issues.push({ lvl: lvl, where: where, msg: msg, href: href }); }
+  function add(lvl, where, msg, href, nr) { issues.push({ lvl: lvl, where: where, msg: msg, href: href, nr: nr }); } // {nr} w msg → odznaka numeru wskazania
   var usedProd = {};
   DB.kategorie.forEach(function (k) {
     var d = DB.kat[k.id];
@@ -602,8 +606,8 @@ DB.validate = function () {
       var nrs = (g.wskazania || []).map(function (w) { return w.nr; });
       if (uniq(nrs).length !== nrs.length) add('err', where, 'Powtórzony numer wskazania', href);
       (g.wskazania || []).forEach(function (w) {
-        if (!w.etykieta) add('warn', where, 'Wskazanie (' + w.nr + ') bez etykiety', href);
-        if (!w.tagi || !w.tagi.length) add('warn', where, 'Wskazanie (' + w.nr + ') bez tagów rozpoznań', href);
+        if (!w.etykieta) add('warn', where, 'Wskazanie {nr} bez etykiety', href, w.nr);
+        if (!w.tagi || !w.tagi.length) add('warn', where, 'Wskazanie {nr} bez tagów rozpoznań', href, w.nr);
       });
       if (!(g.substancje || []).length) add('info', where, 'Grupa bez substancji', href);
       (g.substancje || []).forEach(function (s) {
@@ -620,13 +624,13 @@ DB.validate = function () {
           (l.refundacja || []).forEach(function (r) {
             if (!r.wskazania || !r.wskazania.length) add('warn', w2, 'Refundacja ' + r.poziom + ' bez wskazań', href);
             (r.wskazania || []).forEach(function (n) {
-              if (nrs.indexOf(n) < 0) add('err', w2, 'Odwołanie do nieistniejącego wskazania (' + n + ')', href);
+              if (nrs.indexOf(n) < 0) add('err', w2, 'Odwołanie do nieistniejącego wskazania {nr}', href, n);
             });
           });
           if (Array.isArray(l.senior)) {
             var rn = DB.refundNrs(l);
             l.senior.forEach(function (n) {
-              if (rn.indexOf(n) < 0) add('warn', w2, 'S we wskazaniu (' + n + '), w którym lek nie jest refundowany', href);
+              if (rn.indexOf(n) < 0) add('warn', w2, 'S we wskazaniu {nr}, w którym lek nie jest refundowany', href, n);
             });
           }
         });

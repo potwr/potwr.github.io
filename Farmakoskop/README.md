@@ -1,6 +1,6 @@
 # Farmakoskop: leki, refundacja i zamienniki
 
-Statyczna aplikacja (HTML + CSS + JavaScript + jQuery) do przeglądania leków z podziałem na kategorie, grupy i substancje. Pokazuje wskazania refundacyjne, uprawnienie S (65+), korektę dawki w niewydolności nerek i preferencje kraju producenta. Dane są w plikach JSON w katalogu `data/`.
+Statyczna aplikacja (HTML + CSS + JavaScript + jQuery) do przeglądania leków z podziałem na kategorie, grupy i substancje. Pokazuje wskazania refundacyjne, uprawnienie S (65+), korektę dawki w niewydolności nerek i dane producenta. Dane są w plikach JSON w katalogu `data/`.
 
 ## Uruchomienie lokalne
 
@@ -28,7 +28,7 @@ Każdy kolejny commit z podmienionymi plikami `data/*.json` automatycznie aktual
 ```
 index.html            strona
 css/style.css         wygląd (jasny/ciemny motyw, wersja mobilna)
-js/data.js            wczytywanie danych, indeksy, logika (preferencje, S/S*, wyszukiwarka, walidacja)
+js/data.js            wczytywanie danych, indeksy, logika (sortowanie, S/S*, wyszukiwarka, walidacja)
 js/render.js          generowanie widoków i odznak
 js/app.js             routing (#/…), widoki, wyszukiwarka, dymki, filtry
 js/editor.js          tryb Edycji: formularze i eksport JSON
@@ -36,7 +36,7 @@ data/kategorie.json   lista kategorii (nazwa, skrót, plik)
 data/<kategoria>.json grupy → wskazania refundacyjne + substancje → leki
 data/producenci.json  producenci (id, nazwa, kod kraju)
 data/kraje.json       kody krajów → nazwa, flaga, czy UE
-data/ustawienia.json  poziomy preferencji krajów, kraje unikane, tagi rozpoznań
+data/ustawienia.json  tagi rozpoznań
 data/icd10.json       ściąga kodów ICD-10 (grupy → kod, nazwa, notatka, tagi rozpoznań)
 tools/xlsx_to_json.py jednorazowa migracja z Excela (+ raport_migracji.md)
 ```
@@ -100,12 +100,9 @@ Jeśli w formularzu leku wpiszesz nowego producenta, pojawi się wybór kraju i 
 }
 ```
 
-## Preferencje krajów
+## Sortowanie i wyróżnianie producentów
 
-Ustawia się je w aplikacji (**⚙︎ Ustawienia**) albo w `data/ustawienia.json`:
-
-- `poziomy[].kraje` zawiera kody ISO krajów. `@UE` oznacza wszystkie kraje UE bez osobnego przypisania, a `@INNE` wszystkie pozostałe.
-- `unikane` zawiera kraje, których leki są pokazywane na końcu listy z czerwonym paskiem.
+Tryb sortowania wybiera się w filtrach (domyślnie „Preferuj polskich producentów”, potem refundacja). Pozostałe: preferuj refundację, alfabetycznie wg leku lub producenta, cena rosnąco, najniższa dopłata pacjenta. Wyróżnienie tłem polskich producentów (kraj `PL`) włącza się checkboxem w filtrach. Filtr „Producent” to lista wielokrotnego wyboru z wyszukiwarką.
 
 ## Ponowna migracja z Excela
 

@@ -14,13 +14,13 @@ web
 
 ## Product Purpose
 
-Farmakoskop to przeglądarka leków podzielonych na kategorie, grupy chemiczne i substancje. Odpowiada na pytania zadawane przy recepcie: czy i na jakim poziomie lek jest refundowany w danym wskazaniu, czy przysługuje S (65+), czy trzeba korygować dawkę w niewydolności nerek i który zamiennik wybrać ze względu na kraj producenta.
+Farmakoskop to przeglądarka leków podzielonych na kategorie, grupy chemiczne i substancje. Odpowiada na pytania zadawane przy recepcie: czy i na jakim poziomie lek jest refundowany w danym wskazaniu, czy przysługuje S (65+), czy trzeba korygować dawkę w niewydolności nerek i który zamiennik wybrać.
 
 Sukces: lekarz szybciej i pewniej ustala wskazanie refundacyjne i wybiera preparat, bez przeszukiwania obwieszczeń i własnego Excela.
 
 ## Positioning
 
-Baza jest prowadzona przez praktykującego lekarza pod jego sposób pracy. Wskazania refundacyjne są przypisane do grupy chemicznej, a leki odwołują się do nich numerami. Widok „Refundacja wg rozpoznania” działa przekrojowo dla wszystkich kategorii. Leki są sortowane według kraju producenta (własna kolejność preferencji). S* wyróżnia częściowe pokrycie S. Do wskazań są checklisty kryteriów, a do kategorii ściągi.
+Baza jest prowadzona przez praktykującego lekarza pod jego sposób pracy. Wskazania refundacyjne są przypisane do grupy chemicznej, a leki odwołują się do nich numerami. Widok „Refundacja wg rozpoznania” działa przekrojowo dla wszystkich kategorii. Sortowanie wybiera użytkownik (domyślnie polscy producenci, potem refundacja). S* wyróżnia częściowe pokrycie S. Do wskazań są checklisty kryteriów, a do kategorii ściągi.
 
 ## Operating Context
 
@@ -32,15 +32,15 @@ Baza jest prowadzona przez praktykującego lekarza pod jego sposób pracy. Wskaz
 
 - **Stack:** statyczny HTML, CSS, czysty JavaScript i jQuery 3.7.1 (cdnjs). Bez frameworków, npm, kroku budowania i TypeScriptu. Autor sam utrzymuje kod i zna tylko te technologie. Python służy wyłącznie do jednorazowych narzędzi (`tools/xlsx_to_json.py`).
 - **Dane:** pliki JSON w `data/` (kategorie, grupy, wskazania, substancje, leki, producenci, kraje, ustawienia). Do działania potrzebny jest serwer HTTP, `file://` nie wystarczy.
-- **Funkcje:** routing przez hash (`#/…`), wyszukiwarka, ulubione, refundacja wg rozpoznania, filtr „tylko S”, lista producentów, ustawienia preferencji krajów, „Sprawdź bazę” (walidacja), tryb Edycji z eksportem JSON, motyw jasny/ciemny, wersja mobilna.
+- **Funkcje:** routing przez hash (`#/…`), wyszukiwarka, refundacja wg rozpoznania, filtr „tylko S”, lista producentów, filtr producentów (lista wielokrotnego wyboru), ustawienia (tagi rozpoznań), „Sprawdź bazę” (walidacja), tryb Edycji z eksportem JSON, motyw jasny/ciemny, wersja mobilna.
 - **Terminologia** (trzymać się jej w UI):
   - poziomy refundacji: R, 30%, 50%, 100%, B;
   - **S**: bezpłatnie dla 65+; zwykle obejmuje wszystkie wskazania refundacyjne. **S*** oznacza częściowe pokrycie (np. leki przeciwkrzepliwe), z dymkiem pokazującym wskazania z S i bez S;
   - **Nerki**: czy dawka wymaga korekty w niewydolności nerek (dawna kolumna „GFR”), wartości nie / tak / ostrożnie / zależy;
   - „poza ChPL” przy wskazaniach;
   - ściągi, grupy (mono, złożone, szczepionki).
-- **Kolejność preferencji kraju producenta:** PL → UE → CH/UK/UA → CA/KR → USA (+Indie) → Izrael na końcu; kraje unikane są na końcu listy. Kolejność ustawia się w `data/ustawienia.json`. Przed jej zmianą trzeba zapytać autora.
-- **Ustalone oznaczanie krajów:** bez kolorowych pasków poziomów. Wiersze polskich producentów mają delikatne różowe tło. Kraj (flaga i pogrubiona nazwa) stoi nad producentem. Nazwa producenta z kraju unikanego jest pogrubiona i czerwona. Niczego się nie wyszarza.
+- **Bez poziomów krajów:** zrezygnowano z poziomów, „unikanych” krajów i wyróżniania Izraela. Kolejność daje wybrany tryb sortowania.
+- **Ustalone oznaczanie producentów:** bez kolorowych pasków. Wiersze polskich producentów mają delikatne tło tylko po zaznaczeniu „Wyróżnij polskich producentów” w filtrach. Kraj (flaga i nazwa) stoi nad producentem, kraje UE mają znacznik „UE”. Niczego się nie wyszarza.
 
 ## Brand Commitments
 

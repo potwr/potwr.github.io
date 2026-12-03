@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmakoskop – wybór preparatów: Miorelaksanty i koanalgetyki</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e1db;--acc:#1f6f5c;--accbg:#e4f1ed;--warn:#8a5a00;--warnbg:#fbf1dc;--new:#2b4a8a;--newbg:#e6ecf8}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--card:#1f1f1f;--ink:#ececec;--mute:#9a9a9f;--line:#333;--acc:#5cc3a8;--accbg:#1c3530;--warn:#e8b95a;--warnbg:#3a2e14;--new:#8fb0f0;--newbg:#1c2740}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sp{flex:1}
+.cnt{color:var(--mute)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:18px 20px 80px}
+.intro{color:var(--mute);margin:0 0 18px}
+.intro b{color:var(--ink)}
+h2{font-size:19px;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.subh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.subh h3{margin:0;font-size:16px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-brak{background:var(--warnbg);color:var(--warn)}
+.t-nowa{background:var(--newbg);color:var(--new)}
+.t-jest{background:var(--accbg);color:var(--acc)}
+.subh .sp{flex:1}
+.subh button{font-size:13px;padding:3px 10px}
+.note-sub{padding:8px 14px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
+.empty{padding:14px;color:var(--mute)}
+.it{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;padding:10px 14px;border-top:1px solid var(--line)}
+.sub .it:first-of-type{border-top:0}
+.it.sel{background:var(--accbg)}
+.it input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--acc)}
+.nm{font-weight:650}
+.nm a{font-weight:400;font-size:12px;color:var(--mute);margin-left:8px}
+.ln{color:var(--mute);font-size:13.5px}
+.ln b{color:var(--ink);font-weight:550}
+.meta{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.lv{font-size:12px;font-weight:650;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--card)}
+.pr{font-size:12.5px;color:var(--mute);width:100%;text-align:right}
+.nb{font-size:13px;padding:3px 10px}
+.nb.has{border-color:var(--acc);color:var(--acc)}
+.nt{grid-column:2/4;display:none}
+.nt.open{display:block}
+.nt textarea{width:100%;min-height:54px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+dialog{width:min(760px,92vw);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog textarea{width:100%;height:50vh;font:12.5px/1.45 ui-monospace,Menlo,monospace;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.flt{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.rf{font-size:12px;font-weight:650;border-radius:6px;padding:1px 7px;background:var(--accbg);color:var(--acc);border:1px solid var(--acc)}
+.nrf{font-size:12px;border-radius:6px;padding:1px 7px;color:var(--mute);border:1px solid var(--line)}
+.rx{font-size:12px;border-radius:6px;padding:1px 7px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.rt{font-size:13px;color:var(--acc);margin-top:2px}
+.it.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Miorelaksanty i koanalgetyki – wybór preparatów</h1>
+  <label class="flt"><input type="checkbox" id="onlyref"> tylko refundowane</label>
+  <span class="cnt" id="cnt"></span>
+  <span class="sp"></span>
+  <button id="clear">Wyczyść</button>
+  <button class="pri" id="out">Pokaż / skopiuj wybór</button>
+</header>
+<main>
+<p class="intro"><b>Wszystkie</b> preparaty z <b>Pharmindex</b> (stan na 3 grudnia&nbsp;2026&nbsp;r.), których <b>jeszcze nie ma w aplikacji</b> – dla substancji z kategorii „Miorelaksanty i koanalgetyki”; refundowane są oznaczone na zielono i wypisane na początku każdej substancji (przełącznik „tylko refundowane” w nagłówku). Zaznacz, co dodać; przy każdym możesz dopisać własną uwagę (przycisk „✎ Uwaga”). Poziomy (R&nbsp;=&nbsp;ryczałt, B&nbsp;=&nbsp;bezpłatne) i zakres refundacji pochodzą z zakładki „Ceny/refundacja” w Pharmindex (do aplikacji i tak zweryfikuję je z obwieszczeniem MZ). Pominąłem iniekcje, krople do oczu i postacie do stosowania na skórę/błony śluzowe niezwiązane z kategorią. Wybór zapisuje się w przeglądarce.</p>
+<div id="root"></div>
+</main>
+<dialog id="dlg">
+  <b>Twój wybór</b> – skopiuj i wklej w rozmowie.
+  <textarea id="txt" readonly></textarea>
+  <div class="row"><button id="cp" class="pri">Kopiuj</button><button id="cl">Zamknij</button></div>
+</dialog>
+<script>
+const DATA=[{"group": "Leki zmniejszające napięcie mięśni", "subs": [{"key": "mio-tyzanidyna-miorelaksanty", "label": "Tyzanidyna", "status": "brak", "note": "", "items": [{"id": "mio-tyzanidyna|tizanor", "name": "Tizanor", "lines": [["tabl.", ["4 mg"], ["30 szt."], true], ["tabl.", ["2 mg"], ["30 szt."], false]], "ref": true, "reftxt": "30%: Stwardnienie rozsiane", "rx": "Rp", "prod": {"name": "Orion", "raw": "Orion Corporation", "inbase": true, "flag": "🇫🇮", "country": "Finlandia", "cc": "FI"}, "price": "10–30 zł", "path": "tizanor-tabl-2-mg,22537"}, {"id": "mio-tyzanidyna|sirdalud®", "name": "Sirdalud®", "lines": [["kaps. o zmodyf. uwalnianiu, twarde", ["6 mg"], ["10 szt.", "30 szt."], false], ["tabl.", ["4 mg"], ["10 szt.", "30 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Sandoz", "raw": "Sandoz", "inbase": true, "flag": "🇨🇭", "country": "Szwajcaria", "cc": "CH"}, "price": "10–30 zł", "path": "sirdalud-tabl-4-mg,10275"}, {"id": "mio-tyzanidyna|tizagelan", "name": "Tizagelan", "lines": [["tabl.", ["2 mg", "4 mg"], ["10 szt.", "30 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "G.L. Pharma", "raw": "G.L. Pharma", "inbase": true, "flag": "🇦🇹", "country": "Austria", "cc": "AT"}, "price": "8–32 zł", "path": "tizagelan-tabl-2-mg,53860"}]}, {"key": "mio-prydynol-miorelaksanty", "label": "Prydynol", "status": "brak", "note": "", "items": [{"id": "mio-prydynol|myditin", "name": "Myditin", "lines": [["tabl.", ["3 mg"], ["20 szt.", "50 szt. "], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Sun-Farm", "raw": "Sun-Farm", "inbase": false}, "price": "29–60 zł", "path": "myditin-tabl-3-mg,44569"}, {"id": "mio-prydynol|pridinol zentiva", "name": "Pridinol Zentiva", "lines": [["tabl.", ["5 mg"], ["50 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Zentiva", "raw": "Zentiva", "inbase": true, "flag": "🇨🇿", "country": "Czechy", "cc": "CZ"}, "price": "35 zł", "path": "pridinol-zentiva-tabl-5-mg,44080"}]}, {"key": "mio-metokarbamol-miorelaksanty", "label": "Metokarbamol", "status": "brak", "note": "", "items": [{"id": "mio-metokarbamol|methocarbamol espefa", "name": "Methocarbamol Espefa", "lines": [["tabl.", ["500 mg"], ["30 szt.", "60 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Espefa", "raw": "Espefa", "inbase": false}, "price": "17–29 zł", "path": "methocarbamol-espefa-tabl-500-mg,44448"}]}, {"key": "mio-tiokolchikozyd-miorelaksanty", "label": "Tiokolchikozyd", "status": "brak", "note": "", "items": [{"id": "mio-tiokolchikozyd|tiocolis", "name": "Tiocolis", "lines": [["tabl.", ["8 mg"], ["14 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Biofarm", "raw": "Biofarm®", "inbase": true, "flag": "🇵🇱", "country": "Polska", "cc": "PL"}, "price": "20 zł", "path": "tiocolis-tabl-8-mg,40065"}]}]}, {"group": "Leki przeciwdrgawkowe", "subs": [{"key": "mio-pregabalina-leki-przeciwdrgawkowe", "label": "Pregabalina", "status": "brak", "note": "", "items": [{"id": "mio-pregabalina|egzysta", "name": "Egzysta", "lines": [["kaps. twarde", ["75 mg", "150 mg", "300 mg"], ["70 szt."], true], ["kaps. twarde", ["25 mg", "50 mg", "75 mg", "150 mg", "300 mg"], ["14 szt.", "28 szt.", "56 szt."], false]], "ref": true, "reftxt": "R: Leczenie dorosłych pacjentów z bólem neuropatycznym spowodowanym procesem nowotworowym Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - neuropatia u dzieci do 18 roku życia", "rx": "Rp", "prod": {"name": "Adamed", "raw": "Adamed Pharma", "inbase": true, "flag": "🇵🇱", "country": "Polska", "cc": "PL"}, "price": "10–232 zł", "path": "egzysta-kaps-twarde-25-mg,57099"}, {"id": "mio-pregabalina|lyrica", "name": "Lyrica", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["14 szt.", "56 szt."], true], ["kaps. twarde", ["75 mg"], ["56 szt."], false]], "ref": true, "reftxt": "R: Leczenie dorosłych pacjentów z bólem neuropatycznym spowodowanym procesem nowotworowym Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - neuropatia u dzieci do 18 roku życia", "rx": "Rp", "prod": {"name": "Upjohn", "raw": "Upjohn", "inbase": false}, "price": "15–103 zł", "path": "lyrica-kaps-twarde-75-mg,13290"}, {"id": "mio-pregabalina|naxalgan", "name": "Naxalgan", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["60 szt."], true]], "ref": true, "reftxt": "R: Leczenie dorosłych pacjentów z bólem neuropatycznym spowodowanym procesem nowotworowym Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - neuropatia u dzieci do 18 roku życia", "rx": "Rp", "prod": {"name": "Vipharm", "raw": "Vipharm", "inbase": true, "flag": "🇵🇱", "country": "Polska", "cc": "PL"}, "price": "56–105 zł", "path": "naxalgan-kaps-twarde-75-mg,42554"}, {"id": "mio-pregabalina|preato", "name": "Preato", "lines": [["tabl.", ["75 mg", "100 mg", "150 mg", "200 mg"], ["28 szt.", "56 szt."], true]], "ref": true, "reftxt": "R: Leczenie dorosłych pacjentów z bólem neuropatycznym spowodowanym procesem nowotworowym Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - neuropatia u dzieci do 18 roku życia", "rx": "Rp", "prod": {"name": "Neuraxpharm", "raw": "neuraxpharm Arzneimittel", "inbase": true, "flag": "🇩🇪", "country": "Niemcy", "cc": "DE"}, "price": "22–56 zł", "path": "preato-tabl-75-mg,44086"}, {"id": "mio-pregabalina|pregabalin sandoz", "name": "Pregabalin Sandoz", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["70 szt."], true], ["kaps. twarde", ["50 mg", "75 mg", "150 mg", "300 mg"], ["28 szt.", "56 szt."], false]], "ref": true, "reftxt": "R: Leczenie dorosłych pacjentów z bólem neuropatycznym spowodowanym procesem nowotworowym Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - neuropatia u dzieci do 18 roku życia", "rx": "Rp", "prod": {"name": "Sandoz", "raw": "Sandoz", "inbase": true, "flag": "🇨🇭", "country": "Szwajcaria", "cc": "CH"}, "price": "14–126 zł", "path": "pregabalin-sandoz-kaps-twarde-50-mg,41471"}, {"id": "mio-pregabalina|bulgaplin", "name": "Bulgaplin", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Orion", "raw": "Orion Corporation", "inbase": true, "flag": "🇫🇮", "country": "Finlandia", "cc": "FI"}, "price": "19–30 zł", "path": "bulgaplin-kaps-twarde-75-mg,54211"}, {"id": "mio-pregabalina|linefor", "name": "Linefor", "lines": [["kaps. twarde", ["50 mg", "75 mg", "150 mg", "300 mg"], ["14 szt.", "28 szt.", "56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Polpharma", "raw": "Polpharma", "inbase": true, "flag": "🇵🇱", "country": "Polska", "cc": "PL"}, "price": "10–38 zł", "path": "linefor-kaps-twarde-50-mg,54966"}, {"id": "mio-pregabalina|lynagex xr", "name": "Lynagex XR", "lines": [["tabl. o przedł. uwalnianiu", ["82,5 mg", "165 mg", "330 mg"], ["30 szt. (poj.)", "30 szt. (blister)"], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Exeltis", "raw": "Exeltis Poland", "inbase": true, "flag": "🇪🇸", "country": "Hiszpania", "cc": "ES"}, "price": "54–122 zł", "path": "lynagex-xr-tabl-o-przedł-uwalnianiu-82-5-mg,53997"}, {"id": "mio-pregabalina|pragiola", "name": "Pragiola", "lines": [["kaps. twarde", ["25 mg", "50 mg", "75 mg", "100 mg", "150 mg", "200 mg", "300 mg"], ["28 szt.", "28 szt. ", "56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Krka", "raw": "Krka", "inbase": true, "flag": "🇸🇮", "country": "Słowenia", "cc": "SI"}, "price": "14–53 zł", "path": "pragiola-kaps-twarde-25-mg,48739"}, {"id": "mio-pregabalina|pregabalin accord", "name": "Pregabalin Accord", "lines": [["kaps. twarde", ["25 mg", "50 mg", "75 mg", "150 mg", "300 mg"], ["56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Accord Healthcare", "raw": "Accord Healthcare", "inbase": false}, "price": "25–33 zł", "path": "pregabalin-accord-kaps-twarde-25-mg,51378"}, {"id": "mio-pregabalina|pregabalin aurovitas", "name": "Pregabalin Aurovitas", "lines": [["kaps. twarde", ["75 mg", "150 mg", "300 mg"], ["28 szt.", "56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Aurovitas", "raw": "Aurovitas Pharma Polska", "inbase": true, "flag": "🇮🇳", "country": "Indie", "cc": "IN"}, "price": "brak ceny", "path": "pregabalin-aurovitas-kaps-twarde-75-mg,51341"}, {"id": "mio-pregabalina|pregabalin viatris", "name": "Pregabalin Viatris", "lines": [["kaps. twarde", ["50 mg", "75 mg", "150 mg", "300 mg"], ["56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Viatris", "raw": "Viatris", "inbase": true, "flag": "🇺🇸", "country": "Stany Zjednoczone", "cc": "US"}, "price": "20–56 zł", "path": "pregabalin-viatris-kaps-twarde-50-mg,42100"}, {"id": "mio-pregabalina|pregabalin zentiva", "name": "Pregabalin Zentiva", "lines": [["kaps. twarde", ["50 mg", "75 mg", "150 mg", "300 mg"], ["56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Zentiva", "raw": "Zentiva", "inbase": true, "flag": "🇨🇿", "country": "Czechy", "cc": "CZ"}, "price": "17–49 zł", "path": "pregabalin-zentiva-kaps-twarde-50-mg,54209"}, {"id": "mio-pregabalina|pregamid", "name": "Pregamid", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["14 szt.", "56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "G.L. Pharma", "raw": "G.L. Pharma", "inbase": true, "flag": "🇦🇹", "country": "Austria", "cc": "AT"}, "price": "8–39 zł", "path": "pregamid-kaps-twarde-75-mg,34565"}, {"id": "mio-pregabalina|tabagine", "name": "Tabagine", "lines": [["kaps. twarde", ["75 mg", "150 mg"], ["56 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Ranbaxy", "raw": "Ranbaxy", "inbase": true, "flag": "🇮🇳", "country": "Indie", "cc": "IN"}, "price": "17–24 zł", "path": "tabagine-kaps-twarde-75-mg,45286"}]}, {"key": "mio-gabapentyna-leki-przeciwdrgawkowe", "label": "Gabapentyna", "status": "brak", "note": "", "items": [{"id": "mio-gabapentyna|gabapentin aurovitas", "name": "Gabapentin Aurovitas", "lines": [["kaps. twarde", ["100 mg", "300 mg", "400 mg"], ["100 szt."], true]], "ref": true, "reftxt": "R: Padaczka oporna na leczenie Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - Ból inny niż określony w ChPL - leczenie wspomagające u chorych na nowotwory", "rx": "Rp", "prod": {"name": "Aurovitas", "raw": "Aurovitas Pharma Polska", "inbase": true, "flag": "🇮🇳", "country": "Indie", "cc": "IN"}, "price": "18–62 zł", "path": "gabapentin-aurovitas-kaps-twarde-100-mg,41734"}, {"id": "mio-gabapentyna|gabapentin teva", "name": "Gabapentin Teva", "lines": [["kaps. twarde", ["100 mg", "300 mg", "400 mg"], ["100 szt."], true], ["kaps. twarde", ["100 mg", "300 mg", "400 mg"], ["100 szt."], false], ["tabl. powl.", ["600 mg", "800 mg"], ["100 szt."], true]], "ref": true, "reftxt": "R: Padaczka oporna na leczenie Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - Ból inny niż określony w ChPL - leczenie wspomagające u chorych na nowotwory", "rx": "Rp", "prod": {"name": "Teva", "raw": "Teva Pharmaceuticals Polska", "inbase": true, "flag": "🇮🇱", "country": "Izrael", "cc": "IL"}, "price": "19–134 zł", "path": "gabapentin-teva-kaps-twarde-100-mg,14920"}, {"id": "mio-gabapentyna|neurontin®", "name": "Neurontin®", "lines": [["kaps.", ["300 mg", "400 mg"], ["100 szt."], true], ["kaps.", ["100 mg"], ["100 szt."], false], ["tabl. powl.", ["600 mg", "800 mg"], ["100 szt."], true]], "ref": true, "reftxt": "R: Padaczka oporna na leczenie Zakres wskazań pozarejestracyjnych objętych refundacją Ryczałt - Ból inny niż określony w ChPL - leczenie wspomagające u chorych na nowotwory", "rx": "Rp", "prod": {"name": "Upjohn", "raw": "Upjohn", "inbase": false}, "price": "61–135 zł", "path": "neurontin-100-kaps-100-mg,3356"}, {"id": "mio-gabapentyna|epigapent", "name": "Epigapent", "lines": [["tabl. powl.", ["600 mg", "800 mg"], ["100 szt."], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Neuraxpharm", "raw": "neuraxpharm Arzneimittel", "inbase": true, "flag": "🇩🇪", "country": "Niemcy", "cc": "DE"}, "price": "57–77 zł", "path": "epigapent-tabl-powl-600-mg,40347"}]}]}, {"group": "Leki przeciwbólowe działające miejscowo", "subs": [{"key": "mio-lidokaina-miejscowe", "label": "Lidokaina", "status": "brak", "note": "Z lidokainy uwzględniłem tylko plastry lecznicze (ból neuropatyczny). Pominąłem żele, aerozole, pastylki, czopki i iniekcje oraz plastry lidokaina + prylokaina/tetrakaina (znieczulenie skóry).", "items": [{"id": "mio-lidokaina|versatis®", "name": "Versatis®", "lines": [["plaster leczniczy", ["700 mg"], ["5 szt. 10 cm x 14 cm", "30 szt. 10 cm x 14 cm"], false]], "ref": false, "reftxt": "", "rx": "Rp", "prod": {"name": "Grünenthal", "raw": "Grünenthal", "inbase": true, "flag": "🇩🇪", "country": "Niemcy", "cc": "DE"}, "price": "71–389 zł", "path": "versatis-plaster-leczniczy-700-mg,21237"}]}, {"key": "mio-kapsaicyna-miejscowe", "label": "Kapsaicyna", "status": "brak", "note": "W Pharmindex nie ma preparatów kapsaicyny dostępnych w obrocie (plaster do lecznictwa zamkniętego nie jest w bazie).", "items": []}]}];
+const KEY='farmakoskop-wybor-miorelaksanty-v1';
+let st=JSON.parse(localStorage.getItem(KEY)||'{}'); // id -> {on:bool, note:string}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function applyFlt(){const on=$('#onlyref').checked;document.querySelectorAll('.it').forEach(e=>e.classList.toggle('hide',on&&e.dataset.ref==='0'))}
+const TAGTXT={brak:'brak preparatów w aplikacji',nowa:'nowa substancja w aplikacji',jest:'substancja już w aplikacji'};
+function save(){localStorage.setItem(KEY,JSON.stringify(st));count()}
+function count(){const n=Object.values(st).filter(v=>v.on).length;$('#cnt').textContent='Zaznaczono: '+n}
+function render(){
+  let h='';
+  DATA.forEach(g=>{
+    h+=`<h2>${esc(g.group)}</h2>`;
+    g.subs.forEach(s=>{
+      h+=`<section class="sub"><div class="subh"><h3>${esc(s.label)}</h3><span class="tag t-${s.status}">${TAGTXT[s.status]}</span><span class="sp"></span>`+(s.items.length?`<button data-all="${s.key}">Zaznacz wszystkie</button>`:'')+`</div>`;
+      if(s.note) h+=`<div class="note-sub">${esc(s.note)}</div>`;
+      if(!s.items.length) h+=`<div class="empty">Brak preparatów do dodania (wszystkie są już w aplikacji albo nie ma ich w Pharmindex w uwzględnionych postaciach).</div>`;
+      s.items.forEach(it=>{
+        const v=st[it.id]||{};
+        h+=`<div class="it${v.on?' sel':''}" data-ref="${it.ref?1:0}" data-id="${esc(it.id)}"><input type="checkbox" ${v.on?'checked':''} aria-label="${esc(it.name)}">
+        <div><div class="nm">${esc(it.name)}<a href="https://pharmindex.pl/lek/${esc(it.path)}.html" target="_blank" rel="noopener">Pharmindex ↗</a></div>`+
+        it.lines.map(l=>`<div class="ln"><b>${esc(l[0])}</b>: ${esc(l[1].join(', '))} <span>· op. ${esc(l[2].join(', '))}</span>${it.lines.length>1?(l[3]?' · <span style="color:var(--acc)">refundowana</span>':' · nierefundowana'):''}</div>`).join('')+`<div class="ln">Producent: ${it.prod.inbase?`<b>${it.prod.flag} ${esc(it.prod.name)}</b> (${esc(it.prod.country)})`:`<b>${esc(it.prod.name)}</b> <span>(brak w bazie)</span>`}</div>`+(it.ref?`<div class="rt">Refundacja: ${esc(it.reftxt)}</div>`:'')+`</div>
+        <div class="meta">${it.ref?'<span class="rf">refundowany</span>':'<span class="nrf">bez refundacji</span>'}<span class="rx">${esc(it.rx)}</span><button class="nb${v.note?' has':''}">✎ Uwaga</button><div class="pr">${esc(it.price)} (cena Pharmindex)</div></div>
+        <div class="nt${v.note?' open':''}"><textarea placeholder="Twoja uwaga do tego preparatu…">${esc(v.note||'')}</textarea></div></div>`;
+      });
+      h+='</section>';
+    });
+  });
+  $('#root').innerHTML=h;count();applyFlt();
+}
+document.addEventListener('change',e=>{
+  const row=e.target.closest('.it'); if(!row||e.target.type!=='checkbox')return;
+  const id=row.dataset.id; st[id]=Object.assign(st[id]||{},{on:e.target.checked}); row.classList.toggle('sel',e.target.checked); save();
+});
+document.addEventListener('input',e=>{
+  const row=e.target.closest('.it'); if(!row||e.target.tagName!=='TEXTAREA')return;
+  const id=row.dataset.id; st[id]=Object.assign(st[id]||{},{note:e.target.value}); row.querySelector('.nb').classList.toggle('has',!!e.target.value.trim()); save();
+});
+document.addEventListener('click',e=>{
+  const nb=e.target.closest('.nb'); if(nb){const nt=nb.closest('.it').querySelector('.nt');nt.classList.toggle('open');if(nt.classList.contains('open'))nt.querySelector('textarea').focus();return}
+  const all=e.target.closest('[data-all]'); if(all){DATA.forEach(g=>g.subs.filter(s=>s.key===all.dataset.all).forEach(s=>s.items.forEach(it=>{st[it.id]=Object.assign(st[it.id]||{},{on:true})})));save();render();}
+});
+$('#onlyref').onchange=applyFlt;
+$('#clear').onclick=()=>{if(confirm('Wyczyścić cały wybór i uwagi?')){st={};save();render()}};
+$('#out').onclick=()=>{
+  const L=['WYBÓR – MIORELAKSANTY I KOANALGETYKI (Pharmindex, 2026-12-03)',''];const notes=[];
+  DATA.forEach(g=>g.subs.forEach(s=>{
+    const sel=s.items.filter(i=>(st[i.id]||{}).on);
+    if(sel.length){L.push(`[${g.group} → ${s.label}]`);sel.forEach(i=>{const n=(st[i.id].note||'').trim();L.push(`- ${i.name} (${i.lines.map(l=>l[0]+': '+l[1].join(', ')).join('; ')}) [${i.ref?'refundowany: '+i.reftxt:'bez refundacji'}; ${i.rx}; producent: ${i.prod.inbase?i.prod.name+' ('+i.prod.cc+')':i.prod.name+' (brak w bazie)'}]`+(n?`\n    UWAGA: ${n}`:''))});L.push('')}
+    s.items.filter(i=>!(st[i.id]||{}).on&&(st[i.id]||{}).note&&st[i.id].note.trim()).forEach(i=>notes.push(`- ${s.label} / ${i.name} (niezaznaczony): ${st[i.id].note.trim()}`));
+  }));
+  if(notes.length){L.push('UWAGI DO NIEZAZNACZONYCH:',...notes)}
+  if(L.length===2)L.push('(nic nie zaznaczono)');
+  $('#txt').value=L.join('\n');$('#dlg').showModal();
+};
+$('#cl').onclick=()=>$('#dlg').close();
+$('#cp').onclick=async()=>{await navigator.clipboard.writeText($('#txt').value);$('#cp').textContent='Skopiowano ✓';setTimeout(()=>$('#cp').textContent='Kopiuj',1500)};
+render();
+</script>
+</body>
+</html>

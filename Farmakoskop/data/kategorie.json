@@ -57,7 +57,7 @@
   },
   {
     "id": "miorelaksanty",
-    "nazwa": "Miorelaksanty",
+    "nazwa": "Miorelaksanty i koanalgetyki",
     "skrot": "Miorelaksanty",
     "plik": "miorelaksanty.json",
     "domyslnyTag": null
@@ -78,7 +78,7 @@
   },
   {
     "id": "przeciwhistaminowe",
-    "nazwa": "Przeciwhistaminowe",
+    "nazwa": "Przeciwalergiczne",
     "skrot": "Alergia",
     "plik": "przeciwhistaminowe.json",
     "domyslnyTag": "Alergia"

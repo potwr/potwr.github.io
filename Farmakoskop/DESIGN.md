@@ -36,12 +36,6 @@ colors:
   s-czesciowe: "#c2410c"
   dz-ciaza: "#0e7490"
   c-dzieci: "#be185d"
-  kraj-1: "#16a34a"
-  kraj-2: "#2563eb"
-  kraj-3: "#7c3aed"
-  kraj-4: "#0d9488"
-  kraj-5: "#94a3b8"
-  kraj-unikany: "#dc2626"
 typography:
   headline:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
@@ -213,7 +207,7 @@ Elevation:
 - Spoczynek: --shadow
 Don't:
 - Don't dodawaj cienia do kart i innych elementów treści; cień tylko dla nakładek.
-- Don't używaj kolorów kodów danych (refundacja, nerki, S, kraje) do dekoracji, nagłówków ani akcentów marki.
+- Don't używaj kolorów kodów danych (refundacja, nerki, S) do dekoracji, nagłówków ani akcentów marki.
 - Don't używaj emoji flag w interfejsie; tylko `DB.flag()`.
 - Don't wprowadzaj drugiego koloru interakcji ani gradientów.
 - Don't dodawaj webfontów, frameworków CSS ani narzędzi budowania; jeden arkusz, HTML/CSS/JS/jQuery.

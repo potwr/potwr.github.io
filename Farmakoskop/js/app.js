@@ -5,15 +5,27 @@
 var FILTER_KEY = 'farmakologia.filtry';
 var THEME_KEY = 'farmakologia.motyw';
 
+/* filtry: domyślne + zapisane; stare klucze (hideAvoid, maxTier, sort 'pref') są porzucane */
+function App_initFilters() {
+  var f = $.extend({ refOnly: false, sOnly: false, kidneyOk: false, hlPL: true, producers: [], sort: 'pl' }, load(FILTER_KEY, {}));
+  delete f.hideAvoid; delete f.maxTier;
+  if (!DB_SORT_IDS.test(f.sort)) f.sort = 'pl';
+  if (!$.isArray(f.producers)) f.producers = [];
+  return f;
+}
+var DB_SORT_IDS = /^(pl|ref|nazwa|producent|cena|doplata)$/;
+
 var App = {
   route: { name: 'home', params: [], query: {} },
-  filters: $.extend({ refOnly: false, sOnly: false, kidneyOk: false, hideAvoid: false, maxTier: '', sort: 'pref' }, load(FILTER_KEY, {})),
-  editing: false
+  filters: App_initFilters(),
+  editing: false,
+  /* narzędzia autora (Edycja, Eksport, Ustawienia, Sprawdź bazę) tylko na własnym komputerze; na stronie publicznej ich nie ma */
+  isDev: /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /\.localhost$/.test(location.hostname)
 };
 
 App.anyFilter = function () {
   var f = App.filters;
-  return f.refOnly || f.sOnly || f.kidneyOk || f.hideAvoid || !!f.maxTier;
+  return f.refOnly || f.sOnly || f.kidneyOk || (f.producers || []).length > 0;
 };
 App.toast = function (msg) {
   var $t = $('#toast').text(msg).prop('hidden', false);
@@ -35,12 +47,25 @@ App.parseHash = function () {
   return { name: parts[0] || 'home', params: parts.slice(1), query: query };
 };
 /* stopka z zastrzeżeniem – widoczna na każdej stronie */
-App.footer = '<footer class="page-foot" role="note"><p><b>Zastrzeżenie.</b> ' +
-  'Farmakoskop jest opracowaniem pomocniczym o charakterze informacyjnym i nie stanowi źródła urzędowego. ' +
-  'Dane są gromadzone i aktualizowane ręcznie, w związku z czym mogą zawierać błędy lub nie odzwierciedlać aktualnego stanu prawnego. ' +
-  'Przed wystawieniem recepty należy zweryfikować poziom odpłatności i wskazania refundacyjne w obowiązującym obwieszczeniu Ministra Zdrowia, ' +
-  'a dawkowanie i przeciwwskazania w Charakterystyce Produktu Leczniczego (ChPL). ' +
-  'Informacje zawarte w serwisie nie zastępują indywidualnej oceny klinicznej.</p></footer>';
+App.version = '0.9 beta';
+App.footer = '<footer class="page-foot" role="contentinfo">' +
+  '<div class="foot-cols">' +
+    '<section class="foot-col" aria-labelledby="foot-h1"><h2 id="foot-h1">Zastrzeżenie</h2><p>' +
+      'Farmakoskop jest narzędziem pomocniczym, a&nbsp;nie źródłem urzędowym. ' +
+      'Dane mogą nie odzwierciedlać aktualnego stanu prawnego. ' +
+      'Informacje dotyczące refundacji należy potwierdzić w&nbsp;obowiązującym obwieszczeniu Ministra Zdrowia, ' +
+      'a&nbsp;dawkowanie&nbsp;– w&nbsp;ChPL. ' +
+      'Serwis nie zastępuje indywidualnej oceny klinicznej.</p></section>' +
+    '<section class="foot-col" aria-labelledby="foot-h2"><h2 id="foot-h2">Podstawa danych</h2><p>' +
+      'Lista leków i&nbsp;refundacje na&nbsp;podstawie listy refundacyjnej obowiązującej od&nbsp;dnia <b>01/10/2026&nbsp;r.</b><br>' +
+      '<a href="https://www.gov.pl/web/zdrowie/obwieszczenie-ministra-zdrowia-z-dnia-16-wrzesnia-2026-r-w-sprawie-wykazu-refundowanych-lekow-srodkow-spozywczych-specjalnego-przeznaczenia-zywieniowego-oraz-wyrobow-medycznych-na-1-pazdziernika-2026-r" target="_blank" rel="noopener">Obwieszczenie Ministra Zdrowia&nbsp;↗</a></p></section>' +
+  '</div>' +
+  '<div class="foot-bar">' +
+    '<span class="foot-copy"><b>Farmakoskop</b> · wersja&nbsp;' + App.version + '</span>' +
+    '<nav class="foot-links" aria-label="Informacje dodatkowe">' +
+      '<a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Konflikt interesów</a>' +
+    '</nav>' +
+  '</div></footer>';
 
 App.render = function (keepScroll) {
   App.route = App.parseHash();
@@ -55,9 +80,8 @@ App.render = function (keepScroll) {
     else if (r.name === 'sciagi') html = App.viewCheats(r.query);
     else if (r.name === 'producenci') html = App.viewProducers();
     else if (r.name === 'producent') html = App.viewProducer(r.params[0]);
-    else if (r.name === 'ulubione') html = App.viewFavs();
-    else if (r.name === 'ustawienia') html = App.viewSettings();
-    else if (r.name === 'sprawdz') html = App.viewValidate();
+    else if (r.name === 'ustawienia' && App.isDev) html = App.viewSettings();
+    else if (r.name === 'sprawdz' && App.isDev) html = App.viewValidate();
     else html = App.viewHome();
   } catch (err) {
     console.error(err);
@@ -106,9 +130,9 @@ App.renderSidebar = function () {
     return '<a class="nav-link' + (active ? ' active' : '') + (count === 0 ? ' is-empty' : '') + '" href="' + href + '">' + label + (count !== undefined ? '<span class="count">' + count + '</span>' : '') + '</a>';
   }
   // szybki dostęp: trzy małe kafelki, pod nimi Refundacja jako szeroki kafelek
-  function tile(href, ico, label, active, count) {
+  function tile(href, ico, label, active) {
     return '<a class="nav-tile' + (active ? ' active' : '') + '" href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' +
-      icn(ico) + '<span>' + label + '</span>' + (count ? '<span class="count">' + count + '</span>' : '') + '</a>';
+      icn(ico) + '<span>' + label + '</span>' + '</a>';
   }
   function sub(label) { return '<span class="nav-sub-txt">' + label + '</span>'; }
   var onRef = r.name === 'refundacja', onComb = r.name === 'polaczenia';
@@ -116,7 +140,6 @@ App.renderSidebar = function () {
   var h = '<div class="nav-main"><div class="nav-tiles">' +
       tile('#/', 'home', 'Start', r.name === 'home') +
       tile('#/icd', 'icd', 'ICD-10', r.name === 'icd') +
-      tile('#/ulubione', 'star', 'Ulubione', r.name === 'ulubione', DB.favs().length) +
     '</div>' +
     '<a class="nav-lead' + (onRef ? ' active' : '') + '" href="#/refundacja"' + (onRef ? ' aria-current="page"' : '') + '>' +
       '<span class="nav-lead-ico">' + icn('refund') + '</span><span class="nav-lead-txt">Refundacja<small>wg rozpoznania</small></span>' + icn('chevron') + '</a>' +
@@ -137,6 +160,7 @@ App.renderSidebar = function () {
       var mono = d.grupy.filter(function (g) { return g.typ !== 'zlozone'; });
       var comb = d.grupy.filter(function (g) { return g.typ === 'zlozone'; });
       mono.forEach(function (g) {
+        if (g.odnosnik) { var tk = DB.kategorie.find(function (x) { return x.id === g.odnosnik; }); if (tk) { h += link('#/k/' + tk.id, sub('<b>' + esc(g.nazwa) + '</b> <span class="mono-arrow" aria-hidden="true">↗</span>'), false); return; } }
         h += link('#/k/' + k.id + '/' + g.id, sub(g.skrot !== g.nazwa ? '<b>' + esc(g.skrot) + '</b> <span class="skrot">' + esc(g.nazwa) + '</span>' : '<b>' + esc(g.nazwa) + '</b>'), activeG === g.id);
       });
       if (comb.length) {
@@ -156,9 +180,12 @@ App.renderSidebar = function () {
   h += '<div class="nav-section">Baza</div>' +
     (nCheats ? link('#/sciagi', icn('doc') + 'Ściągi', r.name === 'sciagi', nCheats) : '') +
     link('#/producenci', icn('factory') + 'Producenci', r.name === 'producenci' || r.name === 'producent', DB.producenci.length) +
-    link('#/ustawienia', icn('sliders') + 'Ustawienia', r.name === 'ustawienia') +
-    link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz') +
-    '</div><p class="nav-note">Lista leków i refundacje na podstawie listy refundacyjnej obowiązującej od&nbsp;dnia:<br><b>01/10/2026&nbsp;r.</b> <a href="https://www.gov.pl/web/zdrowie/obwieszczenie-ministra-zdrowia-z-dnia-16-wrzesnia-2026-r-w-sprawie-wykazu-refundowanych-lekow-srodkow-spozywczych-specjalnego-przeznaczenia-zywieniowego-oraz-wyrobow-medycznych-na-1-pazdziernika-2026-r" target="_blank" rel="noopener">Obwieszczenie MZ&nbsp;↗</a></p>';
+    (App.isDev ? link('#/ustawienia', icn('sliders') + 'Ustawienia', r.name === 'ustawienia') +
+      link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz') : '') +
+    '<div class="nav-section">Kontakt</div>' +
+    '<a class="nav-link" href="' + R.tallyUrl('feedback') + '" data-tally="feedback" target="_blank" rel="noopener noreferrer">' + icn('feedback') + 'Zgłoś uwagę</a>' +
+    '<a class="nav-link" href="' + R.tallyUrl('contact') + '" data-tally="contact" target="_blank" rel="noopener noreferrer">' + icn('mail') + 'Napisz do autora</a>' +
+    '</div>';
   App.navFlyHide();
   $('#sidebar').html(h);
 };
@@ -205,7 +232,7 @@ App.viewHome = function () {
       '<button type="button" class="recent-clear" id="recent-clear">Wyczyść</button></div><div class="recent-list">' +
       recent.map(function (it, i) {
         return '<button type="button" class="recent-item" data-ri="' + i + '"' + (it.sub ? ' title="' + esc(it.sub) + '"' : '') + '>' +
-          '<span class="ri-type">' + esc(it.type) + '</span><span class="ri-label">' + esc(it.label) + '</span></button>';
+          '<span class="ri-type">' + esc(it.type) + '</span><span class="ri-label">' + (it.nr ? R.wskNo(it.nr) + ' ' : '') + esc(it.label) + '</span></button>';
       }).join('') + '</div></nav>';
   }
   h += '</div>';
@@ -228,7 +255,7 @@ App.viewCategory = function (katId, q) {
   var d = DB.kat[k.id] || { grupy: [], sciagi: [] };
   var tab = q.tab || 'grupy';
   var h = '<div class="crumbs"><a href="#/">Start</a></div><div class="page-head"><div class="grow"><h1>' + esc(k.nazwa) + '</h1>' +
-    '<div class="sub">' + plural(d.grupy.length, 'grupa') + ' · ' + plural(DB.leki.filter(function (e) { return e.kat === k; }).length, 'lek') + '</div></div>' +
+    '<div class="sub">' + plural(d.grupy.filter(function (g) { return !g.odnosnik; }).length, 'grupa') + ' · ' + plural(DB.leki.filter(function (e) { return e.kat === k; }).length, 'lek') + '</div></div>' +
     '<button class="btn edit-only" data-act="add-grupa" data-kat="' + k.id + '">+ Grupa</button></div>';
   h += '<div class="tabs"><div class="tab' + (tab === 'grupy' ? ' active' : '') + '" data-tab="grupy">Grupy leków</div>' +
     ((d.sciagi || []).length ? '<div class="tab' + (tab === 'sciagi' ? ' active' : '') + '" data-tab="sciagi">Ściągi (' + d.sciagi.length + ')</div>' : '') + '</div>';
@@ -247,11 +274,13 @@ App.viewCategory = function (katId, q) {
     return n.filter(function (e) { return DB.isRefunded(e.l); }).length + '/' + n.length;
   }
   function substLinks(g) {
-    return g.substancje.map(function (s) { return '<a href="#/k/' + k.id + '/' + g.id + '/' + s.id + '">' + esc(s.nazwa) + '</a>'; }).join('');
+    return DB.substOrder(g).map(function (s) { return '<a href="#/k/' + k.id + '/' + g.id + '/' + s.id + '">' + esc(s.nazwa) + '</a>'; }).join('');
   }
   var mono = d.grupy.filter(function (g) { return g.typ !== 'zlozone'; });
   var comb = d.grupy.filter(function (g) { return g.typ === 'zlozone'; });
   var left = mono.length ? mono.map(function (g) {
+    var tk = g.odnosnik && DB.kategorie.find(function (x) { return x.id === g.odnosnik; });
+    if (tk) return '<section class="card mono-card mono-ref"><div class="mono-head"><a href="#/k/' + tk.id + '"><h3>' + esc(g.nazwa) + ' <span class="mono-arrow" aria-hidden="true">↗</span></h3></a></div></section>';
     return '<section class="card mono-card"><div class="mono-head"><a href="#/k/' + k.id + '/' + g.id + '"><h3>' + esc(g.nazwa) + '</h3></a>' +
       '<span class="mono-meta"' + tipAttr('Leki z refundacją / wszystkie leki w grupie') + '>' + (g.skrot !== g.nazwa ? esc(g.skrot) + ' · ' : '') + counts(g) + ' z refundacją</span></div>' +
       '<div class="mono-subst">' + substLinks(g) + '</div></section>';
@@ -270,6 +299,7 @@ App.viewGroup = function (katId, gid, sid, q) {
   var k = DB.kategorie.find(function (x) { return x.id === katId; });
   var g = k && DB.groupOf(katId, gid);
   if (!g) return '<div class="empty">Nie ma takiej grupy.</div>';
+  if (g.odnosnik) { location.replace('#/k/' + g.odnosnik); return ''; }
   var hlNr = q.wsk ? parseInt(q.wsk, 10) : null;
   var tab = q.tab || 'leki';
   var f = App.filters;
@@ -283,14 +313,14 @@ App.viewGroup = function (katId, gid, sid, q) {
   if (anyPartial) h += '<div class="banner"><b>⚠ S tylko w wybranych wskazaniach</b><span>Leki oznaczone <span class="badge s-badge s-part">S</span> są bezpłatne dla 65+ tylko w niektórych wskazaniach. Najedź na nie, aby zobaczyć, w których.</span></div>';
   if (hlNr) {
     var w = DB.wskOf(g, hlNr);
-    h += '<div class="banner info"><b>Podświetlone wskazanie (' + hlNr + ')</b><span>' + esc(w ? w.etykieta : '') + ' – leki bez refundacji w tym wskazaniu są przygaszone.</span>' +
+    h += '<div class="banner info"><b>Podświetlone wskazanie ' + R.wskNo(hlNr) + '</b><span>' + esc(w ? w.etykieta : '') + ' – leki bez refundacji w tym wskazaniu są przygaszone.</span>' +
       '<button class="btn btn-sm" style="margin-left:auto" data-act="clear-wsk">Wyczyść</button></div>';
   }
-  h += R.filters(f, { noKidney: g.typ === 'szczepionki' });
+  h += R.filters(f, { noKidney: g.typ === 'szczepionki', prodIds: uniq(DB.leki.filter(function (e) { return e.g === g; }).map(function (e) { return e.l.producent; })) });
   var main;
   if (tab === 'matryca') main = R.matrix(k, g, f);
   else {
-    main = g.substancje.map(function (s) { return R.substCard(k, g, s, f, hlNr); }).join('');
+    main = DB.substOrder(g).map(function (s) { return R.substCard(k, g, s, f, hlNr); }).join('');
     if (!main.trim()) main = '<div class="empty">Brak leków spełniających filtry.</div>';
   }
   return h + '<div class="group-layout" data-kat="' + k.id + '" data-g="' + g.id + '"><div>' + main + '</div>' + R.wskPanel(k, g, hlNr) + '</div>' +
@@ -340,7 +370,7 @@ App.viewByTag = function (q) {
   }).join('') + '</div>' +
     '<div class="tag-more"><button type="button" class="btn btn-sm btn-ghost" data-act="tags-toggle" hidden></button><span class="tag-none muted small" hidden>Brak rozpoznań pasujących do wyszukiwania.</span></div>';
   h += '<div class="filters"><label><input type="checkbox" id="only-s"' + (onlyS ? ' checked' : '') + '> Tylko z S (pacjent 65+)</label>' +
-    '<label><input type="checkbox" data-f="hideAvoid"' + (App.filters.hideAvoid ? ' checked' : '') + '> Ukryj unikane</label>' +
+    R.plCheck(App.filters) + R.sortSelect(App.filters) +
     (sel.length ? '<button class="btn btn-sm" data-act="clear-tags">Wyczyść wybór</button>' : '') + '</div>';
   if (!sel.length) return h + '<div class="empty">Wybierz rozpoznanie powyżej, np. <b>Niewydolność serca</b>, <b>Migotanie przedsionków</b>, <b>Cukrzyca</b>.</div>';
   var any = false;
@@ -351,26 +381,23 @@ App.viewByTag = function (q) {
       var nrs = ws.map(function (w) { return w.nr; });
       var entries = DB.leki.filter(function (e) {
         if (e.g !== g) return false;
-        if (App.filters.hideAvoid && DB.tierOfProducer(e.l.producent).unikany) return false;
         return nrs.some(function (n) { return DB.levelFor(e.l, n) && (!onlyS || DB.seniorFor(e.l, n)); });
       });
       if (!entries.length) return;
       any = true;
-      entries = DB.sortLeki(entries, 'pref');
+      entries = DB.sortLeki(entries, App.filters.sort);
       h += '<div class="card result-group"><div class="head"><div class="grow"><div class="crumbs" style="margin:0">' + esc(k.nazwa) + '</div>' +
-        '<h3><a href="#/k/' + k.id + '/' + g.id + '">' + esc(g.nazwa) + '</a></h3></div>' +
-        '<div class="chips" style="margin:0">' + ws.map(function (w) { return R.wskChip(k, g, w.nr, false); }).join('') + '</div></div>' +
+        '<h3><a href="#/k/' + k.id + '/' + g.id + '">' + esc(g.nazwa) + '</a></h3></div></div>' +
         '<div class="table-wrap" style="border:0;border-radius:0"><table class="tbl matrix"><thead><tr><th class="sticky">Lek</th><th>Substancja</th><th>Producent</th>' +
-        ws.map(function (w) { return '<th class="wcol"' + tipAttr(R.wskTip(g, w)) + '>(' + w.nr + ') ' + esc(w.etykieta) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        ws.map(function (w) { return '<th class="wcol"' + tipAttr(R.wskTip(g, w)) + '>' + R.wskNo(w.nr) + ' ' + esc(w.etykieta) + '</th>'; }).join('') + '<th class="fill"></th></tr></thead><tbody>' +
         entries.map(function (e) {
-          var t = DB.tierOfProducer(e.l.producent);
-          return '<tr class="' + DB.tierClass(t) + '" data-uid="' + esc(e.uid) + '" style="cursor:pointer"><td class="sticky"><b>' + esc(e.l.nazwa) + '</b>' + (e.l.wariant ? ' <span class="muted small">' + esc(e.l.wariant) + '</span>' : '') + '</td>' +
+          return '<tr class="' + R.plCls(e.l).trim() + '" data-uid="' + esc(e.uid) + '" style="cursor:pointer"><td class="sticky"><b>' + esc(e.l.nazwa) + '</b>' + (e.l.wariant ? ' <span class="muted small">' + esc(e.l.wariant) + '</span>' : '') + '</td>' +
             '<td class="small">' + esc(e.s.nazwa) + '</td><td class="small nowrap">' + R.prod(e.l.producent, true) + '</td>' +
             ws.map(function (w) {
               var lv = DB.levelFor(e.l, w.nr);
               if (!lv) return '<td class="cell muted">·</td>';
               return '<td class="cell">' + R.levelBadge(lv) + (DB.seniorFor(e.l, w.nr) ? ' <span class="badge s-full">S</span>' : (DB.seniorInfo(e.l).typ !== 'none' ? '<span class="no-s">bez S</span>' : '')) + '</td>';
-            }).join('') + '</tr>';
+            }).join('') + '<td class="fill"></td></tr>';
         }).join('') + '</tbody></table></div></div>';
     });
   });
@@ -642,18 +669,15 @@ App.viewCheats = function (q) {
 };
 
 App.viewProducers = function () {
-  var list = DB.producenci.slice().sort(function (a, b) {
-    var ta = DB.tierOfCountry(a.kraj), tb = DB.tierOfCountry(b.kraj);
-    return ta.poziom - tb.poziom || a.nazwa.localeCompare(b.nazwa, 'pl');
-  });
-  var h = '<div class="page-head"><div class="grow"><h1>Producenci</h1><div class="sub">Posortowani wg preferencji kraju.</div></div>' +
+  var list = DB.producenci.slice().sort(function (a, b) { return a.nazwa.localeCompare(b.nazwa, 'pl'); });
+  var h = '<div class="page-head"><div class="grow"><h1>Producenci</h1><div class="sub">Posortowani alfabetycznie.</div></div>' +
     '<button class="btn edit-only" data-act="add-prod">+ Producent</button></div>' + R.tierLegend() +
-    '<div class="table-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Poziom</th><th>Producent</th><th>Kraj</th><th>Leki</th><th class="edit-only"></th></tr></thead><tbody>';
+    '<div class="table-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Producent</th><th>Kraj</th><th>Leki</th><th class="edit-only"></th></tr></thead><tbody>';
   list.forEach(function (p) {
-    var c = DB.country(p.kraj), t = DB.tierOfCountry(p.kraj);
+    var c = DB.country(p.kraj);
     var n = DB.leki.filter(function (e) { return e.l.producent === p.id; }).length;
-    h += '<tr><td>' + R.tierBadge(t) + '</td><td><a href="#/producent/' + p.id + '"><b>' + esc(p.nazwa) + '</b></a></td>' +
-      '<td class="nowrap">' + DB.flag(p.kraj) + esc(c.nazwa) + (c.ue ? ' <span class="ue-tag">UE</span>' : '') + '</td><td>' + n + '</td>' +
+    h += '<tr><td><a href="#/producent/' + p.id + '"><b>' + esc(p.nazwa) + '</b></a></td>' +
+      '<td class="nowrap">' + DB.flag(p.kraj) + esc(c.nazwa) + R.ueTag(p.kraj) + '</td><td>' + n + '</td>' +
       '<td class="edit-only"><button class="btn btn-sm" data-act="edit-prod" data-pid="' + p.id + '" aria-label="Edytuj producenta">' + icn('edit') + '</button></td></tr>';
   });
   return h + '</tbody></table></div>';
@@ -662,10 +686,10 @@ App.viewProducers = function () {
 App.viewProducer = function (pid) {
   var p = DB.prodById[pid];
   if (!p) return '<div class="empty">Nie ma takiego producenta.</div>';
-  var c = DB.country(p.kraj), t = DB.tierOfCountry(p.kraj);
+  var c = DB.country(p.kraj);
   var entries = DB.leki.filter(function (e) { return e.l.producent === pid; });
   var h = '<div class="crumbs"><a href="#/producenci">Producenci</a></div><div class="page-head"><div class="grow"><h1>' + esc(p.nazwa) + '</h1>' +
-    '<div class="sub">' + DB.flag(p.kraj) + esc(c.nazwa) + (c.ue ? ' (UE)' : '') + ' · ' + R.tierBadge(t) + ' ' + esc(t.unikany ? 'kraj unikany' : t.nazwa || '') + ' · ' + plural(entries.length, 'lek') + '</div></div>' +
+    '<div class="sub">' + DB.flag(p.kraj) + esc(c.nazwa) + R.ueTag(p.kraj) + ' · ' + plural(entries.length, 'lek') + '</div></div>' +
     '<button class="btn edit-only" data-act="edit-prod" data-pid="' + p.id + '">' + icn('edit') + 'Edytuj</button></div>';
   DB.kategorie.forEach(function (k) {
     var es = entries.filter(function (e) { return e.kat === k; });
@@ -677,54 +701,13 @@ App.viewProducer = function (pid) {
   return h;
 };
 
-App.viewFavs = function () {
-  var favs = DB.favs();
-  var entries = DB.leki.filter(function (e) { return favs.indexOf(DB.favKey(e)) >= 0; });
-  var h = '<div class="page-head"><div class="grow"><h1>Ulubione</h1><div class="sub">Zapisane w tej przeglądarce. Dodajesz je gwiazdką w szczegółach leku.</div></div></div>';
-  if (!entries.length) return h + '<div class="empty">Brak ulubionych.</div>';
-  return h + '<div class="card drug-list" style="border-top:0">' + R.drugHead(R.isVaccList(entries)) + DB.sortLeki(entries, App.filters.sort).map(function (e) { return R.drugRow(e, { showSubst: true, vacc: R.isVaccList(entries) }); }).join('') + '</div>';
-};
-
 App.viewSettings = function () {
-  var u = DB.ustawienia, tiers = u.poziomy || [];
-  var used = uniq(DB.producenci.map(function (p) { return p.kraj; }).filter(Boolean));
-  used.sort(function (a, b) {
-    var ta = DB.tierOfCountry(a), tb = DB.tierOfCountry(b);
-    return ta.poziom - tb.poziom || DB.country(a).nazwa.localeCompare(DB.country(b).nazwa, 'pl');
-  });
-  var h = '<div class="page-head"><div class="grow"><h1>Ustawienia</h1><div class="sub">Kolejność preferencji krajów producentów. Zmiany od razu wpływają na sortowanie i kolory; zapisz je eksportem <code>ustawienia.json</code>.</div></div></div>';
-  h += '<div class="card card-pad"><h3 style="margin-bottom:10px">Poziomy preferencji</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Poziom</th><th>Nazwa poziomu</th></tr></thead><tbody>' +
-    tiers.map(function (t, i) {
-      return '<tr><td>' + R.tierBadge({ poziom: t.id }) + '</td><td><input type="text" class="tier-name" data-i="' + i + '" value="' + esc(t.nazwa) + '" style="width:100%;font:inherit;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)"></td></tr>';
-    }).join('') + '</tbody></table></div>' +
-    '<p class="small muted">Kraje UE bez osobnego przypisania trafiają do poziomu z regułą „cała UE”, a pozostałe kraje – do poziomu z regułą „pozostałe”.</p></div>';
-  h += '<div class="card card-pad" style="margin-top:14px"><h3 style="margin-bottom:10px">Kraje producentów w bazie</h3><div class="table-wrap"><table class="tbl"><thead><tr><th>Kraj</th><th>Producenci</th><th>Poziom</th></tr></thead><tbody>' +
-    used.map(function (code) {
-      var c = DB.country(code), t = DB.tierOfCountry(code);
-      var n = DB.producenci.filter(function (p) { return p.kraj === code; }).map(function (p) { return p.nazwa; });
-      return '<tr><td class="nowrap">' + DB.flag(code) + esc(c.nazwa) + (c.ue ? ' <span class="ue-tag">UE</span>' : '') + '</td><td class="small">' + esc(n.join(', ')) + '</td>' +
-        '<td><select class="tier-sel" data-code="' + code + '">' + tiers.map(function (x) {
-          return '<option value="' + x.id + '"' + (!t.unikany && t.poziom === x.id ? ' selected' : '') + '>' + x.id + ' · ' + esc(x.nazwa) + '</option>';
-        }).join('') + '<option value="X"' + (t.unikany ? ' selected' : '') + '>⊘ unikany</option></select></td></tr>';
-    }).join('') + '</tbody></table></div></div>';
-  h += '<div class="card card-pad" style="margin-top:14px"><h3 style="margin-bottom:6px">Tagi rozpoznań</h3><div class="small muted" style="margin-bottom:8px">Lista podpowiadana przy edycji wskazań. Tagi używane w danych są dodawane automatycznie.</div>' +
+  var h = '<div class="page-head"><div class="grow"><h1>Ustawienia</h1><div class="sub">Zmiany zapisz eksportem <code>ustawienia.json</code>.</div></div></div>';
+  h += '<div class="card card-pad"><h3 style="margin-bottom:6px">Tagi rozpoznań</h3><div class="small muted" style="margin-bottom:8px">Lista podpowiadana przy edycji wskazań. Tagi używane w danych są dodawane automatycznie.</div>' +
     '<div class="chips">' + DB.allTags().map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
     '<div style="margin-top:10px;display:flex;gap:6px"><input type="text" id="new-tag" placeholder="Nowy tag, np. POChP" style="font:inherit;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)"><button class="btn" data-act="add-tag">Dodaj tag</button></div></div>';
   return h;
 };
-App.setCountryTier = function (code, val) {
-  var u = DB.ustawienia;
-  u.unikane = (u.unikane || []).filter(function (c) { return c !== code; });
-  u.poziomy.forEach(function (t) { t.kraje = t.kraje.filter(function (c) { return c !== code; }); });
-  if (val === 'X') u.unikane.push(code);
-  else {
-    var target = u.poziomy.find(function (t) { return String(t.id) === String(val); });
-    // jeśli domyślna reguła (@UE/@INNE) i tak daje ten poziom – nie dopisuj jawnie
-    if (DB.tierOfCountry(code).poziom !== target.id) target.kraje.push(code);
-  }
-  DB.markDirty('ustawienia.json');
-};
-
 App.viewValidate = function () {
   var issues = DB.validate();
   var lv = { err: 'Błąd', warn: 'Uwaga', info: 'Info' };
@@ -736,7 +719,7 @@ App.viewValidate = function () {
     var list = issues.filter(function (i) { return i.lvl === l; });
     if (!list.length) return;
     h += '<div class="section-title"><h3>' + lv[l] + ' (' + list.length + ')</h3><span class="line"></span></div><div class="card card-pad"><ul class="issues">' +
-      list.map(function (i) { return '<li class="lvl-' + l + '"><a href="' + i.href + '">' + esc(i.where) + '</a> – ' + esc(i.msg) + '</li>'; }).join('') + '</ul></div>';
+      list.map(function (i) { return '<li class="lvl-' + l + '"><a href="' + i.href + '">' + esc(i.where) + '</a> – ' + esc(i.msg).replace('{nr}', i.nr != null ? R.wskNo(i.nr) : '') + '</li>'; }).join('') + '</ul></div>';
   });
   return h;
 };
@@ -794,7 +777,7 @@ App.renderSearch = function ($in) {
   App.searchSel = 0;
   $r.html(res.length ? res.map(function (it, i) {
     return '<div class="sr-item' + (i === 0 ? ' active' : '') + '" data-i="' + i + '"><span class="sr-type">' + esc(it.type) + '</span>' +
-      '<span class="sr-main"><span class="sr-label">' + esc(it.label) + '</span>' + (it.sub ? '<span class="sr-sub">' + (it.kraj ? DB.flag(it.kraj) : '') + esc(it.sub) + '</span>' : '') + '</span>' +
+      '<span class="sr-main"><span class="sr-label">' + (it.nr ? R.wskNo(it.nr) + ' ' : '') + esc(it.label) + '</span>' + (it.sub ? '<span class="sr-sub">' + (it.kraj ? DB.flag(it.kraj) : '') + esc(it.sub) + '</span>' : '') + '</span>' +
       R.searchBadges(it) + '</div>';
   }).join('') : '<div class="sr-empty">Brak wyników dla „' + esc(q) + '”</div>').prop('hidden', false).each(window.fitList);
 };
@@ -817,7 +800,7 @@ App.openItem = function (it) {
 App.updateDirty = function () {
   var n = DB.dirtyFiles().length;
   $('#dirty-count').text(n);
-  $('#btn-export').prop('hidden', !n && !App.editing);
+  $('#btn-export').prop('hidden', !App.isDev || (!n && !App.editing));
 };
 
 /* ---------- zdarzenia ---------- */
@@ -840,7 +823,7 @@ $(function () {
   DB.load().then(function () {
     App.render();
     App.updateDirty();
-    if (DB.dirtyFiles().length) App.toast('Masz niewyeksportowane zmiany (' + plural(DB.dirtyFiles().length, 'plik') + ') – przycisk Eksport.');
+    if (App.isDev && DB.dirtyFiles().length) App.toast('Masz niewyeksportowane zmiany (' + plural(DB.dirtyFiles().length, 'plik') + ') – przycisk Eksport.');
   }, function (err) {
     var fileProto = location.protocol === 'file:';
     var detail = err && err.file ? '<b>data/' + esc(err.file) + '</b>: ' + esc(err.msg) : esc(err && (err.message || err.statusText) || String(err));
@@ -859,7 +842,11 @@ $(function () {
     }
   });
 
-  // edycja
+  // linki stopki bez docelowego adresu (placeholder)
+  $(document).on('click', '.page-foot a[href="#"]', function (e) { e.preventDefault(); });
+
+  // edycja (tylko na localhost)
+  $('#btn-edit').prop('hidden', !App.isDev);
   $('#btn-edit').on('click', function () {
     App.editing = !App.editing;
     $('body').toggleClass('editing', App.editing);
@@ -943,6 +930,54 @@ $(function () {
     App.render(true);
   });
 
+  // filtr producentów (lista wielokrotnego wyboru z wyszukiwarką)
+  App.filtersChanged = function () { store(FILTER_KEY, App.filters); App.render(true); };
+  App.prodFocus = function () { var el = document.getElementById('prodf-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+  $(document).on('click', '[data-act="prodf-toggle"]', function (ev) {
+    ev.stopPropagation();
+    App.prodOpen = !App.prodOpen;
+    var $f = $(this).closest('.prodf').toggleClass('open', App.prodOpen);
+    $f.find('.prodf-pop').prop('hidden', !App.prodOpen);
+    $(this).attr('aria-expanded', App.prodOpen).toggleClass('sel-open', App.prodOpen);
+    if (App.prodOpen) App.prodFocus();
+  });
+  $(document).on('click', function (ev) {
+    if (App.prodOpen && !$(ev.target).closest('.prodf').length) { App.prodOpen = false; $('.prodf').removeClass('open').find('.prodf-pop').prop('hidden', true); $('.prodf-btn').removeClass('sel-open'); }
+  });
+  $(document).on('keydown', function (ev) {
+    if (ev.key === 'Escape' && App.prodOpen) { App.prodOpen = false; $('.prodf').removeClass('open').find('.prodf-pop').prop('hidden', true); $('.prodf-btn').removeClass('sel-open'); }
+  });
+  $(document).on('input', '#prodf-q', function () {
+    App.prodQ = this.value;
+    var q = norm(this.value), n = 0;
+    $(this).closest('.prodf-pop').find('.prodf-opt').each(function () {
+      var hide = q && String($(this).data('key')).indexOf(q) < 0;
+      $(this).prop('hidden', !!hide);
+      if (!hide) n++;
+    });
+    $(this).closest('.prodf-pop').find('.prodf-none').prop('hidden', n > 0);
+  });
+  $(document).on('change', '[data-prod]', function () {
+    if (this.type !== 'checkbox') return;
+    var id = String($(this).data('prod')), a = App.filters.producers.filter(function (x) { return x !== id; });
+    if (this.checked) a.push(id);
+    App.filters.producers = a;
+    App.prodOpen = true;
+    App.filtersChanged();
+    App.prodFocus();
+  });
+  $(document).on('click', '[data-act="prodf-clear"]', function () {
+    App.filters.producers = [];
+    App.prodOpen = true;
+    App.filtersChanged();
+    App.prodFocus();
+  });
+  $(document).on('click', '[data-act="clear-filters"]', function () {
+    $.extend(App.filters, { refOnly: false, sOnly: false, kidneyOk: false, producers: [] });
+    App.prodQ = ''; App.prodOpen = false;
+    App.filtersChanged();
+  });
+
   // zakładki
   $(document).on('click', '.tab[data-tab]', function () {
     var q = $.extend({}, App.route.query, { tab: $(this).data('tab') });
@@ -1006,18 +1041,17 @@ $(function () {
   $('#backdrop').on('click', function () { App.closeDrawer(); App.closeModal(); });
   $(document).on('click', '#modal', function (ev) { if (ev.target === this) App.closeModal(); });
   $(document).on('click', '#modal-sub', function (ev) { if (ev.target === this) App.closeSubModal(); });
+  $(document).on('click', '[data-tally]', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; // z modyfikatorem – zwykłe otwarcie w nowej karcie
+    ev.preventDefault();
+    $('body').removeClass('nav-open');
+    App.openModal(R.tallyModal($(this).data('tally')), 'modal-feedback');
+  });
   $(document).on('click', '[data-act="close-modal"]', function () {
     if ($(this).closest('#modal-sub').length) App.closeSubModal(); else App.closeModal();
   });
   $(document).on('click', '[data-act="ck-reset"]', function () { $('#modal .checklist input').prop('checked', false).closest('li').removeClass('done'); });
   $(document).on('change', '.checklist input', function () { $(this).closest('li').toggleClass('done', this.checked); });
-  $(document).on('click', '[data-act="fav"]', function () {
-    var e = DB.lekByUid[$(this).data('uid')];
-    var on = DB.toggleFav(e);
-    App.toast(on ? 'Dodano do ulubionych' : 'Usunięto z ulubionych');
-    App.openDrawer(e.uid);
-    App.render(true);
-  });
 
   // kody ICD-10
   $(document).on('click', '[data-act="icd-copy"]', function () { App.copyIcd(String($(this).data('kod'))); });
@@ -1098,8 +1132,6 @@ $(function () {
     .on('click', '[data-act="cb-clear"]', function () { App.comboApply([]); });
 
   // ustawienia
-  $(document).on('change', '.tier-sel', function () { App.setCountryTier($(this).data('code'), $(this).val()); App.toast('Zapisano w szkicu – wyeksportuj ustawienia.json'); });
-  $(document).on('change', '.tier-name', function () { DB.ustawienia.poziomy[+$(this).data('i')].nazwa = this.value; DB.markDirty('ustawienia.json'); });
   $(document).on('click', '[data-act="add-tag"]', function () {
     var t = $('#new-tag').val().trim();
     if (!t) return;

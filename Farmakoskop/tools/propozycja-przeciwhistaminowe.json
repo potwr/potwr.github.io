@@ -1,0 +1,720 @@
+{
+ "nowi_producenci": [
+  {
+   "id": "noucor",
+   "nazwa": "Noucor",
+   "kraj": "ES"
+  },
+  {
+   "id": "ucb-pharma",
+   "nazwa": "UCB Pharma",
+   "kraj": "BE"
+  },
+  {
+   "id": "vedim",
+   "nazwa": "Vedim",
+   "kraj": "BE"
+  }
+ ],
+ "nowe_substancje": [],
+ "wskazania_grup": [
+  {
+   "cel": "przeciwhistaminowe/h1",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Wszystkie z ChPL",
+     "tekst": "We wszystkich zarejestrowanych wskazaniach",
+     "tagi": [
+      "Alergia"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Alergia pokarmowa (poza ChPL)",
+     "tekst": "Alergia pokarmowa – u pacjentów powyżej 6. miesiąca życia (loratadyna: powyżej 2. roku życia)",
+     "tagi": [
+      "Alergia"
+     ],
+     "pozaChPL": true
+    },
+    {
+     "nr": 3,
+     "etykieta": "Anafilaksja z pokrzywką/obrzękiem Quinckego (poza ChPL)",
+     "tekst": "Reakcja anafilaktyczna objawiająca się pokrzywką lub obrzękiem naczynioruchowym Quinckego – u pacjentów powyżej 6. miesiąca życia",
+     "tagi": [
+      "Alergia"
+     ],
+     "pozaChPL": true
+    }
+   ]
+  },
+  {
+   "cel": "przeciwhistaminowe/gks-donosowe",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Wszystkie z ChPL",
+     "tekst": "We wszystkich zarejestrowanych wskazaniach",
+     "tagi": [
+      "Alergia"
+     ]
+    }
+   ]
+  }
+ ],
+ "leki": [
+  {
+   "cel": "przeciwhistaminowe/bilastyna",
+   "lek": {
+    "nazwa": "Adablix",
+    "producent": "adamed",
+    "dawki": [
+     "20 mg",
+     "ODT 10 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/bilastyna",
+   "lek": {
+    "nazwa": "Bellix",
+    "producent": "aurovitas",
+    "dawki": [
+     "20 mg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/bilastyna",
+   "lek": {
+    "nazwa": "Bilagra",
+    "producent": "teva",
+    "dawki": [
+     "20 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/bilastyna",
+   "lek": {
+    "nazwa": "Clatexo",
+    "producent": "polpharma",
+    "dawki": [
+     "20 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/bilastyna",
+   "lek": {
+    "nazwa": "Clatra",
+    "producent": "menarini",
+    "dawki": [
+     "20 mg",
+     "ODT 10 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/budezonid",
+   "lek": {
+    "nazwa": "Tafen Nasal",
+    "producent": "sandoz",
+    "dawki": [
+     "aerozol do nosa 32 µg/dawkę",
+     "aerozol do nosa 50 µg/dawkę",
+     "aerozol do nosa 64 µg/dawkę"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/cetyryzyna",
+   "lek": {
+    "nazwa": "Allertec",
+    "producent": "polpharma",
+    "dawki": [
+     "10 mg",
+     "krople 10 mg/ml",
+     "syrop 5 mg/5 ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/cetyryzyna",
+   "lek": {
+    "nazwa": "Allertec WZF",
+    "producent": "polpharma",
+    "dawki": [
+     "10 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/cetyryzyna",
+   "lek": {
+    "nazwa": "Amertil",
+    "producent": "biofarm",
+    "dawki": [
+     "10 mg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/cetyryzyna",
+   "lek": {
+    "nazwa": "Zyrtec",
+    "producent": "vedim",
+    "dawki": [
+     "10 mg",
+     "krople 10 mg/ml",
+     "roztw. 1 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/desloratydyna",
+   "lek": {
+    "nazwa": "Delortan",
+    "producent": "polpharma",
+    "dawki": [
+     "5 mg",
+     "roztw. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/desloratydyna",
+   "lek": {
+    "nazwa": "Hitaxa",
+    "producent": "adamed",
+    "dawki": [
+     "ODT 2,5 mg",
+     "ODT 5 mg",
+     "roztw. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/desloratydyna",
+   "lek": {
+    "nazwa": "Jovesto",
+    "producent": "sandoz",
+    "dawki": [
+     "5 mg",
+     "roztw. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/feksofenadyna",
+   "lek": {
+    "nazwa": "Telfexo",
+    "producent": "polpharma",
+    "dawki": [
+     "120 mg",
+     "180 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/flutykazon",
+   "lek": {
+    "nazwa": "Fanipos",
+    "producent": "teva",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/flutykazon",
+   "lek": {
+    "nazwa": "Flixonase",
+    "producent": "gsk",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/hydroksyzyna",
+   "lek": {
+    "nazwa": "Atarax",
+    "producent": "ucb-pharma",
+    "dawki": [
+     "10 mg",
+     "25 mg",
+     "syrop 2 mg/ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/hydroksyzyna",
+   "lek": {
+    "nazwa": "Hydroxyzinum Hasco",
+    "producent": "hasco",
+    "dawki": [
+     "10 mg",
+     "25 mg",
+     "syrop 10 mg/5 ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/hydroksyzyna",
+   "lek": {
+    "nazwa": "Hydroxyzinum Polfarmex",
+    "producent": "polfarmex",
+    "dawki": [
+     "10 mg",
+     "25 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/hydroksyzyna",
+   "lek": {
+    "nazwa": "Hydroxyzinum PPH",
+    "producent": "polpharma",
+    "dawki": [
+     "10 mg",
+     "25 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/ketotifen",
+   "lek": {
+    "nazwa": "Ketotifen WZF",
+    "producent": "polpharma",
+    "dawki": [
+     "1 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/klemastyna",
+   "lek": {
+    "nazwa": "Clemastinum Aflofarm",
+    "producent": "aflofarm",
+    "dawki": [
+     "syrop 0,5 mg/5 ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/klemastyna",
+   "lek": {
+    "nazwa": "Clemastinum Hasco",
+    "producent": "hasco",
+    "dawki": [
+     "1 mg",
+     "syrop 1 mg/10 ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/klemastyna",
+   "lek": {
+    "nazwa": "Clemastinum WZF",
+    "producent": "polpharma",
+    "dawki": [
+     "1 mg",
+     "syrop 1 mg/10 ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/lewocetyryzyna",
+   "lek": {
+    "nazwa": "Cezera",
+    "producent": "krka",
+    "dawki": [
+     "5 mg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/lewocetyryzyna",
+   "lek": {
+    "nazwa": "Contrahist",
+    "producent": "adamed",
+    "dawki": [
+     "5 mg",
+     "roztw. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/lewocetyryzyna",
+   "lek": {
+    "nazwa": "Xyzal",
+    "producent": "vedim",
+    "dawki": [
+     "5 mg",
+     "roztw. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/lewocetyryzyna",
+   "lek": {
+    "nazwa": "Zyx",
+    "producent": "biofarm",
+    "dawki": [
+     "5 mg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/loratydyna",
+   "lek": {
+    "nazwa": "Flonidan",
+    "producent": "sandoz",
+    "dawki": [
+     "10 mg",
+     "zaw. 1 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/loratydyna",
+   "lek": {
+    "nazwa": "Loratan",
+    "producent": "hasco",
+    "dawki": [
+     "10 mg",
+     "syrop 5 mg/5 ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/mometazon",
+   "lek": {
+    "nazwa": "Metmin",
+    "producent": "adamed",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/mometazon",
+   "lek": {
+    "nazwa": "Momester",
+    "producent": "polpharma",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/mometazon",
+   "lek": {
+    "nazwa": "Nasometin",
+    "producent": "sandoz",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/mometazon",
+   "lek": {
+    "nazwa": "Pronasal",
+    "producent": "teva",
+    "dawki": [
+     "aerozol do nosa 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "50%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/rupatadyna",
+   "lek": {
+    "nazwa": "Rupafin",
+    "producent": "noucor",
+    "dawki": [
+     "10 mg",
+     "roztw. 1 mg/ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "przeciwhistaminowe/rupatadyna",
+   "lek": {
+    "nazwa": "Rupaller",
+    "producent": "farmak",
+    "dawki": [
+     "10 mg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  }
+ ]
+}

@@ -1,49 +1,4 @@
 {
-  "poziomy": [
-    {
-      "id": 1,
-      "nazwa": "Polska",
-      "kraje": [
-        "PL"
-      ]
-    },
-    {
-      "id": 2,
-      "nazwa": "Unia Europejska",
-      "kraje": [
-        "@UE"
-      ]
-    },
-    {
-      "id": 3,
-      "nazwa": "Szwajcaria, Wielka Brytania, Ukraina",
-      "kraje": [
-        "CH",
-        "GB",
-        "UA"
-      ]
-    },
-    {
-      "id": 4,
-      "nazwa": "Kanada, Korea Południowa",
-      "kraje": [
-        "CA",
-        "KR"
-      ]
-    },
-    {
-      "id": 5,
-      "nazwa": "USA, Indie i pozostałe",
-      "kraje": [
-        "US",
-        "IN",
-        "@INNE"
-      ]
-    }
-  ],
-  "unikane": [
-    "IL"
-  ],
   "tagi": [
     "Nadciśnienie tętnicze",
     "Niewydolność serca",

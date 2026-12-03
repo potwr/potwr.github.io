@@ -248,7 +248,7 @@ Editor.seniorHtml = function (ws, lek) {
     '<label><input type="radio" name="seniorMode" value="auto"' + (mode === 'auto' ? ' checked' : '') + '> we wszystkich wskazaniach refundacyjnych</label>' +
     '<label><input type="radio" name="seniorMode" value="list"' + (mode === 'list' ? ' checked' : '') + '> tylko w wybranych (S*)</label></div>' +
     '<div class="checks" id="senior-checks" style="margin-top:6px"' + (mode === 'list' ? '' : ' hidden') + '>' + ws.map(function (w) {
-      return '<label><input type="checkbox" name="seniorNr" value="' + w.nr + '"' + (Array.isArray(lek.senior) && lek.senior.indexOf(w.nr) >= 0 ? ' checked' : '') + '> (' + w.nr + ') ' + esc(w.etykieta) + '</label>';
+      return '<label><input type="checkbox" name="seniorNr" value="' + w.nr + '"' + (Array.isArray(lek.senior) && lek.senior.indexOf(w.nr) >= 0 ? ' checked' : '') + '> ' + R.wskNo(w.nr) + ' ' + esc(w.etykieta) + '</label>';
     }).join('') + '</div><div class="preview-line" id="senior-preview"></div>';
 };
 /* wstawia zestaw refundacyjny do formularza; src = { label, kind: 'copy'|'carry' } albo null (pasek znika) */
@@ -361,7 +361,7 @@ Editor.rfRow = function (ws, r) {
   return '<div class="rf-row"><select name="rfLevel">' + LEVELS.map(function (lv) {
     return '<option value="' + lv + '"' + (r.poziom === lv ? ' selected' : '') + '>' + (lv === 'R' ? 'R – ryczałt' : lv === 'B' ? 'B – bezpłatnie' : lv) + '</option>';
   }).join('') + '</select><div class="checks">' + (ws.length ? ws.map(function (w) {
-    return '<label><input type="checkbox" name="rfNr" value="' + w.nr + '"' + ((r.wskazania || []).indexOf(w.nr) >= 0 ? ' checked' : '') + '> (' + w.nr + ') ' + esc(w.etykieta) + '</label>';
+    return '<label><input type="checkbox" name="rfNr" value="' + w.nr + '"' + ((r.wskazania || []).indexOf(w.nr) >= 0 ? ' checked' : '') + '> ' + R.wskNo(w.nr) + ' ' + esc(w.etykieta) + '</label>';
   }).join('') : '<span class="small muted">brak wskazań</span>') +
     '<button type="button" class="btn btn-sm wsk-add-inline" data-act="wsk-add-inline" title="Nowe wskazanie – zostanie od razu zaznaczone w tym poziomie">+ nowe</button>' +
     '</div><button type="button" class="btn btn-sm" data-act="rf-del">✕</button></div>';
@@ -379,7 +379,7 @@ Editor.refreshLekWsk = function ($f, newNr, $row) {
   if (rowIdx < 0 && !$f.find('.rf-row').length) $('#rf-rows').append(Editor.rfRow(ws, { poziom: '30%', wskazania: [newNr] }));
   var sel = $f.find('[name=seniorNr]:checked').map(function () { return +this.value; }).get();
   $('#senior-checks').html(ws.map(function (w) {
-    return '<label><input type="checkbox" name="seniorNr" value="' + w.nr + '"' + (sel.indexOf(w.nr) >= 0 ? ' checked' : '') + '> (' + w.nr + ') ' + esc(w.etykieta) + '</label>';
+    return '<label><input type="checkbox" name="seniorNr" value="' + w.nr + '"' + (sel.indexOf(w.nr) >= 0 ? ' checked' : '') + '> ' + R.wskNo(w.nr) + ' ' + esc(w.etykieta) + '</label>';
   }).join(''));
   $('#rf-no-wsk').prop('hidden', ws.length > 0);
   $f.data('rfTouched', true);
@@ -432,7 +432,7 @@ Editor.updateSeniorPreview = function () {
   var o = Editor.readLek($f), si = DB.seniorInfo(o);
   var badge = R.senior({ l: o, g: $f.data('g') });
   $('#senior-preview').html('Podgląd: ' + (badge || '<span class="muted">brak S</span>') +
-    (si.typ === 'partial' ? ' <span>bez S we wskazaniach: ' + si.nie.map(function (n) { return '(' + n + ')'; }).join(', ') + '</span>' : ''));
+    (si.typ === 'partial' ? ' <span>bez S we wskazaniach: ' + si.nie.map(function (n) { return R.wskNo(n); }).join(' ') + '</span>' : ''));
 };
 $(document).on('change input', '#f-lek', Editor.updateSeniorPreview);
 /* ręczna zmiana refundacji = nie nadpisuj jej przy zmianie substancji */
@@ -639,7 +639,7 @@ Editor.wskForm = function (g, w, opts) {
   w = w || { nr: next, etykieta: '', tekst: '', tagi: [] };
   var tags = DB.allTags();
   var used = DB.leki.filter(function (e) { return e.g === g && (DB.levelFor(e.l, w.nr) || (Array.isArray(e.l.senior) && e.l.senior.indexOf(w.nr) >= 0)); });
-  var h = '<h2>' + (isNew ? 'Nowe wskazanie refundacyjne' : 'Wskazanie (' + w.nr + ')') + '</h2><div class="muted small" style="margin-bottom:10px">Grupa: ' + esc(g.nazwa) + '</div>' +
+  var h = '<h2>' + (isNew ? 'Nowe wskazanie refundacyjne' : 'Wskazanie ' + R.wskNo(w.nr)) + '</h2><div class="muted small" style="margin-bottom:10px">Grupa: ' + esc(g.nazwa) + '</div>' +
     '<form id="f-wsk" autocomplete="off"><div class="form-grid">' +
     field('Numer *', '<input type="number" name="nr" min="1" value="' + w.nr + '">') +
     field('Krótka etykieta * (pokazywana na odznakach)', input('etykieta', w.etykieta, 'np. HF NYHA II–IV')) + '</div>' +
@@ -700,11 +700,11 @@ $(document).on('submit', '#f-wsk', function (ev) {
     var kat = DB.kategorie.find(function (k) { return DB.kat[k.id] && DB.kat[k.id].grupy.indexOf(g) >= 0; }) || ctx.kat;
     DB.markDirty(kat.plik);
     App.closeSubModal();
-    App.toast('Dodano wskazanie (' + nr + ') – pamiętaj o eksporcie (' + DB.dirtyFiles().length + ')');
+    App.toast('Dodano wskazanie ' + nr + ' – pamiętaj o eksporcie (' + DB.dirtyFiles().length + ')');
     onCreate(o);
     return;
   }
-  Editor.save(ctx.kat.plik, 'Zapisano wskazanie (' + nr + ')');
+  Editor.save(ctx.kat.plik, 'Zapisano wskazanie ' + nr);
 });
 $(document).on('click', '[data-act="wsk-del"]', function () {
   var $b = $(this), $f = $('#f-wsk'), g = $f.data('g'), w = $f.data('w'), used = $f.data('used');
@@ -802,7 +802,7 @@ Editor.prodForm = function (p, opts) {
   var n = isNew ? 0 : DB.leki.filter(function (e) { return e.l.producent === p.id; }).length;
   var h = '<h2>' + (isNew ? 'Nowy producent' : 'Edycja: ' + esc(p.nazwa)) + '</h2><form id="f-prod" autocomplete="off"><div class="form-grid">' +
     field('Nazwa *', input('nazwa', p.nazwa)) + field('Kraj *', Editor.countrySelect('kraj', p.kraj)) + '</div>' +
-    '<div class="small muted">Kraj decyduje o poziomie preferencji (kolejność i kolor). Poziomy krajów zmienisz w Ustawieniach.' + (n ? ' Producent ma ' + plural(n, 'lek') + '.' : '') + '</div>' +
+    '<div class="small muted">Kraj służy do oznaczenia flagą i do sortowania „Preferuj polskich producentów”.' + (n ? ' Producent ma ' + plural(n, 'lek') + '.' : '') + '</div>' +
     '<div class="modal-actions">' + (isNew ? '' : '<button type="button" class="btn btn-danger left" data-act="prod-del" data-label="Usuń producenta">Usuń producenta</button>') +
     '<button type="button" class="btn" data-act="close-modal">Anuluj</button><button type="submit" class="btn btn-primary">' + (sub ? 'Dodaj i wybierz' : 'Zapisz') + '</button></div></form>';
   if (sub) App.openSubModal(h); else App.openModal(h);

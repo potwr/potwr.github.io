@@ -275,6 +275,25 @@
                 "min": 64,
                 "max": 100
               }
+            },
+            {
+              "nazwa": "Elecoxel",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "100 mg",
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 14,
+                "max": 24
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/39571/characteristic",
+                "tekst": "Elecoxel jest wskazany do leczenia objawowego choroby zwyrodnieniowej stawów, reumatoidalnego zapalenia stawów oraz zesztywniającego zapalenia stawów kręgosłupa.\nDecyzję o przepisaniu selektywnego inhibitora cyklooksygenazy-2 (COX-2) należy podejmować na podstawie oceny indywidualnych zagrożeń mogących wystąpić u pacjenta (patrz punkty 4.3 i 4.4).",
+                "tytul": "ChZS, RZS, ZZSK (objawowo)"
+              }
             }
           ]
         },
@@ -700,24 +719,6 @@
           },
           "leki": [
             {
-              "nazwa": "Febrofen",
-              "producent": "polpharma",
-              "dawki": [
-                "200 mg"
-              ],
-              "refundacja": [
-                {
-                  "poziom": "50%",
-                  "wskazania": [
-                    1,
-                    2
-                  ]
-                }
-              ],
-              "senior": "auto",
-              "cena": 19
-            },
-            {
               "nazwa": "Ketoangin",
               "producent": "adamed",
               "dawki": [
@@ -726,6 +727,24 @@
               "refundacja": [],
               "senior": false,
               "cena": 27
+            },
+            {
+              "nazwa": "Ketokaps Max",
+              "producent": "hasco",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 11,
+                "max": 15
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/40573/characteristic",
+                "tekst": "Objawowe leczenie ostrego bólu różnego pochodzenia (np. bóle mięśniowe i kostno-stawowe, ból głowy, ból zębów, bolesne miesiączkowanie) o nasileniu łagodnym do umiarkowanego.",
+                "tytul": "Ostry ból łagodny do umiarkowanego"
+              }
             },
             {
               "nazwa": "Ketonal DUO",
@@ -788,6 +807,29 @@
               "refundacja": [],
               "senior": false,
               "cena": 39
+            },
+            {
+              "nazwa": "Refastin",
+              "producent": "polpharma",
+              "dawki": [
+                "100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/18144/characteristic",
+                "tekst": "Objawowe leczenie:\n- chorób reumatycznych, w tym reumatoidalnego zapalenia stawów oraz zapalenia kości i stawów;\n- zmian zwyrodnieniowych stawów, przebiegających z dużym nasileniem bólu i znacznie upośledzających sprawność chorego.\nBóle różnego pochodzenia o nasileniu słabym do umiarkowanego.\nBolesne miesiączkowanie.",
+                "tytul": "Choroby reumatyczne, zmiany zwyrodnieniowe stawów, ból, bolesne miesiączkowanie"
+              }
             }
           ]
         },
@@ -885,11 +927,11 @@
           },
           "leki": [
             {
-              "nazwa": "Anapran EC",
+              "nazwa": "Anapran",
               "producent": "adamed",
               "dawki": [
-                "250 mg",
-                "500 mg"
+                "275 mg",
+                "550 mg"
               ],
               "refundacja": [
                 {
@@ -901,8 +943,13 @@
               ],
               "senior": "auto",
               "cena": {
-                "min": 16,
-                "max": 38
+                "min": 10,
+                "max": 19
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/574/characteristic",
+                "tekst": "- reumatoidalne zapalenie stawów, młodzieńcze reumatoidalne zapalenie stawów, zesztywniające zapalenie stawów kręgosłupa, zapalenie kości i stawów, choroba zwyrodnieniowa stawów;\n- ostre stany zapalne narządu ruchu, jak zapalenie kaletek maziowych, zapalenie pochewek ścięgnistych;\n- ostry napad dny moczanowej;\n- bóle słabe do umiarkowanych różnego pochodzenia, ostre lub przewlekłe, w tym bóle pooperacyjne, pourazowe i inne; bóle mięśni, kości, stawów, bóle głowy, również migrenowe, bóle zębów, nerwobóle;\n- bolesne miesiączkowanie;\n- gorączka różnego pochodzenia.\nW związku z powolną penetracją naproksenu do jam stawowych, jego działanie w gośćcu występuje dopiero w kilka do kilkunastu godzin po zażyciu, co należy uwzględnić zarówno podczas ustalania sposobu podawania, jak i oceny reakcji na leczenie.",
+                "tytul": "Choroby reumatyczne, stany zapalne narządu ruchu, dna, ból, gorączka"
               }
             },
             {
@@ -924,6 +971,76 @@
               "cena": {
                 "min": 11,
                 "max": 30
+              }
+            },
+            {
+              "nazwa": "Nalgesin",
+              "producent": "krka",
+              "dawki": [
+                "275 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 18,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/3/characteristic",
+                "tekst": "Nalgesin stosowany jest w objawowym leczeniu:\n- reumatoidalnego zapalenia stawów, osteoartrozy (choroba zwyrodnieniowa stawów), zesztywniającego zapalenia stawów kręgosłupa, młodzieńczego idiopatycznego zapalenia stawów\n- ostrych stanów zapalnych narządu ruchu (np. zwichnięcia i skręcenia, bezpośrednie urazy, ból odcinka krzyżowo-lędźwiowego, zapalenie kaletek maziowych, zapalenie pochewki maziowej ścięgien)\n- ostrego napadu dny moczanowej\n- bolesnego miesiączkowania\n- ostrego bólu pooperacyjnego i obrzęków (np. po zabiegu chirurgicznym, po ekstrakcji zęba)",
+                "tytul": "Choroby reumatyczne, stany zapalne narządu ruchu, dna, miesiączkowanie, ból pooperacyjny"
+              }
+            },
+            {
+              "nazwa": "Nalgesin Forte",
+              "producent": "krka",
+              "dawki": [
+                "550 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 22,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/4/characteristic",
+                "tekst": "Nalgesin Forte stosowany jest w objawowym leczeniu:\n- reumatoidalnego zapalenia stawów, osteoartrozy (choroba zwyrodnieniowa stawów), zesztywniającego zapalenia stawów kręgosłupa, młodzieńczego idiopatycznego zapalenia stawów\n- ostrych stanów zapalnych narządu ruchu (np. zwichnięcia i skręcenia, bezpośrednie urazy, ból odcinka krzyżowo-lędźwiowego, zapalenie kaletek maziowych, zapalenie pochewki maziowej ścięgien)\n- ostrego napadu dny moczanowej\n- bolesnego miesiączkowania\n- ostrego bólu pooperacyjnego i obrzęków (np. po zabiegu chirurgicznym, po ekstrakcji zęba)",
+                "tytul": "Choroby reumatyczne, stany zapalne narządu ruchu, dna, miesiączkowanie, ból pooperacyjny"
+              }
+            },
+            {
+              "nazwa": "Nalgesin Mini",
+              "producent": "krka",
+              "dawki": [
+                "220 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 9,
+                "max": 14
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/30097/characteristic",
+                "tekst": "Nalgesin Mini 220 mg tabletki powlekane wskazany jest u dorosłych i dzieci powyżej 16 lat w:\n- krótkotrwałym leczeniu objawowym dolegliwości bólowych o małym i umiarkowanym nasileniu, takich jak: ból głowy, ból zęba, bolesne miesiączkowanie, bóle stawowe, bóle mięśniowe).",
+                "tytul": "Ból słaby do umiarkowanego (głowa, zęby, miesiączka, stawy, mięśnie) – od 16. r. ż."
+              }
+            },
+            {
+              "nazwa": "Naproxen Aflofarm",
+              "producent": "aflofarm",
+              "dawki": [
+                "200 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 7,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10978/characteristic",
+                "tekst": "Leczenie dolegliwości bólowych o małym i umiarkowanym nasileniu, takich jak:\n- ból towarzyszący chorobom mięśni i stawów, takim jak lekkie postacie skręcenia, uszkodzenia powysiłkowego, bólu okolicy lędźwiowej;\n- bolesne miesiączkowanie.",
+                "tytul": "Ból słaby do umiarkowanego (mięśnie, stawy), bolesne miesiączkowanie"
               }
             },
             {
@@ -950,6 +1067,53 @@
               }
             }
           ]
+        },
+        {
+          "id": "nimesulid",
+          "nazwa": "Nimesulid",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Aulin",
+              "producent": "angelini",
+              "dawki": [
+                "100 mg",
+                "sasz. 100 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/8578/characteristic",
+                "tekst": "Leczenie ostrego bólu (patrz punkt 4.2).\nPierwotne bolesne miesiączkowanie.\nNimesulid należy przepisywać wyłącznie jako leczenie drugiego rzutu. Decyzja o przepisaniu nimesulidu powinna opierać się na ocenie profilu ogólnego ryzyka u poszczególnych pacjentów (patrz punkty 4.3 oraz 4.4).",
+                "tytul": "Ostry ból, pierwotne bolesne miesiączkowanie (II rzut)"
+              }
+            },
+            {
+              "nazwa": "Nimesil",
+              "producent": "laboratori-guidotti",
+              "dawki": [
+                "sasz. 100 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "50%",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 18,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/12121/characteristic",
+                "tekst": "Leczenie ostrego bólu (patrz punkt 4.2).\nPierwotne bolesne miesiączkowanie.\nNimesulid należy przepisywać wyłącznie jako lek drugiego rzutu.\nDecyzja o zastosowaniu nimesulidu powinna być podejmowana na podstawie indywidualnej dla każdego pacjenta oceny całkowitego ryzyka (patrz punkt 4.3 oraz 4.4).",
+                "tytul": "Ostry ból, pierwotne bolesne miesiączkowanie (II rzut)"
+              }
+            }
+          ]
         }
       ]
     },
@@ -958,8 +1122,64 @@
       "nazwa": "Słabe opioidy",
       "skrot": "Słabe opioidy",
       "typ": "mono",
-      "wskazania": [],
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie wskazania z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": []
+        },
+        {
+          "nr": 2,
+          "etykieta": "Nowotwory złośliwe",
+          "tekst": "Nowotwory złośliwe",
+          "tagi": [
+            "Ból nowotworowy"
+          ]
+        }
+      ],
       "substancje": [
+        {
+          "id": "dihydrokodeina",
+          "nazwa": "Dihydrokodeina",
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "DHC Continus",
+              "producent": "ennogen-healthcare",
+              "dawki": [
+                "60 mg",
+                "90 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 45,
+                "max": 65
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10591/characteristic",
+                "tekst": "Lek DHC Ennogen stosuje się do zwalczania silnych bólów nowotworowych oraz przewlekłych o innej etiologii.",
+                "tytul": "Silny ból nowotworowy i przewlekły o innej etiologii"
+              }
+            }
+          ]
+        },
         {
           "id": "kodeina",
           "nazwa": "Kodeina",
@@ -975,7 +1195,198 @@
             "korekta": "tak",
             "opis": "Niewydolność nerek: wydłużyć odstępy między dawkami\nCiężka niewydolność nerek: nie zaleca się"
           },
-          "leki": []
+          "leki": [
+            {
+              "nazwa": "Poltram",
+              "producent": "polpharma",
+              "dawki": [
+                "50 mg",
+                "krople 100 mg/ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 10
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/11115/characteristic",
+                "tekst": "Bóle o średnim i dużym natężeniu.",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
+              "nazwa": "Poltram Retard",
+              "producent": "polpharma",
+              "dawki": [
+                "100 mg",
+                "150 mg",
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/11094/characteristic",
+                "tekst": "Bóle o średnim i dużym natężeniu.",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
+              "nazwa": "Tramadol Aurovitas",
+              "producent": "aurovitas",
+              "dawki": [
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/36182/characteristic",
+                "tekst": "Leczenie bólu o umiarkowanym lub dużym nasileniu.",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
+              "nazwa": "Tramadol Krka",
+              "producent": "krka",
+              "dawki": [
+                "50 mg",
+                "100 mg",
+                "150 mg",
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/38496/characteristic",
+                "tekst": "Leczenie bólu od umiarkowanego do silnego u dorosłych i młodzieży w wieku 12 lat i starszych.",
+                "tytul": "Ból umiarkowany do silnego – od 12. r. ż."
+              }
+            },
+            {
+              "nazwa": "Tramal",
+              "producent": "stada",
+              "dawki": [
+                "krople 100 mg/ml",
+                "50 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 10
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19516/characteristic",
+                "tekst": "Leczenie bólu o nasileniu umiarkowanym do dużego.",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
+              "nazwa": "Tramal Retard",
+              "producent": "stada",
+              "dawki": [
+                "50 mg",
+                "100 mg",
+                "150 mg",
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 12,
+                "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/8278/characteristic",
+                "tekst": "Leczenie bólu o nasileniu umiarkowanym do dużego.",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            }
+          ]
         }
       ]
     },
@@ -984,7 +1395,22 @@
       "nazwa": "Silne opioidy",
       "skrot": "Silne opioidy",
       "typ": "mono",
-      "wskazania": [],
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Wszystkie wskazania z ChPL",
+          "tekst": "We wszystkich zarejestrowanych wskazaniach",
+          "tagi": []
+        },
+        {
+          "nr": 2,
+          "etykieta": "Nowotwory złośliwe",
+          "tekst": "Nowotwory złośliwe",
+          "tagi": [
+            "Ból nowotworowy"
+          ]
+        }
+      ],
       "substancje": [
         {
           "id": "buprenorfina",
@@ -993,7 +1419,136 @@
             "korekta": "ostroznie",
             "opis": "Zaburzenia czynności nerek: zachować ostrożność"
           },
-          "leki": []
+          "leki": [
+            {
+              "nazwa": "Bunondol",
+              "producent": "polpharma",
+              "dawki": [
+                "tabl. podjęzyk. 0,2 mg",
+                "tabl. podjęzyk. 0,4 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 41,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/1195/characteristic",
+                "tekst": "Bóle różnego pochodzenia umiarkowane do silnych, wymagające zastosowania opioidowego leku przeciwbólowego.",
+                "tytul": "Ból umiarkowany do silnego (wymagający opioidu)"
+              }
+            },
+            {
+              "nazwa": "Melodyn",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "plaster 35 µg/h",
+                "plaster 52,5 µg/h",
+                "plaster 70 µg/h"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 56,
+                "max": 106
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23405/characteristic",
+                "tekst": "Ból o średnim i dużym nasileniu w przebiegu chorób nowotworowych i ból o dużym nasileniu w przebiegu innych chorób, nie ustępujący po podaniu nieopioidowych środków przeciwbólowych.\nProdukt leczniczy Melodyn nie jest odpowiedni do leczenia ostrego bólu.",
+                "tytul": "Ból średni/silny nowotworowy, silny ból nienowotworowy (nie ostry)"
+              }
+            },
+            {
+              "nazwa": "Melodyn Long",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "plaster 35 µg/h",
+                "plaster 52,5 µg/h",
+                "plaster 70 µg/h"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 61,
+                "max": 116
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/36491/characteristic",
+                "tekst": "Ból o średnim i dużym nasileniu w przebiegu chorób nowotworowych oraz ból o dużym nasileniu, który nie ustępuje po zastosowaniu nieopioidowych środków przeciwbólowych.\nProdukt leczniczy Melodyn Long nie jest odpowiedni do leczenia ostrego bólu.",
+                "tytul": "Ból średni/silny nowotworowy, silny ból nienowotworowy (nie ostry)"
+              }
+            },
+            {
+              "nazwa": "Transtec",
+              "producent": "grunenthal",
+              "dawki": [
+                "plaster 35 µg/h",
+                "plaster 52,5 µg/h",
+                "plaster 70 µg/h"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 62,
+                "max": 115
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/11099/characteristic",
+                "tekst": "Ból o średnim i dużym nasileniu w przebiegu chorób nowotworowych i ból o dużym nasileniu w przebiegu innych schorzeń, jeżeli nie ustępuje po zastosowaniu nieopioidowych środków przeciwbólowych.\nTranstec nie jest lekiem odpowiednim do leczenia ostrego bólu.",
+                "tytul": "Ból średni/silny nowotworowy, silny ból nienowotworowy (nie ostry)"
+              }
+            }
+          ]
         },
         {
           "id": "morfina",
@@ -1002,7 +1557,152 @@
             "korekta": "ostroznie",
             "opis": "Ciężkie zaburzenia czynności nerek: szczególna ostrożność (monitorowanie), w razie potrzeby zmniejszyć dawkę"
           },
-          "leki": []
+          "leki": [
+            {
+              "nazwa": "MST Continus",
+              "producent": "mundipharma",
+              "dawki": [
+                "10 mg",
+                "30 mg",
+                "60 mg",
+                "100 mg",
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 18,
+                "max": 271
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/9305/characteristic",
+                "tekst": "Do zwalczania średnio natężonych i silnych bólów nieustępujących po lekach przeciwbólowych o słabszym działaniu. Produkt leczniczy może być stosowany w zwalczaniu silnych bólów pooperacyjnych od drugiego dnia po operacji.",
+                "tytul": "Ból średni i silny, także pooperacyjny od 2. doby"
+              }
+            },
+            {
+              "nazwa": "Oramorph",
+              "producent": "molteni",
+              "dawki": [
+                "krople 20 mg/ml"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 18,
+                "max": 25
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/42873/characteristic",
+                "tekst": "Silny ból lub ból nieustępujący po lekach przeciwbólowych o słabszym działaniu, w szczególności ból nowotworowy.\nLek Oramorph wskazany jest u dorosłych, młodzieży i dzieci powyżej 1. roku życia.",
+                "tytul": "Silny ból, zwłaszcza nowotworowy – od 1. r. ż."
+              }
+            },
+            {
+              "nazwa": "Oramorph 2 mg/ml",
+              "producent": "molteni",
+              "dawki": [
+                "roztw. doustny 2 mg/ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 18,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/42874/characteristic",
+                "tekst": "Silny ból lub ból nieustępujący po lekach przeciwbólowych o słabszym działaniu, w szczególności ból nowotworowy.\nLek Oramorph wskazany jest u dorosłych, młodzieży i dzieci w wieku powyżej 1. roku życia.",
+                "tytul": "Silny ból, zwłaszcza nowotworowy – od 1. r. ż."
+              }
+            },
+            {
+              "nazwa": "Sevredol",
+              "producent": "mundipharma",
+              "dawki": [
+                "20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 71,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/10251/characteristic",
+                "tekst": "Wskazaniem do stosowania jest zwalczanie średnio natężonych i silnych bólów nieustępujących po lekach przeciwbólowych o słabszym działaniu.",
+                "tytul": "Ból średni i silny"
+              }
+            },
+            {
+              "nazwa": "Vendal retard",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "10 mg",
+                "30 mg",
+                "60 mg",
+                "100 mg",
+                "200 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 9,
+                "max": 111
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/7915/characteristic",
+                "tekst": "Łagodzenie silnego i bardzo silnego bólu, który jest oporny na słabiej działające środki przeciwbólowe.",
+                "tytul": "Silny i bardzo silny ból"
+              }
+            }
+          ]
         },
         {
           "id": "oksykodon",
@@ -1011,7 +1711,117 @@
             "korekta": "tak",
             "opis": "Zaburzenia czynności nerek: dawka początkowa zmniejszona o 50%, dalej dostosować do efektu"
           },
-          "leki": []
+          "leki": [
+            {
+              "nazwa": "OxyContin",
+              "producent": "mundipharma",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 313
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19281/characteristic",
+                "tekst": "Produkt leczniczy OxyContin jest wskazany do stosowania u dorosłych i młodzieży (w wieku od 12 lat i powyżej) w leczeniu bólu o dużym nasileniu, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból – od 12. r. ż."
+              }
+            },
+            {
+              "nazwa": "Oxydolor",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 22,
+                "max": 283
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/24005/characteristic",
+                "tekst": "Produkt leczniczy Oxydolor jest wskazany do stosowania u dorosłych i młodzieży (w wieku od 12 lat i powyżej) w leczeniu bólu o dużym nasileniu, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból – od 12. r. ż."
+              }
+            },
+            {
+              "nazwa": "Oxydolor Fast",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "5 mg",
+                "10 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 25,
+                "max": 45
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/38427/characteristic",
+                "tekst": "Produkt leczniczy Oxydolor Fast jest wskazany do stosowania u dorosłych i młodzieży (w wieku od 12 lat i powyżej) w leczeniu bólu o dużym nasileniu, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból – od 12. r. ż."
+              }
+            },
+            {
+              "nazwa": "Reltebon",
+              "producent": "actavis",
+              "dawki": [
+                "5 mg",
+                "10 mg",
+                "20 mg",
+                "40 mg",
+                "80 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "R",
+                  "wskazania": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 24,
+                "max": 317
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/32341/characteristic",
+                "tekst": "Produkt leczniczy Reltebon jest wskazany do stosowania u dorosłych i młodzieży (w wieku powyżej 12 lat i starszych) w leczeniu bólu o dużym nasileniu, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból – od 12. r. ż."
+              }
+            }
+          ]
         },
         {
           "id": "tapentadol",
@@ -1020,7 +1830,130 @@
             "korekta": "nie",
             "opis": "Łagodna lub umiarkowana niewydolność nerek: bez zmiany dawki\nCiężka niewydolność nerek: nie zaleca się"
           },
-          "leki": []
+          "leki": [
+            {
+              "nazwa": "Palexia",
+              "producent": "grunenthal",
+              "dawki": [
+                "roztw. doustny 20 mg/ml",
+                "50 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 80,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/24762/characteristic",
+                "tekst": "Produkt leczniczy Palexia jest wskazany do leczenia ostrego bólu o nasileniu umiarkowanym do dużego u osób dorosłych, który może być właściwie opanowany jedynie po zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Ostry ból umiarkowany do silnego – dorośli"
+              }
+            },
+            {
+              "nazwa": "Palexia retard",
+              "producent": "grunenthal",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg",
+                "150 mg",
+                "200 mg",
+                "250 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 43,
+                "max": 482
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/24747/characteristic",
+                "tekst": "Produkt leczniczy Palexia retard jest wskazany do leczenia:\n- bólu przewlekłego o dużym nasileniu u osób dorosłych, który może być właściwie opanowany jedynie po zastosowaniu opioidowych leków przeciwbólowych;\n- bólu przewlekłego o dużym nasileniu u dzieci w wieku powyżej 6 lat i młodzieży, który może być właściwie opanowany jedynie po zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból przewlekły – dorośli i dzieci od 6. r. ż."
+              }
+            },
+            {
+              "nazwa": "Tadomon",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "25 mg",
+                "50 mg",
+                "100 mg",
+                "150 mg",
+                "200 mg",
+                "250 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 43,
+                "max": 367
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/45037/characteristic",
+                "tekst": "Lek Tadomon jest wskazany w leczeniu:\n- silnego bólu przewlekłego u dorosłych, który może być skutecznie opanowany jedynie za pomocą opioidowych leków przeciwbólowych.\n- silnego bólu przewlekłego u dzieci w wieku powyżej 6 lat i młodzieży, który może być właściwie opanowany jedynie po zastosowaniu opioidowych leków przeciwbólowych.",
+                "tytul": "Silny ból przewlekły – dorośli i dzieci od 6. r. ż."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nlpz-paracetamol",
+      "nazwa": "NLPZ + paracetamol",
+      "skrot": "NLPZ + paracetamol",
+      "typ": "zlozone",
+      "wskazania": [],
+      "substancje": [
+        {
+          "id": "ibuprofen-paracetamol",
+          "nazwa": "Ibuprofen + Paracetamol",
+          "sklad": [
+            "ibuprofen",
+            "paracetamol"
+          ],
+          "nerki": {
+            "korekta": "ostroznie",
+            "opis": "Zaburzenia czynności nerek: możliwie najmniejsze skuteczne dawki, monitorować czynność nerek\nCiężka niewydolność nerek: przeciwwskazany"
+          },
+          "leki": [
+            {
+              "nazwa": "Kidofen Duo",
+              "producent": "aflofarm",
+              "dawki": [
+                "zaw. 20 + 25 mg/ml: 100 ml"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 44
+            },
+            {
+              "nazwa": "Metafen",
+              "producent": "polpharma",
+              "dawki": [
+                "200 + 325 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 13,
+                "max": 28
+              }
+            }
+          ]
         }
       ]
     },
@@ -1175,52 +2108,6 @@
       ]
     },
     {
-      "id": "nlpz-paracetamol",
-      "nazwa": "NLPZ + paracetamol",
-      "skrot": "NLPZ + paracetamol",
-      "typ": "zlozone",
-      "wskazania": [],
-      "substancje": [
-        {
-          "id": "ibuprofen-paracetamol",
-          "nazwa": "Ibuprofen + Paracetamol",
-          "sklad": [
-            "ibuprofen",
-            "paracetamol"
-          ],
-          "nerki": {
-            "korekta": "ostroznie",
-            "opis": "Zaburzenia czynności nerek: możliwie najmniejsze skuteczne dawki, monitorować czynność nerek\nCiężka niewydolność nerek: przeciwwskazany"
-          },
-          "leki": [
-            {
-              "nazwa": "Kidofen Duo",
-              "producent": "aflofarm",
-              "dawki": [
-                "zaw. 20 + 25 mg/ml: 100 ml"
-              ],
-              "refundacja": [],
-              "senior": false,
-              "cena": 44
-            },
-            {
-              "nazwa": "Metafen",
-              "producent": "polpharma",
-              "dawki": [
-                "200 + 325 mg"
-              ],
-              "refundacja": [],
-              "senior": false,
-              "cena": {
-                "min": 13,
-                "max": 28
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "opioid-paracetamol",
       "nazwa": "Opioid + paracetamol",
       "skrot": "Opioid + paracetamol",
@@ -1259,6 +2146,21 @@
           },
           "leki": [
             {
+              "nazwa": "Antidol 15",
+              "producent": "sandoz",
+              "dawki": [
+                "500 + 15 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": 25,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/19833/characteristic",
+                "tekst": "Ból o średnim i dużym nasileniu, różnego pochodzenia, np.: ból głowy, ból po ekstrakcji zęba, ból kostno-stawowy (także pourazowy), ból pourazowy tkanek miękkich, ból miesiączkowy.\nKodeinę można stosować u pacjentów w wieku od 12 lat w leczeniu ostrego bólu o umiarkowanym nasileniu, który nie ustępuje po leczeniu innymi lekami przeciwbólowymi, takimi jak paracetamol lub ibuprofen (stosowanymi w monoterapii).",
+                "tytul": "Ból średni i silny – od 12. r. ż."
+              }
+            },
+            {
               "nazwa": "Efferalgan Codeine",
               "producent": "upsa",
               "dawki": [
@@ -1267,6 +2169,25 @@
               "refundacja": [],
               "senior": false,
               "cena": 21
+            },
+            {
+              "nazwa": "Solpadeine",
+              "producent": "perrigo",
+              "dawki": [
+                "500 + 8 + 30 mg",
+                "tabl. musujące 500 + 8 + 30 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": {
+                "min": 24,
+                "max": 26
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/20477/characteristic",
+                "tekst": "Bóle głowy, migrena, bolesne miesiączkowanie, bóle zębów, nerwobóle, bóle reumatyczne, ból gardła, objawy grypy i przeziębienia, gorączka.\nZe względu na zawartość kodeiny produkt Solpadeine jest wskazany u młodzieży w wieku 12 lat i starszych w krótkotrwałym leczeniu ostrego bólu o umiarkowanym nasileniu, który nie ustąpi po leczeniu innymi lekami przeciwbólowymi, takimi jak paracetamol lub ibuprofen (stosowanymi w monoterapii). Patrz też punkt 4.2 i 4.3.",
+                "tytul": "Ból, migrena, gorączka, przeziębienie – od 12. r. ż."
+              }
             },
             {
               "nazwa": "Ultracod",
@@ -1357,6 +2278,62 @@
               }
             },
             {
+              "nazwa": "Padolten",
+              "producent": "teva",
+              "dawki": [
+                "37,5 + 325 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/23321/characteristic",
+                "tekst": "Tabletki Padolten są wskazane w objawowym leczeniu bólu o umiarkowanym i dużym nasileniu.\nStosowanie skojarzenia tramadolu/paracetamolu należy ograniczyć do pacjentów, u których leczenie umiarkowanego do silnego bólu wymaga zastosowania tramadolu w skojarzeniu z paracetamolem (patrz punkt 5.1).",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
+              "nazwa": "Palgotal",
+              "producent": "zentiva",
+              "dawki": [
+                "75 + 650 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 15,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/32734/characteristic",
+                "tekst": "Produkt leczniczy Palgotal jest wskazany do objawowego leczenia umiarkowanego do ciężkiego bólu u osób dorosłych i młodzieży w wieku powyżej 12 lat.\nStosowanie produktu leczniczego Palgotal powinno być ograniczone do pacjentów, u których umiarkowany do ciężkiego ból wymaga skojarzonego zastosowania tramadolu i paracetamolu (patrz punkt 5.1).",
+                "tytul": "Ból umiarkowany do ciężkiego – od 12. r. ż."
+              }
+            },
+            {
               "nazwa": "Poltram Combo",
               "producent": "polpharma",
               "dawki": [
@@ -1409,6 +2386,34 @@
               }
             },
             {
+              "nazwa": "Tramapar",
+              "producent": "polfarmex",
+              "dawki": [
+                "37,5 + 325 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "30%",
+                  "wskazania": [
+                    1
+                  ]
+                },
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    2
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": 8,
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/27483/characteristic",
+                "tekst": "Produkt leczniczy Tramapar jest wskazany w objawowym leczeniu bólu o umiarkowanym i dużym nasileniu.\nProdukt leczniczy Tramapar powinien być stosowany u pacjentów, u których leczenie umiarkowanego lub silnego bólu wymaga zastosowania tramadolu w skojarzeniu z paracetamolem (patrz punkt 5.1).",
+                "tytul": "Ból umiarkowany do silnego"
+              }
+            },
+            {
               "nazwa": "Zaldiar",
               "producent": "stada",
               "dawki": [
@@ -1445,6 +2450,133 @@
               "cena": {
                 "min": 58,
                 "max": 62
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opioid-antagonista",
+      "nazwa": "Opioid + antagonista opioidowy",
+      "skrot": "Opioid + antagonista",
+      "typ": "zlozone",
+      "wskazania": [
+        {
+          "nr": 1,
+          "etykieta": "Ból z zaparciami poopioidowymi",
+          "tekst": "Ból w przebiegu chorób nowotworowych i nienowotworowych – u pacjentów, u których występują zaparcia poopioidowe",
+          "tagi": [
+            "Ból nowotworowy"
+          ]
+        }
+      ],
+      "substancje": [
+        {
+          "id": "oksykodon-nalokson",
+          "nazwa": "Oksykodon + Nalokson",
+          "sklad": [
+            "oksykodon",
+            "nalokson"
+          ],
+          "nerki": {
+            "korekta": null
+          },
+          "leki": [
+            {
+              "nazwa": "Oxyduo",
+              "producent": "teva",
+              "dawki": [
+                "5 + 2,5 mg",
+                "10 + 5 mg",
+                "20 + 10 mg",
+                "40 + 20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 47,
+                "max": 334
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/33010/characteristic",
+                "tekst": "Silny ból, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.\nLeczenie objawowe drugiego rzutu u pacjentów z idiopatycznym zespołem niespokojnych nóg o nasileniu ciężkim do bardzo ciężkiego po nieskutecznej terapii dopaminergicznej.\nObecność antagonisty receptora opioidowego - naloksonu - przeciwdziała występowaniu zaparć wywołanych przez opioidy, hamując oddziaływanie oksykodonu na receptory opioidowe zlokalizowane w ścianie jelita.\nProdukt leczniczy Oxyduo jest wskazany do stosowania u dorosłych.",
+                "tytul": "Silny ból; zespół niespokojnych nóg (II rzut)"
+              }
+            },
+            {
+              "nazwa": "Oxylaxon",
+              "producent": "g-l-pharma",
+              "dawki": [
+                "5 + 2,5 mg",
+                "10 + 5 mg",
+                "20 + 10 mg",
+                "40 + 20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 25,
+                "max": 155
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/36439/characteristic",
+                "tekst": "Silny ból, który może być leczony jedynie z zastosowaniem opioidowych leków przeciwbólowych.\nObecność naloksonu – antagonisty receptora opioidowego – przeciwdziała występowaniu zaparć wywołanych przez opioidy poprzez hamowanie działania oksykodonu na receptory opioidowe zlokalizowane w ścianie jelita.\nOxylaxon jest wskazany do stosowania u dorosłych.",
+                "tytul": "Silny ból (opioid + nalokson)"
+              }
+            },
+            {
+              "nazwa": "Oxynador",
+              "producent": "krka",
+              "dawki": [
+                "10 + 5 mg",
+                "20 + 10 mg",
+                "40 + 20 mg"
+              ],
+              "refundacja": [],
+              "senior": false,
+              "cena": null
+            },
+            {
+              "nazwa": "Targin",
+              "producent": "mundipharma",
+              "dawki": [
+                "5 + 2,5 mg",
+                "10 + 5 mg",
+                "20 + 10 mg",
+                "40 + 20 mg"
+              ],
+              "refundacja": [
+                {
+                  "poziom": "B",
+                  "wskazania": [
+                    1
+                  ]
+                }
+              ],
+              "senior": "auto",
+              "cena": {
+                "min": 47,
+                "max": 610
+              },
+              "chpl": {
+                "url": "https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/21841/characteristic",
+                "tekst": "Silny ból, który może być właściwie leczony jedynie przy zastosowaniu opioidowych leków przeciwbólowych.\nLeczenie objawowe drugiego rzutu pacjentów z idiopatycznym zespołem niespokojnych nóg o nasileniu od ciężkiego do bardzo ciężkiego po wykazaniu nieskuteczności leczenia dopaminergicznego.\nObecność antagonisty receptora opioidowego - naloksonu - przeciwdziała występowaniu zaparć wywołanych przez opioidy poprzez hamowanie odziaływania oksykodonu na receptory opioidowe zlokalizowane w ścianie jelita.\nTargin jest wskazany do stosowania u dorosłych.",
+                "tytul": "Silny ból; zespół niespokojnych nóg (II rzut)"
               }
             }
           ]

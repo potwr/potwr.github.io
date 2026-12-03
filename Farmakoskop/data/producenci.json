@@ -1,10 +1,5 @@
 [
   {
-    "id": "pharma",
-    "nazwa": "+pharma",
-    "kraj": "AT"
-  },
-  {
     "id": "actavis",
     "nazwa": "Actavis",
     "kraj": "IL"
@@ -125,6 +120,11 @@
     "kraj": "US"
   },
   {
+    "id": "ennogen-healthcare",
+    "nazwa": "Ennogen Healthcare",
+    "kraj": "GB"
+  },
+  {
     "id": "eumedica",
     "nazwa": "Eumedica",
     "kraj": "BE"
@@ -153,6 +153,11 @@
     "id": "gedeon-richter",
     "nazwa": "Gedeon Richter",
     "kraj": "HU"
+  },
+  {
+    "id": "grunenthal",
+    "nazwa": "Grünenthal",
+    "kraj": "DE"
   },
   {
     "id": "gsk",
@@ -185,6 +190,11 @@
     "kraj": "SI"
   },
   {
+    "id": "laboratori-guidotti",
+    "nazwa": "Laboratori Guidotti",
+    "kraj": "IT"
+  },
+  {
     "id": "lek-am",
     "nazwa": "LEK-AM",
     "kraj": "PL"
@@ -213,6 +223,11 @@
     "id": "merck",
     "nazwa": "Merck",
     "kraj": "US"
+  },
+  {
+    "id": "molteni",
+    "nazwa": "Molteni",
+    "kraj": "IT"
   },
   {
     "id": "msn-labs",
@@ -250,6 +265,11 @@
     "kraj": "FI"
   },
   {
+    "id": "perrigo",
+    "nazwa": "Perrigo",
+    "kraj": "US"
+  },
+  {
     "id": "pfizer",
     "nazwa": "Pfizer",
     "kraj": "US"
@@ -258,6 +278,11 @@
     "id": "pharm-supply",
     "nazwa": "Pharm Supply",
     "kraj": "PL"
+  },
+  {
+    "id": "pharma",
+    "nazwa": "+pharma",
+    "kraj": "AT"
   },
   {
     "id": "pharmaswiss",
@@ -403,5 +428,40 @@
     "id": "ziaja",
     "nazwa": "Ziaja",
     "kraj": "PL"
+  },
+  {
+    "id": "espefa",
+    "nazwa": "Espefa",
+    "kraj": "PL"
+  },
+  {
+    "id": "sun-farm",
+    "nazwa": "Sun-Farm",
+    "kraj": "PL"
+  },
+  {
+    "id": "upjohn",
+    "nazwa": "Upjohn",
+    "kraj": "US"
+  },
+  {
+    "id": "chiesi",
+    "nazwa": "Chiesi",
+    "kraj": "IT"
+  },
+  {
+    "id": "noucor",
+    "nazwa": "Noucor",
+    "kraj": "ES"
+  },
+  {
+    "id": "ucb-pharma",
+    "nazwa": "UCB Pharma",
+    "kraj": "BE"
+  },
+  {
+    "id": "vedim",
+    "nazwa": "Vedim",
+    "kraj": "BE"
   }
 ]

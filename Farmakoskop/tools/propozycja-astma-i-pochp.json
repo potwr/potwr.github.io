@@ -1,0 +1,1548 @@
+{
+ "nowi_producenci": [
+  {
+   "id": "chiesi",
+   "nazwa": "Chiesi",
+   "kraj": "IT"
+  }
+ ],
+ "nowe_substancje": [
+  {
+   "grupa": "laba-lama",
+   "id": "indakaterol-glikopironium",
+   "nazwa": "Indakaterol + glikopironium"
+  },
+  {
+   "grupa": "wgks-laba-lama",
+   "id": "budezonid-formoterol-glikopironium",
+   "nazwa": "Budezonid + formoterol + glikopironium"
+  },
+  {
+   "grupa": "wgks-laba-lama",
+   "id": "flutykazon-umeklidynium-wilanterol",
+   "nazwa": "Flutykazon + umeklidynium + wilanterol"
+  }
+ ],
+ "wskazania_grup": [
+  {
+   "cel": "astma-i-pochp/wgks",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma, POChP, eozynofilowe zapalenie oskrzeli",
+     "tekst": "Astma, przewlekła obturacyjna choroba płuc, eozynofilowe zapalenie oskrzeli",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Wszystkie z ChPL",
+     "tekst": "We wszystkich zarejestrowanych wskazaniach",
+     "tagi": [
+      "Astma"
+     ]
+    },
+    {
+     "nr": 3,
+     "etykieta": "Wirusowe zapalenie krtani u dzieci (poza ChPL)",
+     "tekst": "Wirusowe zapalenie krtani u dzieci do 18 roku życia",
+     "tagi": [],
+     "pozaChPL": true
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/saba",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Wszystkie z ChPL",
+     "tekst": "We wszystkich zarejestrowanych wskazaniach",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Bradykardia u dzieci (poza ChPL)",
+     "tekst": "Bradykardia u dzieci do 18 roku życia",
+     "tagi": [],
+     "pozaChPL": true
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/laba",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma, POChP, eozynofilowe zapalenie oskrzeli",
+     "tekst": "Astma, przewlekła obturacyjna choroba płuc, eozynofilowe zapalenie oskrzeli",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/sama",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma, POChP, eozynofilowe zapalenie oskrzeli",
+     "tekst": "Astma, przewlekła obturacyjna choroba płuc, eozynofilowe zapalenie oskrzeli",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Mukowiscydoza",
+     "tekst": "Mukowiscydoza",
+     "tagi": []
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/lama",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Wszystkie z ChPL",
+     "tekst": "We wszystkich zarejestrowanych wskazaniach",
+     "tagi": [
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Ciężka POChP (FEV1 < 50%)",
+     "tekst": "Ciężka postać POChP z udokumentowanym badaniem spirometrycznym z wartością wskaźnika FEV1<50% oraz ujemną próbą rozkurczową",
+     "tagi": [
+      "POChP"
+     ]
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/wgks-laba",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma, POChP, eozynofilowe zapalenie oskrzeli",
+     "tekst": "Astma, przewlekła obturacyjna choroba płuc, eozynofilowe zapalenie oskrzeli",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "POChP",
+     "tekst": "Przewlekła obturacyjna choroba płuc",
+     "tagi": [
+      "POChP"
+     ]
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/laba-lama",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "POChP – leczenie podtrzymujące",
+     "tekst": "Przewlekła obturacyjna choroba płuc – leczenie podtrzymujące u pacjentów powyżej 18 roku życia",
+     "tagi": [
+      "POChP"
+     ]
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/sama-saba",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma, POChP, eozynofilowe zapalenie oskrzeli",
+     "tekst": "Astma, przewlekła obturacyjna choroba płuc, eozynofilowe zapalenie oskrzeli",
+     "tagi": [
+      "Astma",
+      "POChP"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Mukowiscydoza",
+     "tekst": "Mukowiscydoza",
+     "tagi": []
+    }
+   ]
+  },
+  {
+   "cel": "astma-i-pochp/wgks-laba-lama",
+   "wskazania": [
+    {
+     "nr": 1,
+     "etykieta": "Astma – po LABA + ICS w średnich dawkach",
+     "tekst": "Leczenie podtrzymujące astmy u dorosłych pacjentów z niewystarczającą kontrolą objawów choroby po zastosowaniu produktu złożonego z długo działającego agonisty receptorów beta-2 i średnich dawek kortykosteroidu wziewnego, u których wystąpiło jedno lub więcej zaostrzeń astmy w ciągu poprzedniego roku",
+     "tagi": [
+      "Astma"
+     ]
+    },
+    {
+     "nr": 2,
+     "etykieta": "Astma – po LABA + ICS w dużych dawkach",
+     "tekst": "Leczenie podtrzymujące astmy u pacjentów dorosłych z niewystarczającą kontrolą objawów astmy po zastosowaniu produktu złożonego z długo działającego agonisty receptorów beta-2 i dużych dawek kortykosteroidu wziewnego, u których wystąpiło jedno lub więcej zaostrzeń astmy w ciągu poprzedniego roku",
+     "tagi": [
+      "Astma"
+     ]
+    },
+    {
+     "nr": 3,
+     "etykieta": "POChP umiarkowana/ciężka – brak kontroli",
+     "tekst": "Leczenie podtrzymujące u pacjentów dorosłych z umiarkowaną lub ciężką przewlekłą obturacyjną chorobą płuc (POChP), u których nie uzyskuje się odpowiedniego efektu leczenia podczas jednoczesnego stosowania kortykosteroidu wziewnego i długo działającego agonisty receptorów beta 2 lub jednoczesnego stosowania długo działającego agonisty receptorów beta 2 i długo działającego antagonisty receptorów muskarynowych",
+     "tagi": [
+      "POChP"
+     ]
+    }
+   ]
+  }
+ ],
+ "leki": [
+  {
+   "cel": "astma-i-pochp/beklometazon-formoterol",
+   "lek": {
+    "nazwa": "Aerox",
+    "producent": "adamed",
+    "dawki": [
+     "aerozol 100 + 6 µg/dawkę",
+     "aerozol 200 + 6 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/beklometazon-formoterol",
+   "lek": {
+    "nazwa": "Formodual",
+    "producent": "chiesi",
+    "dawki": [
+     "aerozol 100 + 6 µg/dawkę",
+     "aerozol 200 + 6 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/beklometazon-formoterol",
+   "lek": {
+    "nazwa": "Fostex",
+    "producent": "chiesi",
+    "dawki": [
+     "aerozol 100 + 6 µg/dawkę",
+     "aerozol 200 + 6 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/beklometazon-formoterol",
+   "lek": {
+    "nazwa": "Fostex Nexthaler",
+    "producent": "chiesi",
+    "dawki": [
+     "proszek 100 + 6 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/beklometazon-formoterol-glikopironium",
+   "lek": {
+    "nazwa": "Trimbow",
+    "producent": "chiesi",
+    "dawki": [
+     "aerozol 87 + 5 + 9 µg/dawkę",
+     "aerozol 172 + 5 + 9 µg/dawkę",
+     "proszek 88 + 5 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Benodil",
+    "producent": "polpharma",
+    "dawki": [
+     "zaw. do nebul. 0,125 mg/ml",
+     "zaw. do nebul. 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Benodil 0,5 mg/ml",
+    "producent": "polpharma",
+    "dawki": [
+     "zaw. do nebul. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Budesonide Easyhaler",
+    "producent": "orion",
+    "dawki": [
+     "proszek 100 µg/dawkę",
+     "proszek 200 µg/dawkę",
+     "proszek 400 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Budezonid LEK-AM",
+    "producent": "lek-am",
+    "dawki": [
+     "proszek 200 µg/dawkę",
+     "proszek 400 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Nebbud",
+    "producent": "teva",
+    "dawki": [
+     "zaw. do nebul. 0,125 mg/ml",
+     "zaw. do nebul. 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Nebbud 0,5 mg/ml",
+    "producent": "teva",
+    "dawki": [
+     "zaw. do nebul. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Nebulin",
+    "producent": "polfarmex",
+    "dawki": [
+     "zaw. do nebul. 0,5 mg/2 ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Nebulin 1 mg/2 ml",
+    "producent": "polfarmex",
+    "dawki": [
+     "zaw. do nebul. 1 mg/2 ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Pulmicort",
+    "producent": "astrazeneca",
+    "dawki": [
+     "zaw. do nebul. 0,125 mg/ml",
+     "zaw. do nebul. 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Pulmicort 0,5 mg/ml",
+    "producent": "astrazeneca",
+    "dawki": [
+     "zaw. do nebul. 0,5 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid",
+   "lek": {
+    "nazwa": "Pulmicort Turbuhaler",
+    "producent": "astrazeneca",
+    "dawki": [
+     "proszek 100 µg/dawkę",
+     "proszek 200 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "30%",
+      "wskazania": [
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "Airbufo Forspiro",
+    "producent": "sandoz",
+    "dawki": [
+     "proszek 160 + 4,5 µg/dawkę",
+     "proszek 320 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "Bufomix Easyhaler",
+    "producent": "orion",
+    "dawki": [
+     "proszek 80 + 4,5 µg/dawkę",
+     "proszek 160 + 4,5 µg/dawkę",
+     "proszek 320 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "DuoResp Spiromax",
+    "producent": "teva",
+    "dawki": [
+     "proszek 160 + 4,5 µg/dawkę",
+     "proszek 320 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "Oxodil Combo",
+    "producent": "polpharma",
+    "dawki": [
+     "proszek 160 + 4,5 µg/dawkę",
+     "proszek 320 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "Symbicort",
+    "producent": "astrazeneca",
+    "dawki": [
+     "aerozol 160 + 4,5 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol",
+   "lek": {
+    "nazwa": "Symbicort Turbuhaler",
+    "producent": "astrazeneca",
+    "dawki": [
+     "proszek 80 + 4,5 µg/dawkę",
+     "proszek 160 + 4,5 µg/dawkę",
+     "proszek 320 + 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/budezonid-formoterol-glikopironium (NOWA)",
+   "lek": {
+    "nazwa": "Trixeo Aerosphere",
+    "producent": "astrazeneca",
+    "dawki": [
+     "aerozol 5 + 7,2 + 160 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/fenoterol",
+   "lek": {
+    "nazwa": "Berotec",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "aerozol 100 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon",
+   "lek": {
+    "nazwa": "Flixotide",
+    "producent": "gsk",
+    "dawki": [
+     "aerozol 50 µg/dawkę",
+     "aerozol 125 µg/dawkę",
+     "aerozol 250 µg/dawkę",
+     "proszek 50 µg/dawkę",
+     "proszek 100 µg/dawkę",
+     "proszek 250 µg/dawkę",
+     "proszek 500 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon",
+   "lek": {
+    "nazwa": "Flutixon",
+    "producent": "adamed",
+    "dawki": [
+     "proszek 125 µg",
+     "proszek 250 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Asaris",
+    "producent": "polfarmex",
+    "dawki": [
+     "proszek 100 + 50 µg/dawkę",
+     "proszek 250 + 50 µg/dawkę",
+     "proszek 500 + 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Asaris pMDI",
+    "producent": "polfarmex",
+    "dawki": [
+     "aerozol 50 + 25 µg/dawkę",
+     "aerozol 125 + 25 µg/dawkę",
+     "aerozol 250 + 25 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Aurodisc",
+    "producent": "aurovitas",
+    "dawki": [
+     "proszek 100 + 50 µg/dawkę",
+     "proszek 250 + 50 µg/dawkę",
+     "proszek 500 + 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Aurospira",
+    "producent": "aurovitas",
+    "dawki": [
+     "aerozol 50 + 25 µg/dawkę",
+     "aerozol 125 + 25 µg/dawkę",
+     "aerozol 250 + 25 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Comboterol",
+    "producent": "lek-am",
+    "dawki": [
+     "aerozol 25 + 125 µg/dawkę",
+     "aerozol 25 + 250 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Duexon",
+    "producent": "adamed",
+    "dawki": [
+     "aerozol 25 + 50 µg/dawkę",
+     "aerozol 25 + 125 µg/dawkę",
+     "aerozol 25 + 250 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Duexon Pro",
+    "producent": "adamed",
+    "dawki": [
+     "proszek 50 + 100 µg/dawkę",
+     "proszek 50 + 250 µg/dawkę",
+     "proszek 50 + 500 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Fluticomb",
+    "producent": "polpharma",
+    "dawki": [
+     "aerozol 25 + 50 µg/dawkę",
+     "aerozol 25 + 125 µg/dawkę",
+     "aerozol 25 + 250 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Salmex",
+    "producent": "celon",
+    "dawki": [
+     "proszek 100 + 50 µg/dawkę",
+     "proszek 250 + 50 µg/dawkę",
+     "proszek 500 + 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-salmeterol",
+   "lek": {
+    "nazwa": "Seretide",
+    "producent": "gsk",
+    "dawki": [
+     "aerozol 50 + 25 µg/dawkę",
+     "aerozol 125 + 25 µg/dawkę",
+     "aerozol 250 + 25 µg/dawkę",
+     "proszek 100 + 50 µg/dawkę",
+     "proszek 250 + 50 µg/dawkę",
+     "proszek 500 + 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/flutykazon-umeklidynium-wilanterol (NOWA)",
+   "lek": {
+    "nazwa": "Trelegy Ellipta",
+    "producent": "gsk",
+    "dawki": [
+     "proszek 92 + 55 + 22 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       3
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/formoterol",
+   "lek": {
+    "nazwa": "Foradil",
+    "producent": "sandoz",
+    "dawki": [
+     "proszek 12 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/formoterol",
+   "lek": {
+    "nazwa": "Forastmin",
+    "producent": "bausch",
+    "dawki": [
+     "proszek 12 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/formoterol",
+   "lek": {
+    "nazwa": "Formoterol Easyhaler",
+    "producent": "orion",
+    "dawki": [
+     "proszek 12 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/formoterol",
+   "lek": {
+    "nazwa": "Oxis",
+    "producent": "astrazeneca",
+    "dawki": [
+     "proszek 4,5 µg/dawkę",
+     "proszek 9 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/formoterol",
+   "lek": {
+    "nazwa": "Oxodil PPH",
+    "producent": "polpharma",
+    "dawki": [
+     "proszek 12 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/indakaterol-glikopironium (NOWA)",
+   "lek": {
+    "nazwa": "Amidil Combo AmiHaler",
+    "producent": "polpharma",
+    "dawki": [
+     "proszek 85 + 43 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/indakaterol-glikopironium (NOWA)",
+   "lek": {
+    "nazwa": "Ultibro Breezhaler",
+    "producent": "novartis",
+    "dawki": [
+     "proszek 85 + 43 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium",
+   "lek": {
+    "nazwa": "Atrodil",
+    "producent": "polpharma",
+    "dawki": [
+     "aerozol 20 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium",
+   "lek": {
+    "nazwa": "Atrovent",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "aerozol 20 µg/dawkę",
+     "roztw. do nebul. 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium-fenoterol",
+   "lek": {
+    "nazwa": "Atrodil Combo",
+    "producent": "polpharma",
+    "dawki": [
+     "roztw. do nebul. 0,5 + 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium-fenoterol",
+   "lek": {
+    "nazwa": "Berodual",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "aerozol 50 + 21 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium-fenoterol",
+   "lek": {
+    "nazwa": "Berodual do nebulizacji",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "roztw. do nebul. 0,5 + 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/ipratropium-fenoterol",
+   "lek": {
+    "nazwa": "Bromiduo",
+    "producent": "adamed",
+    "dawki": [
+     "roztw. do nebul. 0,5 + 0,25 mg/ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salbutamol",
+   "lek": {
+    "nazwa": "Aspulmo",
+    "producent": "exeltis",
+    "dawki": [
+     "aerozol 100 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salbutamol",
+   "lek": {
+    "nazwa": "Buventol Easyhaler",
+    "producent": "orion",
+    "dawki": [
+     "proszek 100 µg/dawkę",
+     "proszek 200 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salbutamol",
+   "lek": {
+    "nazwa": "Salbutamol Hasco",
+    "producent": "hasco",
+    "dawki": [
+     "syrop 2 mg/5 ml"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1,
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salbutamol",
+   "lek": {
+    "nazwa": "Salbutamol WZF",
+    "producent": "polpharma",
+    "dawki": [
+     "2 mg",
+     "4 mg"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salbutamol",
+   "lek": {
+    "nazwa": "Ventolin",
+    "producent": "gsk",
+    "dawki": [
+     "aerozol 100 µg/dawkę",
+     "proszek 200 µg/dawkę",
+     "roztw. do nebul. 1 mg/ml",
+     "roztw. do nebul. 2 mg/ml"
+    ],
+    "refundacja": [],
+    "senior": false,
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salmeterol",
+   "lek": {
+    "nazwa": "Asmetic",
+    "producent": "polfarmex",
+    "dawki": [
+     "proszek 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salmeterol",
+   "lek": {
+    "nazwa": "Pulmoterol",
+    "producent": "lek-am",
+    "dawki": [
+     "proszek 50 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/salmeterol",
+   "lek": {
+    "nazwa": "Serevent",
+    "producent": "gsk",
+    "dawki": [
+     "aerozol 25 µg/dawkę",
+     "proszek 50 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "R",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/tiotropium",
+   "lek": {
+    "nazwa": "Braltus",
+    "producent": "teva",
+    "dawki": [
+     "proszek 10 µg"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "R",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/tiotropium",
+   "lek": {
+    "nazwa": "Spiriva",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "proszek 18 µg/dawkę"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     },
+     {
+      "poziom": "R",
+      "wskazania": [
+       2
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  },
+  {
+   "cel": "astma-i-pochp/tiotropium",
+   "lek": {
+    "nazwa": "Spiriva Respimat",
+    "producent": "boehringer-ingelheim",
+    "dawki": [
+     "roztw. do inh. 2,5 µg/rozpylenie"
+    ],
+    "refundacja": [
+     {
+      "poziom": "30%",
+      "wskazania": [
+       1
+      ]
+     }
+    ],
+    "senior": "auto",
+    "cena": null
+   }
+  }
+ ]
+}

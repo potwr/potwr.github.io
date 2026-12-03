@@ -9,8 +9,6 @@ var ICONS = {
   home: '<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
   refund: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 13.5 2 2 4-4"/>',
   combo: '<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
-  star: '<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
-  starOn: '<path fill="currentColor" d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   factory: '<path d="M3 21h18"/><path d="M4.5 21V10l5 3v-3l5 3V5h5v16"/>',
   sliders: '<path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-4.9"/>',
@@ -21,6 +19,8 @@ var ICONS = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   icd: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+  feedback: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6.5A1.5 1.5 0 0 1 5 5z"/><path d="M12 8.5v3"/><path d="M12 13.4v.1"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
   doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M13.5 3.5V8h4.5"/><path d="M9.5 12.5h5M9.5 16h5"/>'
 };
 function icn(name) {
@@ -49,19 +49,21 @@ R.chplNote = function (w) {
 };
 R.wskTip = function (g, w) {
   if (!w) return '<b>Brak opisu wskazania w tej grupie</b>';
-  return '<h4>(' + w.nr + ') ' + esc(w.etykieta) + '</h4>' +
+  return '<h4 class="wsk-head">' + R.wskNo(w.nr) + '<span>' + esc(w.etykieta) + '</span></h4>' +
     R.md(w.tekst) +
     ((w.tagi || []).length ? '<div class="tagchips">' + w.tagi.map(function (t) { return '<span class="tagchip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
     '<div class="muted small" style="margin-top:6px">Kliknij, aby otworzyć szczegóły i checklistę kryteriów.</div>' +
     R.chplNote(w);
 };
+/* numer wskazania jako odznaka (jak w panelu wskazań po prawej) */
+R.wskNo = function (n) { return '<span class="wsk-no">' + esc(String(n)) + '</span>'; };
 R.levelBadge = function (lv, extraTip) {
   return '<span class="badge rf ' + (LEVEL_CLASS[lv] || 'rf-100') + '"' + tipAttr('<b>' + esc(LEVEL_NAME[lv] || lv) + '</b>' + (extraTip || '')) + '>' + esc(lv) + '</span>';
 };
 R.wskChip = function (kat, g, nr, on) {
   var w = DB.wskOf(g, nr);
   return '<span class="wsk' + (on ? ' on' : '') + '" data-kat="' + kat.id + '" data-g="' + g.id + '" data-nr="' + nr + '"' + tipAttr(R.wskTip(g, w)) + '>' +
-    '<span class="nr">' + nr + '</span>' + esc(w ? w.etykieta : '?') + '</span>';
+    R.wskNo(nr) + esc(w ? w.etykieta : '?') + '</span>';
 };
 /* kapsuła poziomu: poziom + numery wskazań w jednej odznace; etykiety w dymku, klik numeru otwiera wskazanie */
 R.refunds = function (e, hlNr) {
@@ -69,7 +71,7 @@ R.refunds = function (e, hlNr) {
   if (!DB.isRefunded(l)) return R.levelBadge('100%', NOREF_TIP);
   return (l.refundacja || []).map(function (r) {
     var nrs = r.wskazania || [];
-    var list = nrs.map(function (n) { var w = DB.wskOf(e.g, n); return '<div>(' + n + ') ' + esc(w ? w.etykieta : '?') + '</div>'; }).join('');
+    var list = nrs.map(function (n) { var w = DB.wskOf(e.g, n); return '<div class="wsk-line">' + R.wskNo(n) + '<span>' + esc(w ? w.etykieta : '?') + '</span></div>'; }).join('');
     return '<span class="rf-cap ' + (LEVEL_CLASS[r.poziom] || 'rf-100') + '">' +
       '<span class="rf rf-lv"' + tipAttr('<b>' + esc(LEVEL_NAME[r.poziom] || r.poziom) + '</b>' + list) + '>' + esc(r.poziom) + '</span>' +
       nrs.map(function (n) {
@@ -82,8 +84,8 @@ R.seniorTip = function (e) {
   var si = DB.seniorInfo(e.l), g = e.g;
   function li(n, yes) {
     var w = DB.wskOf(g, n), lv = DB.levelFor(e.l, n);
-    return '<li class="' + (yes ? 'yes' : 'no') + '">' + (yes ? '✓ ' : '✗ ') + '(' + n + ') ' + esc(w ? w.etykieta : '?') +
-      (yes ? '' : ' <span class="muted">– płatne wg poziomu ' + esc(lv) + '</span>') + '</li>';
+    return '<li class="wsk-line ' + (yes ? 'yes' : 'no') + '"><span class="mark">' + (yes ? '✓' : '✗') + '</span>' + R.wskNo(n) + '<span>' + esc(w ? w.etykieta : '?') +
+      (yes ? '' : ' <span class="muted">– płatne wg poziomu ' + esc(lv) + '</span>') + '</span></li>';
   }
   var h = '<h4>' + (si.typ === 'full' ? 'S – bezpłatnie dla seniorów 65+' : 'S – bezpłatne dla 65+ tylko w części wskazań') + '</h4>';
   if (si.typ === 'full') h += '<div>We wszystkich wskazaniach refundacyjnych:</div><ul>' + si.tak.map(function (n) { return li(n, true); }).join('') + '</ul>';
@@ -138,20 +140,20 @@ R.searchBadges = function (it) {
   } else if (it.subst) h += R.kidney(it.subst);
   return h ? '<span class="sr-badges">' + h + '</span>' : '';
 };
-R.tierBadge = function (tier) {
-  if (tier.unikany) return '<span class="badge tier-badge tx">unikany</span>';
-  return '<span class="badge tier-badge t' + Math.min(tier.poziom, 5) + '">' + tier.poziom + '</span>';
+R.ueTag = function (code) {
+  return code && code !== 'PL' && DB.country(code).ue ? '<span class="ue-tag">UE</span>' : '';
 };
+/** klasa ' pl' (tło) dla polskiego producenta, o ile włączono wyróżnianie w filtrach */
+R.plCls = function (l) { return App.filters.hlPL && DB.isPolish(l.producent) ? ' pl' : ''; };
 R.prod = function (pid, compact) {
   var p = DB.prodById[pid];
   if (!p) return '<div class="prod"><span class="muted">' + esc(pid || '—') + '</span><span class="ctry">nieznany producent</span></div>';
-  var c = DB.country(p.kraj), t = DB.tierOfCountry(p.kraj);
-  var avoidTip = t.unikany ? tipAttr('<b>Producent z kraju oznaczonego jako unikany</b><br>Lek pokazany na końcu listy. Zmienisz to w Ustawieniach.') : '';
-  var name = '<span class="pname' + (t.unikany ? ' avoid-name' : '') + '"' + avoidTip + '>' + esc(p.nazwa) + '</span>';
+  var c = DB.country(p.kraj);
+  var name = '<span class="pname">' + esc(p.nazwa) + '</span>';
   var ctry = DB.flag(p.kraj) + esc(c.nazwa);
-  if (compact) return '<span class="ctry-c">' + ctry + '</span> <span class="muted">·</span> ' + name;
+  if (compact) return '<span class="ctry-c">' + ctry + R.ueTag(p.kraj) + '</span> <span class="muted">·</span> ' + name;
   // kraj na pierwszym planie, producent pod spodem
-  return '<div class="prod"><span class="ctry">' + ctry + (c.ue && p.kraj !== 'PL' ? '<span class="ue-tag">UE</span>' : '') + '</span>' +
+  return '<div class="prod"><span class="ctry">' + ctry + R.ueTag(p.kraj) + '</span>' +
     '<a href="#/producent/' + p.id + '" class="plink">' + name + '</a></div>';
 };
 R.doses = function (l) {
@@ -160,10 +162,8 @@ R.doses = function (l) {
   }).join('') + '</div>';
 };
 R.tierLegend = function () {
-  var tiers = DB.ustawienia.poziomy || [];
-  return '<div class="legend"><span><span class="sw sw-pl"></span>polski producent</span>' +
-    '<span><b class="avoid-name">Producent</b> – kraj unikany (' + (DB.ustawienia.unikane || []).map(function (c) { return esc(DB.country(c).nazwa); }).join(', ') + ')</span>' +
-    '<span>Kolejność na liście: ' + tiers.map(function (t) { return esc(t.nazwa); }).join(' → ') + ' → unikane</span></div>';
+  return '<div class="legend"><span><span class="sw sw-pl"></span>polski producent (wyróżnienie włączysz w filtrach)</span>' +
+    '<span><span class="ue-tag">UE</span> producent z kraju Unii Europejskiej</span></div>';
 };
 
 /* pełna legenda oznaczeń – strona startowa i okno „Oznaczenia” */
@@ -191,6 +191,19 @@ R.legend = function () {
 R.legendModal = function () {
   return '<h2>Oznaczenia</h2>' + R.legend() +
     '<div class="modal-actions"><button class="btn btn-primary" data-act="close-modal">Zamknij</button></div>';
+};
+
+/* Formularze Tally osadzone w oknie (Zgłoś uwagę, Kontakt); ramka powstaje dopiero po kliknięciu – nic z zewnątrz nie ładuje się wcześniej */
+R.TALLY = {
+  feedback: { id: 'rDA275', title: 'Zgłoś uwagę', frame: 'Formularz: zgłoś uwagę do Farmakoskopu' },
+  contact:  { id: 'dbxQLD', title: 'Napisz do autora', frame: 'Formularz kontaktowy do autora Farmakoskopu' }
+};
+R.tallyUrl = function (key) { return 'https://tally.so/r/' + R.TALLY[key].id; };
+R.tallyModal = function (key) {
+  var f = R.TALLY[key];
+  return '<h2>' + f.title + '</h2><iframe class="feedback-frame" src="https://tally.so/embed/' + f.id + '?alignLeft=1&hideTitle=1" title="' + f.frame + '" loading="lazy"></iframe>' +
+    '<div class="modal-actions"><a class="btn btn-ghost left" href="' + R.tallyUrl(key) + '" target="_blank" rel="noopener noreferrer">Otwórz w nowej karcie</a>' +
+    '<button class="btn btn-primary" data-act="close-modal">Zamknij</button></div>';
 };
 
 /* ---------- wiersz leku ---------- */
@@ -288,8 +301,8 @@ R.chplLink = function (e) {
 };
 R.drugRow = function (e, o) {
   o = o || {};
-  var l = e.l, tier = DB.tierOfProducer(l.producent);
-  var cls = 'drug ' + DB.tierClass(tier);
+  var l = e.l;
+  var cls = 'drug' + R.plCls(l);
   if (o.hlNr) cls += DB.levelFor(l, o.hlNr) ? ' hl' : ' dim';
   if (o.vacc) cls += ' vacc';
   var extra = '';
@@ -301,8 +314,8 @@ R.drugRow = function (e, o) {
     extra = '<div class="vacc-extra">' + parts.join('<span>·</span>') + '</div>';
   }
   return '<div class="' + cls + '" data-uid="' + esc(e.uid) + '">' +
-    '<div class="drug-name">' + (DB.isFav(e) ? '<span class="fav" title="W ulubionych">' + icn('starOn') + '</span> ' : '') + esc(l.nazwa) +
-    (l.wariant ? ' <span class="var">' + esc(l.wariant) + '</span>' : '') +
+    '<div class="drug-name">' + R.words(l.nazwa) +
+    (l.wariant ? ' <span class="var">' + R.words(l.wariant) + '</span>' : '') +
     (l.uwagi ? ' <span class="info-dot"' + tipAttr('<div class="pre">' + esc(l.uwagi) + '</div>') + '>ⓘ</span>' : '') +
     (o.showSubst ? '<div class="var">' + esc(e.s.nazwa) + '</div>' : '') + '</div>' +
     '<div class="chpl-cell">' + R.chplLink(e) + '</div>' +
@@ -315,32 +328,64 @@ R.drugRow = function (e, o) {
     '</div>';
 };
 
+/* słowa jako niepodzielne klocki: przy braku miejsca cały wyraz idzie do nowej linii;
+   dzielony z łącznikiem jest tylko wyraz szerszy niż całe pole (patrz .w w CSS) */
+R.words = function (t) {
+  return String(t == null ? '' : t).split(/ +/).map(function (w) {
+    return w ? '<span class="w">' + esc(w) + '</span>' : '';
+  }).join(' ');
+};
+
 /* ---------- filtry ---------- */
+R.sortSelect = function (f) {
+  return '<label>Sortuj: <select data-f="sort">' + DB.SORTS.map(function (o) {
+    return '<option value="' + o[0] + '"' + (f.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+  }).join('') + '</select></label>';
+};
+R.plCheck = function (f) {
+  return '<label><input type="checkbox" data-f="hlPL"' + (f.hlPL ? ' checked' : '') + '> Wyróżnij polskich producentów</label>';
+};
+/* lista wielokrotnego wyboru producentów z wyszukiwarką; ids – producenci do wyboru (domyślnie wszyscy z lekami) */
+R.prodFilter = function (f, ids) {
+  var sel = f.producers || [];
+  if (!ids) {
+    var used = {};
+    DB.leki.forEach(function (e) { used[e.l.producent] = 1; });
+    ids = DB.producenci.filter(function (p) { return used[p.id]; }).map(function (p) { return p.id; });
+  }
+  var list = uniq(ids.concat(sel)).map(function (id) { return DB.prodById[id]; }).filter(Boolean)
+    .sort(function (a, b) { return a.nazwa.localeCompare(b.nazwa, 'pl'); });
+  var q = norm(App.prodQ || '');
+  var open = !!App.prodOpen;
+  var h = '<div class="prodf' + (open ? ' open' : '') + '"><span class="prodf-lbl">Producent:</span><button type="button" class="prodf-btn' + (open ? ' sel-open' : '') + '" data-act="prodf-toggle" aria-expanded="' + open + '" aria-haspopup="listbox">' +
+    (sel.length ? sel.length : 'Wszyscy') + '</button>' +
+    '<div class="prodf-pop"' + (open ? '' : ' hidden') + '><input type="text" id="prodf-q" class="prodf-q" placeholder="Szukaj producenta…" value="' + esc(App.prodQ || '') + '" autocomplete="off" spellcheck="false" aria-label="Szukaj producenta">' +
+    '<div class="prodf-list">' + list.map(function (p) {
+      var key = norm(p.nazwa + ' ' + DB.country(p.kraj).nazwa);
+      return '<label class="prodf-opt" data-key="' + esc(key) + '"' + (q && key.indexOf(q) < 0 ? ' hidden' : '') + '><input type="checkbox" data-prod="' + esc(p.id) + '"' + (sel.indexOf(p.id) >= 0 ? ' checked' : '') + '> ' +
+        DB.flag(p.kraj) + '<span>' + esc(p.nazwa) + '</span></label>';
+    }).join('') + '<div class="prodf-none muted small" hidden>Brak pasujących producentów.</div></div>' +
+    (sel.length ? '<button type="button" class="btn btn-sm btn-ghost" data-act="prodf-clear">Wyczyść wybór</button>' : '') + '</div></div>';
+  return h;
+};
 R.filters = function (f, opts) {
   opts = opts || {};
-  var tiers = DB.ustawienia.poziomy || [];
   return '<div class="filters" id="filters">' +
     '<label><input type="checkbox" data-f="refOnly"' + (f.refOnly ? ' checked' : '') + '> Tylko refundowane</label>' +
     '<label><input type="checkbox" data-f="sOnly"' + (f.sOnly ? ' checked' : '') + '> Tylko z S (65+)</label>' +
     (opts.noKidney ? '' : '<label><input type="checkbox" data-f="kidneyOk"' + (f.kidneyOk ? ' checked' : '') + '> Bez korekty w PChN</label>') +
-    '<label><input type="checkbox" data-f="hideAvoid"' + (f.hideAvoid ? ' checked' : '') + '> Ukryj unikane</label>' +
-    '<span class="sep"></span>' +
-    '<label>Producent: <select data-f="maxTier"><option value="">Wszyscy</option>' + tiers.map(function (t) {
-      return '<option value="' + t.id + '"' + (String(f.maxTier) === String(t.id) ? ' selected' : '') + '>Poziom ≤ ' + t.id + ' (' + esc(t.nazwa) + ')</option>';
-    }).join('') + '</select></label>' +
-    '<label>Sortuj: <select data-f="sort">' +
-    [['pref', 'Preferencja kraju'], ['nazwa', 'Nazwa'], ['cena', 'Cena']].map(function (o) {
-      return '<option value="' + o[0] + '"' + (f.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-    }).join('') + '</select></label>' +
+    R.plCheck(f) +
+    R.prodFilter(f, opts.prodIds) +
+    R.sortSelect(f) +
+    (App.anyFilter() ? '<button type="button" class="btn btn-sm" data-act="clear-filters">Wyczyść filtry</button>' : '') +
     '</div>';
 };
 R.passes = function (e, f, nr) {
-  var l = e.l, tier = DB.tierOfProducer(l.producent);
+  var l = e.l;
   if (f.refOnly && !(nr ? DB.levelFor(l, nr) : DB.isRefunded(l))) return false;
   if (f.sOnly && !(nr ? DB.seniorFor(l, nr) : DB.seniorInfo(l).typ !== 'none')) return false;
   if (f.kidneyOk && !(e.s.nerki && e.s.nerki.korekta === 'nie')) return false;
-  if (f.hideAvoid && tier.unikany) return false;
-  if (f.maxTier && (tier.unikany || tier.poziom > +f.maxTier)) return false;
+  if ((f.producers || []).length && f.producers.indexOf(l.producent) < 0) return false;
   return true;
 };
 
@@ -490,10 +535,9 @@ R.matrix = function (kat, g, f) {
   entries = DB.sortLeki(entries, f.sort);
   if (!ws.length) return '<div class="empty">Ta grupa nie ma wskazań refundacyjnych.</div>';
   var h = '<div class="table-wrap"><table class="tbl matrix"><thead><tr><th class="sticky">Lek</th><th>Substancja</th><th>Producent</th>' +
-    ws.map(function (w) { return '<th class="wcol"' + tipAttr(R.wskTip(g, w)) + '>(' + w.nr + ') ' + esc(w.etykieta) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    ws.map(function (w) { return '<th class="wcol"' + tipAttr(R.wskTip(g, w)) + '>' + R.wskNo(w.nr) + ' ' + esc(w.etykieta) + '</th>'; }).join('') + '<th class="fill"></th></tr></thead><tbody>';
   entries.forEach(function (e) {
-    var tier = DB.tierOfProducer(e.l.producent);
-    h += '<tr class="' + DB.tierClass(tier) + '" data-uid="' + esc(e.uid) + '" style="cursor:pointer"><td class="sticky"><b>' + esc(e.l.nazwa) + '</b>' +
+    h += '<tr class="' + R.plCls(e.l).trim() + '" data-uid="' + esc(e.uid) + '" style="cursor:pointer"><td class="sticky"><b>' + esc(e.l.nazwa) + '</b>' +
       (e.l.wariant ? ' <span class="muted small">' + esc(e.l.wariant) + '</span>' : '') + '</td><td class="small">' + esc(e.s.nazwa) + '</td>' +
       '<td class="small nowrap">' + R.prod(e.l.producent, true) + '</td>' +
       ws.map(function (w) {
@@ -502,7 +546,7 @@ R.matrix = function (kat, g, f) {
         var s = DB.seniorFor(e.l, w.nr);
         return '<td class="cell">' + R.levelBadge(lv) + (s ? ' <span class="badge s-full"' + tipAttr('S – bezpłatnie dla 65+ w tym wskazaniu') + '>S</span>' :
           (DB.seniorInfo(e.l).typ !== 'none' ? '<span class="no-s"' + tipAttr('S nie przysługuje w tym wskazaniu') + '>bez S</span>' : '')) + '</td>';
-      }).join('') + '</tr>';
+      }).join('') + '<td class="fill"></td></tr>';
   });
   return h + '</tbody></table></div>';
 };
@@ -629,21 +673,20 @@ R.checklist = function (text) {
 
 /* ---------- szczegóły leku (szuflada) ---------- */
 R.drugDetail = function (e) {
-  var l = e.l, p = DB.prodById[l.producent], tier = DB.tierOfProducer(l.producent);
+  var l = e.l, p = DB.prodById[l.producent];
   var c = p ? DB.country(p.kraj) : null;
   var si = DB.seniorInfo(l);
   var h = '<button class="icon-btn close" data-act="close-drawer" aria-label="Zamknij">' + icn('close') + '</button>' +
     '<div class="crumbs"><a href="#/k/' + e.kat.id + '">' + esc(e.kat.nazwa) + '</a> › <a href="#/k/' + e.kat.id + '/' + e.g.id + '">' + esc(e.g.nazwa) + '</a></div>' +
     '<h2>' + esc(l.nazwa) + (l.wariant ? ' <span class="muted">' + esc(l.wariant) + '</span>' : '') + '</h2>' +
     '<div class="chips" style="margin-top:8px">' +
-    '<button class="btn btn-sm" data-act="fav" data-uid="' + esc(e.uid) + '">' + (DB.isFav(e) ? icn('starOn') + 'W ulubionych' : icn('star') + 'Do ulubionych') + '</button>' +
     '<button class="btn btn-sm edit-only" data-act="edit-lek" data-uid="' + esc(e.uid) + '">' + icn('edit') + 'Edytuj</button>' +
     '<button class="btn btn-sm btn-danger edit-only" data-act="del-lek" data-uid="' + esc(e.uid) + '">Usuń</button></div>' +
     '<dl class="dl">' +
     '<dt>Substancja</dt><dd><a href="#/k/' + e.kat.id + '/' + e.g.id + '/' + e.s.id + '" data-act="close-drawer">' + esc(e.s.nazwa) + '</a>' +
     (e.s.dawkowanie ? '<div class="muted small pre" style="white-space:pre-line">' + esc(e.s.dawkowanie) + '</div>' : '') + '</dd>' +
     '<dt>Producent</dt><dd>' + (p ? '<a href="#/producent/' + p.id + '" data-act="close-drawer">' + esc(p.nazwa) + '</a> · ' + DB.flag(p.kraj) + esc(c.nazwa) : esc(l.producent)) +
-    ' ' + R.tierBadge(tier) + ' <span class="muted small">' + esc(tier.unikany ? 'kraj unikany' : (tier.nazwa || '')) + '</span></dd>';
+    (p ? R.ueTag(p.kraj) : '') + '</dd>';
   if (e.g.typ === 'szczepionki') h += '<dt>Schemat szczepienia</dt><dd>' + R.schedule(l) + '</dd>';
   else if ((l.dawki || []).length) h += '<dt>Dawki / postacie</dt><dd>' + R.doses(l) + '</dd>';
   if (e.s.nerki) h += '<dt>Nerki</dt><dd>' + R.kidney(e.s) + (e.s.nerki.opis ? '<div class="small pre" style="white-space:pre-line;margin-top:4px">' + esc(e.s.nerki.opis) + '</div>' : '') + '</dd>';
@@ -662,27 +705,25 @@ R.drugDetail = function (e) {
   (l.refundacja || []).forEach(function (r) {
     (r.wskazania || []).forEach(function (n) {
       var w = DB.wskOf(e.g, n), s = DB.seniorFor(l, n);
-      h += '<div class="rf-block"><div class="head">' + R.levelBadge(r.poziom) + '<b>(' + n + ') ' + esc(w ? w.etykieta : '?') + '</b>' +
+      h += '<div class="rf-block"><div class="head">' + R.levelBadge(r.poziom) + R.wskNo(n) + '<b>' + esc(w ? w.etykieta : '?') + '</b>' +
         (s ? '<span class="badge s-full">S</span>' : (si.typ !== 'none' ? '<span class="no-s">bez S</span>' : '')) +
         '<button class="btn btn-sm" style="margin-left:auto" data-act="wsk-open" data-kat="' + e.kat.id + '" data-g="' + e.g.id + '" data-nr="' + n + '">Checklista</button></div>' +
         (w ? '<div class="txt">' + R.md(w.tekst) + '</div>' : '') + R.chplNote(w) + '</div>';
     });
   });
   // zamienniki
-  var alts = DB.sortLeki(DB.entriesOfSubst(e.kat.id, e.g.id, e.s.id).filter(function (x) { return x.uid !== e.uid; }), 'pref');
+  var alts = DB.sortLeki(DB.entriesOfSubst(e.kat.id, e.g.id, e.s.id).filter(function (x) { return x.uid !== e.uid; }), 'pl');
   if (alts.length) {
     var myNrs = DB.refundNrs(l);
-    // najlepszy = nieunikany, pokrywa najwięcej wskazań tego leku (remis → wyższa preferencja kraju)
+    // najlepszy = pokrywa najwięcej wskazań tego leku (remis → wyższy w sortowaniu domyślnym)
     var best = null, bestCov = -1;
     alts.forEach(function (x) {
-      if (DB.tierOfProducer(x.l.producent).unikany) return;
       var cov = myNrs.filter(function (n) { return DB.levelFor(x.l, n); }).length;
       if (myNrs.length && !cov) return;
       if (cov > bestCov) { best = x; bestCov = cov; }
     });
     h += '<h3 style="margin:18px 0 8px">Zamienniki (' + esc(e.s.nazwa) + ')</h3><div class="alt-list">' + alts.map(function (x) {
-      var t = DB.tierOfProducer(x.l.producent);
-      return '<div class="alt ' + DB.tierClass(t) + (x === best ? ' best' : '') + '" data-uid="' + esc(x.uid) + '"><div class="grow"><b>' + esc(x.l.nazwa) + '</b>' +
+      return '<div class="alt' + R.plCls(x.l) + (x === best ? ' best' : '') + '" data-uid="' + esc(x.uid) + '"><div class="grow"><b>' + esc(x.l.nazwa) + '</b>' +
         (x.l.wariant ? ' <span class="muted small">' + esc(x.l.wariant) + '</span>' : '') +
         (x === best ? ' <span class="badge k-nie">najlepszy zamiennik</span>' : '') +
         '<div class="small">' + R.prod(x.l.producent, true) + '</div></div>' +
@@ -703,17 +744,17 @@ R.drugDetail = function (e) {
 R.wskModal = function (kat, g, nr) {
   var w = DB.wskOf(g, nr);
   if (!w) return '<h2>Brak wskazania</h2><div class="modal-actions"><button class="btn" data-act="close-modal">Zamknij</button></div>';
-  var entries = DB.sortLeki(DB.leki.filter(function (e) { return e.g === g && DB.levelFor(e.l, nr); }), 'pref');
+  var entries = DB.sortLeki(DB.leki.filter(function (e) { return e.g === g && DB.levelFor(e.l, nr); }), 'pl');
   return '<div class="crumbs">' + esc(kat.nazwa) + ' › ' + esc(g.nazwa) + '</div>' +
-    '<h2>(' + w.nr + ') ' + esc(w.etykieta) + '</h2>' +
+    '<h2 class="wsk-head">' + R.wskNo(w.nr) + '<span>' + esc(w.etykieta) + '</span></h2>' +
     ((w.tagi || []).length ? '<div class="tagchips">' + w.tagi.map(function (t) { return '<span class="tagchip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
     '<h3 style="margin:14px 0 4px">Kryteria <span class="muted small">(zaznaczenia nie są zapisywane)</span></h3>' +
     R.checklist(w.tekst) +
     R.chplNote(w) +
     '<h3 style="margin:14px 0 6px">Leki refundowane w tym wskazaniu (' + entries.length + ')</h3>' +
     '<div class="alt-list">' + entries.map(function (x) {
-      var t = DB.tierOfProducer(x.l.producent), s = DB.seniorFor(x.l, nr);
-      return '<div class="alt ' + DB.tierClass(t) + '" data-uid="' + esc(x.uid) + '"><div class="grow"><b>' + esc(x.l.nazwa) + '</b> <span class="muted small">' + esc(x.s.nazwa) + '</span>' +
+      var s = DB.seniorFor(x.l, nr);
+      return '<div class="alt' + R.plCls(x.l) + '" data-uid="' + esc(x.uid) + '"><div class="grow"><b>' + esc(x.l.nazwa) + '</b> <span class="muted small">' + esc(x.s.nazwa) + '</span>' +
         '<div class="small">' + R.prod(x.l.producent, true) + '</div></div>' + R.levelBadge(DB.levelFor(x.l, nr)) +
         (s ? ' <span class="badge s-full">S</span>' : (DB.seniorInfo(x.l).typ !== 'none' ? ' <span class="no-s">bez S</span>' : '')) + '</div>';
     }).join('') + '</div>' +
