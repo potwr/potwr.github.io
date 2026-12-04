@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edytor tytułów ściąg – Farmakoskop</title>
+  <link rel="icon" type="image/svg+xml" href="../ikona.svg">
+  <style>
+    :root { --bg:#f7f5f0; --surface:#fffefb; --surface-2:#f1eee7; --border:#e5e0d6; --text:#211f1b; --muted:#686257; --accent:#2563eb; --accent-soft:#e8efff; --changed:#fff7d6; --radius:10px; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1a1814; --surface:#23211c; --surface-2:#2c2a24; --border:#3a372f; --text:#ece8df; --muted:#a29b8d; --accent:#6b9bff; --accent-soft:#222c46; --changed:#3b3418; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    header h1 { font-size:18px; margin:0; margin-right:auto; }
+    header .count { color:var(--muted); font-size:13px; }
+    button { font:inherit; padding:7px 14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); cursor:pointer; }
+    button:hover { background:var(--surface-2); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button.primary:disabled { opacity:.45; cursor:default; }
+    button.link { border:0; background:none; color:var(--muted); padding:2px 6px; font-size:13px; }
+    main { max-width:1100px; margin:0 auto; padding:20px 24px 80px; }
+    .hint { color:var(--muted); font-size:13px; margin:0 0 18px; }
+    h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:28px 0 8px; }
+    .row { display:grid; grid-template-columns: 1fr 1fr 28px; gap:10px; align-items:start; padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:8px; }
+    .row.changed { background:var(--changed); }
+    .row label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; }
+    .row input, .row textarea { width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:6px 9px; resize:vertical; }
+    .row textarea { min-height:34px; }
+    .row input:focus, .row textarea:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+    .prev { grid-column:1 / -1; display:flex; align-items:baseline; gap:12px; padding:6px 10px; background:var(--surface-2); border-radius:7px; font-weight:600; }
+    .prev .l { flex:1; }
+    .prev .r { font-weight:400; font-size:13px; color:var(--muted); white-space:nowrap; }
+    .prev .r:empty { display:none; }
+    .badge { font-size:11px; font-weight:400; color:var(--muted); background:var(--surface-2); border-radius:4px; padding:0 6px; margin-left:6px; }
+    .orig { grid-column:1 / -1; font-size:12px; color:var(--muted); }
+    .reset { align-self:center; }
+    #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:9px 18px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+    #toast.on { opacity:1; }
+    @media (max-width:720px) { .row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Edytor tytułów ściąg</h1>
+    <span class="count" id="count"></span>
+    <button id="reset-all" class="link">Cofnij wszystko</button>
+    <button id="copy" class="primary" disabled>Kopiuj zmiany</button>
+    <button id="download">Pobierz .json</button>
+  </header>
+  <main>
+    <p class="hint">Po lewej tytuł ściągi, po prawej podtytuł (szary tekst po prawej stronie nazwy). Zmiany zapisują się automatycznie w tej przeglądarce i niczego nie zmieniają w danych aplikacji. Gdy skończysz, kliknij „Kopiuj zmiany” i wklej mi wynik – naniosę poprawki.</p>
+    <div id="list">Wczytywanie…</div>
+  </main>
+  <div id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script>
+  (function () {
+    var KEY = 'farmakologia.edytor-sciag';
+    var DATA = '../data/';
+    var items = [];            // { id, sekcja, plik, typ, idx, tytul, podtytul, pole }
+    var edits = load();        // id -> { tytul, podtytul }
+
+    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {} }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+    function toast(t) { $('#toast').text(t).addClass('on'); setTimeout(function () { $('#toast').removeClass('on'); }, 1800); }
+
+    function cur(it) { var e = edits[it.id] || {}; return { tytul: e.tytul != null ? e.tytul : it.tytul, podtytul: e.podtytul != null ? e.podtytul : it.podtytul }; }
+    function changed(it) { var c = cur(it); return c.tytul !== it.tytul || c.podtytul !== it.podtytul; }
+
+    function collect(plik, sekcja, d) {
+      (d.sciagi || []).forEach(function (c, i) {
+        items.push({ id: plik + '#sciagi#' + i, sekcja: sekcja, plik: plik, typ: 'sciaga', idx: i, tytul: c.tytul || '', podtytul: c.podtytul || '', pole: 'podtytul' });
+      });
+      (d.narzedzia || []).forEach(function (t, i) {
+        if (t.odnosnik) return; // karta-odnośnik: tytuł pochodzi z innej kategorii
+        items.push({ id: plik + '#narzedzia#' + i, sekcja: sekcja, plik: plik, typ: 'narzedzie', idx: i, tytul: t.tytul || '', podtytul: t.opis || '', pole: 'opis' });
+      });
+    }
+
+    function render() {
+      var h = '', last = null;
+      items.forEach(function (it) {
+        if (it.sekcja !== last) { h += '<h2>' + esc(it.sekcja) + '</h2>'; last = it.sekcja; }
+        var c = cur(it), ch = changed(it);
+        h += '<div class="row' + (ch ? ' changed' : '') + '" data-id="' + esc(it.id) + '">' +
+          '<div><label>Tytuł' + (it.typ === 'narzedzie' ? '<span class="badge">narzędzie</span>' : '') + '</label><input class="f-tytul" value="' + esc(c.tytul) + '"></div>' +
+          '<div><label>Podtytuł (po prawej)</label><textarea class="f-podtytul" rows="1">' + esc(c.podtytul) + '</textarea></div>' +
+          '<button class="link reset" title="Cofnij zmiany w tym wierszu"' + (ch ? '' : ' hidden') + '>↺</button>' +
+          '<div class="prev"><span class="l">' + esc(c.tytul) + '</span><span class="r">' + esc(c.podtytul) + '</span></div>' +
+          (ch ? '<div class="orig">było: ' + esc(it.tytul) + (it.podtytul ? ' · ' + esc(it.podtytul) : '') + '</div>' : '') +
+          '</div>';
+      });
+      $('#list').html(h || 'Brak ściąg.');
+      count();
+    }
+
+    function count() {
+      var n = items.filter(changed).length;
+      $('#count').text(items.length + ' pozycji · zmienionych: ' + n);
+      $('#copy').prop('disabled', !n);
+    }
+
+    function patch($row) {
+      var it = items.filter(function (x) { return x.id === $row.data('id'); })[0];
+      var t = $row.find('.f-tytul').val(), p = $row.find('.f-podtytul').val();
+      if (t === it.tytul && p === it.podtytul) delete edits[it.id]; else edits[it.id] = { tytul: t, podtytul: p };
+      save();
+      $row.toggleClass('changed', changed(it));
+      $row.find('.l').text(t); $row.find('.r').text(p);
+      $row.find('.reset').prop('hidden', !changed(it));
+      $row.find('.orig').remove();
+      if (changed(it)) $row.append('<div class="orig">było: ' + esc(it.tytul) + (it.podtytul ? ' · ' + esc(it.podtytul) : '') + '</div>');
+      count();
+    }
+
+    function result() {
+      return {
+        opis: 'Zmiany tytułów i podtytułów ściąg. „podtytul” = tekst po prawej stronie nazwy (dla narzędzi pole „opis”). Pusty podtytuł = brak tekstu po prawej.',
+        zmiany: items.filter(changed).map(function (it) {
+          var c = cur(it);
+          return { plik: it.plik, typ: it.typ, indeks: it.idx, bylo: { tytul: it.tytul, podtytul: it.podtytul }, jest: { tytul: c.tytul, podtytul: c.podtytul }, polePodtytulu: it.pole };
+        })
+      };
+    }
+
+    $(document).on('input', '.row input, .row textarea', function () { patch($(this).closest('.row')); });
+    $(document).on('click', '.reset', function () { delete edits[$(this).closest('.row').data('id')]; save(); render(); });
+    $('#reset-all').on('click', function () { if (Object.keys(edits).length && confirm('Cofnąć wszystkie zmiany?')) { edits = {}; save(); render(); } });
+    $('#copy').on('click', function () {
+      var txt = JSON.stringify(result(), null, 2);
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Skopiowano – wklej w rozmowie'); }, function () {
+        var ta = $('<textarea>').val(txt).appendTo('body').select(); document.execCommand('copy'); ta.remove(); toast('Skopiowano – wklej w rozmowie');
+      });
+    });
+    $('#download').on('click', function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(result(), null, 2)], { type: 'application/json' }));
+      a.download = 'zmiany-sciag.json'; a.click();
+    });
+
+    $.getJSON(DATA + 'kategorie.json').then(function (kat) {
+      var reqs = kat.map(function (k) {
+        return $.getJSON(DATA + k.plik).then(function (d) { return { k: k, d: d }; });
+      });
+      reqs.push($.getJSON(DATA + 'sciagi-ogolne.json').then(function (d) { return { k: { nazwa: 'Inne', plik: 'sciagi-ogolne.json' }, d: d }; }));
+      return $.when.apply($, reqs.map(function (r) { return r.then(null, function () { return $.Deferred().resolve(null); }); }));
+    }).then(function () {
+      Array.prototype.slice.call(arguments).forEach(function (r) { if (r) collect(r.k.plik, r.k.nazwa, r.d); });
+      render();
+    }, function () { $('#list').text('Nie udało się wczytać danych. Otwórz tę stronę przez Live Server: http://127.0.0.1:5500/tools/edytor-sciag.html'); });
+  })();
+  </script>
+</body>
+</html>

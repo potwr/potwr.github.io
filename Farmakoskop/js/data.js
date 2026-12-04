@@ -60,6 +60,7 @@ var PLURALS = {
   wiersz: ['wiersz', 'wiersze', 'wierszy'],
   stopien: ['stopień', 'stopnie', 'stopni'],
   sciaga: ['ściąga', 'ściągi', 'ściąg'],
+  narzedzie: ['narzędzie', 'narzędzia', 'narzędzi'],
   kategoria: ['kategoria', 'kategorie', 'kategorii'],
   sekcja: ['sekcja', 'sekcje', 'sekcji'],
   skladnik: ['składnik', 'składniki', 'składników']
@@ -98,6 +99,16 @@ DB.fetchText = function (file, attempt) {
     }
     return $.Deferred().reject({ file: file, msg: 'nie można pobrać pliku (HTTP ' + (xhr.status || '—') + ' ' + (xhr.statusText || '') + ')' });
   });
+};
+
+/* narzędzia kategorii; wpis z "odnosnik" (id innej kategorii) bierze treść z jej wpisu o tym samym id */
+DB.narzedzia = function (katId) {
+  var d = DB.kat[katId] || {};
+  return (d.narzedzia || []).map(function (t) {
+    if (!t.odnosnik) return t;
+    var src = ((DB.kat[t.odnosnik] || {}).narzedzia || []).filter(function (x) { return x.id === t.id && !x.odnosnik; })[0];
+    return src ? $.extend({}, src, { odnosnik: t.odnosnik }) : null;
+  }).filter(Boolean);
 };
 
 DB.load = function () {
@@ -558,6 +569,15 @@ DB.buildSearch = function () {
       idx.push({ type: 'Ściąga', label: c.tytul, sub: k.nazwa, key: norm(c.tytul + ' sciaga tabela'),
         href: '#/k/' + k.id + '?tab=sciagi&sciaga=' + i, rank: 2 });
     });
+    // narzędzie z odnośnikiem (ta sama karta w kilku kategoriach) – jeden wpis, przy kategorii-właścicielu
+    ((DB.kat[k.id] || {}).narzedzia || []).forEach(function (t) {
+      if (!t.tytul || t.odnosnik) return;
+      var also = DB.kategorie.filter(function (x) {
+        return ((DB.kat[x.id] || {}).narzedzia || []).some(function (y) { return y.id === t.id && y.odnosnik === k.id; });
+      }).map(function (x) { return x.nazwa; });
+      idx.push({ type: 'Narzędzie', label: t.tytul, sub: [k.nazwa].concat(also).join(', '), key: norm(t.tytul + ' ' + (t.opis || '') + ' narzedzie kalkulator'),
+        href: '#/narzedzia?narzedzie=' + encodeURIComponent(t.id), rank: 2 });
+    });
     idx.push({ type: 'Kategoria', label: k.nazwa, sub: '', key: norm(k.nazwa + ' ' + k.skrot), href: '#/k/' + k.id, rank: 3 });
     ((DB.kat[k.id] || {}).grupy || []).forEach(function (g) {
       idx.push({ type: 'Grupa', label: g.nazwa, sub: k.nazwa, key: norm(g.nazwa + ' ' + g.skrot), href: '#/k/' + k.id + '/' + g.id, rank: 2 });
@@ -571,8 +591,8 @@ DB.buildSearch = function () {
   (DB.icd.grupy || []).forEach(function (g) {
     (g.kody || []).forEach(function (c) {
       idx.push({ type: 'ICD-10', label: c.kod + ' · ' + c.nazwa, sub: g.nazwa + (c.notatka ? ' · ' + c.notatka : ''),
-        key: norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.tagi || []).map(DB.tagKey).join(' ')),
-        href: '#/icd?kod=' + encodeURIComponent(c.kod), icd: c.kod, rank: 3 });
+        key: norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.szukaj || '')),
+        href: '#/icd?kod=' + encodeURIComponent(c.kod) + '&nazwa=' + encodeURIComponent(c.nazwa), icd: c.kod, rank: 3 });
     });
   });
   DB.searchIndex = idx;
@@ -636,6 +656,17 @@ DB.validate = function () {
         });
       });
     });
+  });
+  // ściągi: każda powinna mieć źródło (pole "zrodlo")
+  DB.kategorie.forEach(function (k) {
+    ((DB.kat[k.id] || {}).sciagi || []).forEach(function (c, i) {
+      if (!c.zrodlo) add('info', k.skrot + ' › Ściąga „' + c.tytul + '”', 'Ściąga bez źródła', '#/k/' + k.id + '?tab=sciagi&sciaga=' + i);
+    });
+  });
+  // rekordy preparatów (Przeziębienie): etykiety wieku, postacie, przynależność do kolumn ściągi
+  if (window.R && R.pz) R.pz.problems().forEach(function (p) { add('err', 'Przeziębienie › ' + p[0], p[1], '#/k/przeziebienie?tab=sciagi'); });
+  (DB.ogolne.sciagi || []).forEach(function (c, i) {
+    if (!c.zrodlo) add('info', 'Inne › Ściąga „' + c.tytul + '”', 'Ściąga bez źródła', '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i);
   });
   DB.producenci.forEach(function (p) {
     var href = '#/producent/' + p.id;

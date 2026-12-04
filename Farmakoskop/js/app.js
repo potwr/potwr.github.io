@@ -78,6 +78,7 @@ App.render = function (keepScroll) {
     else if (r.name === 'polaczenia') html = App.viewCombos(r.query);
     else if (r.name === 'icd') html = App.viewIcd(r.query);
     else if (r.name === 'sciagi') html = App.viewCheats(r.query);
+    else if (r.name === 'narzedzia') html = App.viewTools(r.query);
     else if (r.name === 'producenci') html = App.viewProducers();
     else if (r.name === 'producent') html = App.viewProducer(r.params[0]);
     else if (r.name === 'ustawienia' && App.isDev) html = App.viewSettings();
@@ -91,10 +92,16 @@ App.render = function (keepScroll) {
   $('#view').html('<div class="view-body">' + html + '</div>' + App.footer);
   App.renderSidebar();
   App.hideTip();
+  // narzędzia (kalkulatory): podpięcie obsługi zarejestrowanych formularzy
+  $('#view .tool-card').each(function () {
+    var impl = R.tools[$(this).data('tool')];
+    if (impl && impl.bind) impl.bind($(this));
+  });
   if (r.name === 'refundacja') App.tagPickerLayout();
   if (keepScroll) window.scrollTo(0, y);
   else if (r.name === 'icd' && r.query.kod) {
     var $row = $('.icd-row[data-kod="' + $.escapeSelector(r.query.kod) + '"]');
+    if (r.query.nazwa) $row = $row.filter(function () { return $(this).data('nazwa') === r.query.nazwa; });
     if ($row.length) {
       $row[0].scrollIntoView({ block: 'center' });
       $row.addClass('flash');
@@ -105,6 +112,9 @@ App.render = function (keepScroll) {
       $sc[0].scrollIntoView({ block: 'start' });
       $sc.addClass('flash');
     }
+  } else if ((r.name === 'k' && r.query.tab === 'narzedzia' || r.name === 'narzedzia') && r.query.narzedzie) {
+    var $nt = $('#narzedzie-' + $.escapeSelector(r.query.narzedzie));
+    if ($nt.length) { $nt[0].scrollIntoView({ block: 'start' }); $nt.addClass('flash'); }
   } else if (r.name === 'k' && r.params[2]) {
     var $c = $('#s-' + $.escapeSelector(r.params[2]));
     if ($c.length) {
@@ -136,6 +146,7 @@ App.renderSidebar = function () {
   }
   function sub(label) { return '<span class="nav-sub-txt">' + label + '</span>'; }
   var onRef = r.name === 'refundacja', onComb = r.name === 'polaczenia';
+  var nTools = App.toolSections().reduce(function (n, s) { return n + s.list.length; }, 0);
   var nCheats = DB.kategorie.reduce(function (n, k) { return n + ((DB.kat[k.id] || {}).sciagi || []).length; }, (DB.ogolne.sciagi || []).length);
   var h = '<div class="nav-main"><div class="nav-tiles">' +
       tile('#/', 'home', 'Start', r.name === 'home') +
@@ -147,14 +158,17 @@ App.renderSidebar = function () {
       '<span class="nav-lead-ico">' + icn('combo') + '</span><span class="nav-lead-txt">Leki złożone<small>wg składników</small></span>' + icn('chevron') + '</a>' +    '<div class="nav-section">Leki</div>';
   var nByKat = {};
   DB.leki.forEach(function (e) { nByKat[e.kat.id] = (nByKat[e.kat.id] || 0) + 1; });
-  var pending = App.editing ? [] : DB.kategorie.filter(function (k) { return !nByKat[k.id]; });
+  // „w przygotowaniu” = bez leków, ściąg i narzędzi (kategoria tylko ze ściągami/narzędziami, np. Przeziębienie, jest w menu normalnie)
+  var pending = App.editing ? [] : DB.kategorie.filter(function (k) { return !nByKat[k.id] && !((DB.kat[k.id] || {}).sciagi || []).length && !DB.narzedzia(k.id).length; });
   DB.kategorie.forEach(function (k) {
     if (pending.indexOf(k) >= 0) return;
     var d = DB.kat[k.id] || { grupy: [] };
     var n = nByKat[k.id] || 0;
     var nSciag = (d.sciagi || []).length;
-    h += link('#/k/' + k.id, esc(k.nazwa) + (nSciag ? ' <span class="nav-badge" data-kat="' + k.id + '" title="Kliknij, aby otworzyć ściągi tej kategorii" aria-label="Ściągi">' + icn('doc') + '</span>' : ''),
-      activeKat === k.id && !activeG, n);
+    var nNarz = DB.narzedzia(k.id).length;
+    h += link('#/k/' + k.id, esc(k.nazwa) + (nSciag ? ' <span class="nav-badge" data-kat="' + k.id + '" data-tab="sciagi" title="Kliknij, aby otworzyć ściągi tej kategorii" aria-label="Ściągi">' + icn('doc') + '</span>' : '') +
+      (nNarz ? ' <span class="nav-badge" data-kat="' + k.id + '" data-tab="narzedzia" title="Kliknij, aby otworzyć narzędzia tej kategorii" aria-label="Narzędzia">' + icn('tool') + '</span>' : ''),
+      activeKat === k.id && !activeG, n || (nSciag || nNarz ? undefined : 0));
     if (activeKat === k.id && d.grupy.length) {
       h += '<div class="nav-sub">';
       var mono = d.grupy.filter(function (g) { return g.typ !== 'zlozone'; });
@@ -179,6 +193,7 @@ App.renderSidebar = function () {
   }
   h += '<div class="nav-section">Baza</div>' +
     (nCheats ? link('#/sciagi', icn('doc') + 'Ściągi', r.name === 'sciagi', nCheats) : '') +
+    (nTools ? link('#/narzedzia', icn('tool') + 'Narzędzia', r.name === 'narzedzia', nTools) : '') +
     link('#/producenci', icn('factory') + 'Producenci', r.name === 'producenci' || r.name === 'producent', DB.producenci.length) +
     (App.isDev ? link('#/ustawienia', icn('sliders') + 'Ustawienia', r.name === 'ustawienia') +
       link('#/sprawdz', icn('check') + 'Sprawdź bazę', r.name === 'sprawdz') : '') +
@@ -253,12 +268,21 @@ App.viewCategory = function (katId, q) {
   var k = DB.kategorie.find(function (x) { return x.id === katId; });
   if (!k) return '<div class="empty">Nie ma takiej kategorii.</div>';
   var d = DB.kat[k.id] || { grupy: [], sciagi: [] };
-  var tab = q.tab || 'grupy';
+  // kategoria bez grup leków (np. Przeziębienie: tylko ściągi i narzędzia) otwiera się od narzędzi albo ściąg
+  var noGroups = !d.grupy.length && ((d.sciagi || []).length || DB.narzedzia(k.id).length);
+  var tab = q.tab || (noGroups ? (DB.narzedzia(k.id).length ? 'narzedzia' : 'sciagi') : 'grupy');
   var h = '<div class="crumbs"><a href="#/">Start</a></div><div class="page-head"><div class="grow"><h1>' + esc(k.nazwa) + '</h1>' +
-    '<div class="sub">' + plural(d.grupy.filter(function (g) { return !g.odnosnik; }).length, 'grupa') + ' · ' + plural(DB.leki.filter(function (e) { return e.kat === k; }).length, 'lek') + '</div></div>' +
+    '<div class="sub">' + (noGroups ? plural((d.sciagi || []).length, 'sciaga') + ' · ' + plural(DB.narzedzia(k.id).length, 'narzedzie') : plural(d.grupy.filter(function (g) { return !g.odnosnik; }).length, 'grupa') + ' · ' + plural(DB.leki.filter(function (e) { return e.kat === k; }).length, 'lek')) + '</div></div>' +
     '<button class="btn edit-only" data-act="add-grupa" data-kat="' + k.id + '">+ Grupa</button></div>';
-  h += '<div class="tabs"><div class="tab' + (tab === 'grupy' ? ' active' : '') + '" data-tab="grupy">Grupy leków</div>' +
-    ((d.sciagi || []).length ? '<div class="tab' + (tab === 'sciagi' ? ' active' : '') + '" data-tab="sciagi">Ściągi (' + d.sciagi.length + ')</div>' : '') + '</div>';
+  h += '<div class="tabs">' + (noGroups ? '' : '<div class="tab' + (tab === 'grupy' ? ' active' : '') + '" data-tab="grupy">Grupy leków</div>') +
+    ((d.sciagi || []).length ? '<div class="tab' + (tab === 'sciagi' ? ' active' : '') + '" data-tab="sciagi">Ściągi (' + d.sciagi.length + ')</div>' : '') +
+    (DB.narzedzia(k.id).length ? '<div class="tab' + (tab === 'narzedzia' ? ' active' : '') + '" data-tab="narzedzia">Narzędzia (' + DB.narzedzia(k.id).length + ')</div>' : '') + '</div>';
+  if (tab === 'narzedzia' && DB.narzedzia(k.id).length) {
+    var tl = DB.narzedzia(k.id);
+    return h + '<div class="tool-list" data-kat="' + k.id + '">' + tl.map(function (t, i) {
+      return R.tool(t, i, tl.length === 1 || q.narzedzie === t.id);
+    }).join('') + '</div>';
+  }
   if (tab === 'sciagi') {
     // rozwinięte ściągi pamiętamy per kategoria; jedyna ściąga w kategorii jest rozwinięta od razu
     var list = d.sciagi || [], saved = load(CHEAT_KEY, {})[k.id];
@@ -585,7 +609,6 @@ App.viewIcd = function (q) {
   var grupy = DB.icd.grupy || [];
   var n = 0;
   grupy.forEach(function (g) { n += (g.kody || []).length; });
-  var counts = DB.tagCounts();
   var h = '<div class="page-head"><div class="grow"><h1>Kody ICD-10</h1><div class="sub">' + plural(n, 'kod') + ' · kliknij kod, aby go skopiować</div></div>' +
     '<button class="btn edit-only" data-act="icd-grupa-add">+ Grupa</button></div>';
   if (!n && !App.editing) return h + '<div class="empty">Brak pliku <code>data/icd10.json</code> albo jest pusty.</div>';
@@ -595,14 +618,11 @@ App.viewIcd = function (q) {
     return '<section class="card icd-group" data-g="' + esc(g.id) + '"><div class="icd-head"><h2>' + esc(g.nazwa) + '</h2>' +
       '<button class="btn btn-sm edit-only" data-act="icd-grupa-edit" aria-label="Edytuj grupę">' + icn('edit') + '</button>' +
       '<button class="btn btn-sm edit-only" data-act="icd-add">+ kod</button></div><ul>' + (g.kody || []).map(function (c) {
-      var tags = (c.tagi || []).filter(function (t) { return counts[t]; });
-      return '<li class="icd-row" data-kod="' + esc(c.kod) + '" data-key="' + esc(norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.tagi || []).map(DB.tagKey).join(' '))) + '">' +
+      return '<li class="icd-row" data-kod="' + esc(c.kod) + '" data-key="' + esc(norm(c.kod + ' ' + c.kod.replace(/\./g, '') + ' ' + c.nazwa + ' ' + (c.notatka || '') + ' ' + (c.szukaj || ''))) + '" data-nazwa="' + esc(c.nazwa) + '">' +
         '<button class="icd-code" data-act="icd-copy" data-kod="' + esc(c.kod) + '" title="Kopiuj kod ' + esc(c.kod) + '">' + esc(c.kod) + icn('copy') + '</button>' +
         '<div class="icd-txt"><span class="icd-name">' + esc(c.nazwa) + '</span>' +
         (c.notatka ? '<span class="icd-note">' + esc(c.notatka) + '</span>' : '') +
-        (tags.length ? '<span class="icd-tags">' + tags.map(function (t) {
-          return '<a class="chip" href="#/refundacja?tagi=' + encodeURIComponent(t) + '" title="Refundacja wg rozpoznania: ' + esc(t) + '">' + esc(t) + ' ' + icn('arrow') + '</a>';
-        }).join('') + '</span>' : '') + '</div>' +
+        '</div>' +
         '<button class="btn btn-sm edit-only icd-edit" data-act="icd-edit" aria-label="Edytuj kod ' + esc(c.kod) + '">' + icn('edit') + '</button></li>';
     }).join('') + '</ul></section>';
   }
@@ -666,6 +686,31 @@ App.viewCheats = function (q) {
       }).join('') + '</div>';
   }).join('');
   return h + '<div class="cheat-bar"><button class="btn btn-sm" data-act="cheat-all">' + (allOpen ? 'Zwiń wszystkie' : 'Rozwiń wszystkie') + '</button></div>' + body;
+};
+
+/* narzędzia pogrupowane wg kategorii; wpis z odnośnikiem (ta sama karta w drugiej kategorii) pomijany, by karta była jedna */
+App.toolSections = function () {
+  return DB.kategorie.map(function (k) {
+    var own = ((DB.kat[k.id] || {}).narzedzia || []).filter(function (t) { return !t.odnosnik; });
+    var ids = own.map(function (t) { return t.id; });
+    return { id: k.id, nazwa: k.nazwa, href: '#/k/' + k.id + '?tab=narzedzia', list: DB.narzedzia(k.id).filter(function (t) { return ids.indexOf(t.id) >= 0; }) };
+  }).filter(function (s) { return s.list.length; });
+};
+
+/* spis wszystkich narzędzi (kalkulatorów), pogrupowany wg kategorii; karty rozwijane na miejscu */
+App.viewTools = function (q) {
+  q = q || {};
+  var secs = App.toolSections();
+  var n = secs.reduce(function (s, x) { return s + x.list.length; }, 0);
+  var h = '<div class="crumbs"><a href="#/">Start</a></div><div class="page-head"><div class="grow"><h1>Narzędzia</h1>' +
+    '<div class="sub">' + plural(n, 'narzedzie') + ' w ' + (secs.length === 1 ? '1 sekcji' : plural(secs.length, 'sekcja')) + ' · kalkulatory i formularze</div></div></div>';
+  if (!n) return h + '<div class="empty">Brak narzędzi w bazie.</div>';
+  return h + secs.map(function (s) {
+    return '<div class="section-title"><h2><a href="' + s.href + '">' + esc(s.nazwa) + '</a></h2><span class="line"></span></div>' +
+      '<div class="tool-list" data-kat="' + s.id + '">' + s.list.map(function (t, i) {
+        return R.tool(t, i, n === 1 || q.narzedzie === t.id);
+      }).join('') + '</div>';
+  }).join('');
 };
 
 App.viewProducers = function () {
@@ -1021,7 +1066,7 @@ $(function () {
   // znacznik „ściągi” w menu otwiera od razu zakładkę ze ściągami
   $(document).on('click', '.nav-badge', function (ev) {
     ev.preventDefault();
-    location.hash = '#/k/' + $(this).data('kat') + '?tab=sciagi';
+    location.hash = '#/k/' + $(this).data('kat') + '?tab=' + ($(this).data('tab') || 'sciagi');
   });
   $(document).on('click', '[data-act="clear-wsk"]', function () {
     App.setQuery($.extend({}, App.route.query, { wsk: '' }));

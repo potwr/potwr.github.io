@@ -851,8 +851,7 @@ Editor.icdSort = function (g) {
 };
 Editor.icdForm = function (g, c) {
   var isNew = !c;
-  c = c || { kod: '', nazwa: '', notatka: '', tagi: [] };
-  var tags = uniq(DB.allTags().concat(c.tagi || []));
+  c = c || { kod: '', nazwa: '', notatka: '' };
   var h = '<h2>' + (isNew ? 'Nowy kod ICD-10' : 'Kod ' + esc(c.kod)) + '</h2><form id="f-icd" autocomplete="off"><div class="form-grid">' +
     field('Kod *', input('kod', c.kod, 'np. I10 albo M80/M81')) +
     field('Grupa', '<select name="grupa">' + DB.icd.grupy.map(function (x) {
@@ -860,9 +859,7 @@ Editor.icdForm = function (g, c) {
     }).join('') + '</select>') + '</div>' +
     field('Nazwa *', input('nazwa', c.nazwa, 'np. Nadciśnienie tętnicze')) +
     field('Notatka', input('notatka', c.notatka, 'opcjonalnie, np. nie trzeba zgłaszać do sanepidu')) +
-    '<div class="form-row"><span class="form-label">Tagi rozpoznań (link do „Refundacja wg rozpoznania”)</span><div class="checks">' +
-    tags.map(function (t) { return '<label><input type="checkbox" name="tag" value="' + esc(t) + '"' + ((c.tagi || []).indexOf(t) >= 0 ? ' checked' : '') + '> ' + esc(t) + '</label>'; }).join('') +
-    '</div></div>' +
+    field('Hasła do wyszukiwania', input('szukaj', c.szukaj, 'opcjonalnie, niewidoczne: skróty i nazwy handlowe, np. MMR Priorix')) +
     '<div class="modal-actions">' + (isNew ? '' : '<button type="button" class="btn btn-danger left" data-act="icd-del" data-label="Usuń kod">Usuń kod</button>') +
     '<button type="button" class="btn" data-act="close-modal">Anuluj</button><button type="submit" class="btn btn-primary">Zapisz</button></div></form>';
   App.openModal(h);
@@ -876,17 +873,17 @@ $(document).on('submit', '#f-icd', function (ev) {
   var kod = $f.find('[name=kod]').val().trim().toUpperCase().replace(/\s+/g, '');
   var nazwa = $f.find('[name=nazwa]').val().trim();
   var notatka = $f.find('[name=notatka]').val().trim();
-  var tagi = $f.find('[name=tag]:checked').map(function () { return this.value; }).get();
   var dest = DB.icd.grupy.find(function (x) { return x.id === $f.find('[name=grupa]').val(); }) || g;
   if (!kod) { errorAt($f, 'kod', 'Podaj kod'); return; }
   if (!/^[A-Z][0-9]{2}(\.[0-9]{1,2})?(\/[A-Z][0-9]{2}(\.[0-9]{1,2})?)*$/.test(kod)) { errorAt($f, 'kod', 'Format: litera i dwie cyfry, opcjonalnie kropka (np. N39.0); kilka kodów przez „/”'); return; }
   if (!nazwa) { errorAt($f, 'nazwa', 'Podaj nazwę'); return; }
   var dup = null;
-  DB.icd.grupy.forEach(function (x) { (x.kody || []).forEach(function (y) { if (y !== c && y.kod === kod) dup = x; }); });
-  if (dup) { errorAt($f, 'kod', 'Ten kod już jest w grupie „' + dup.nazwa + '”'); return; }
+  DB.icd.grupy.forEach(function (x) { (x.kody || []).forEach(function (y) { if (y !== c && y.kod === kod && y.nazwa === nazwa) dup = x; }); });
+  if (dup) { errorAt($f, 'kod', 'Taki kod z tą nazwą już jest w grupie „' + dup.nazwa + '”'); return; }
+  var szukaj = $f.find('[name=szukaj]').val().trim();
   var o = { kod: kod, nazwa: nazwa };
   if (notatka) o.notatka = notatka;
-  if (tagi.length) o.tagi = tagi;
+  if (szukaj) o.szukaj = szukaj;
   if (c) g.kody.splice(g.kody.indexOf(c), 1);
   dest.kody = dest.kody || [];
   dest.kody.push(o);
@@ -941,8 +938,8 @@ $(document).on('click', '[data-act="icd-grupa-del"]', function () {
 function icdGroupOf(el) { return DB.icd.grupy.find(function (x) { return x.id === $(el).closest('.icd-group').data('g'); }); }
 $(document).on('click', '[data-act="icd-add"]', function () { var g = icdGroupOf(this); if (g) Editor.icdForm(g); });
 $(document).on('click', '[data-act="icd-edit"]', function () {
-  var g = icdGroupOf(this), kod = String($(this).closest('.icd-row').data('kod'));
-  var c = g && g.kody.find(function (x) { return x.kod === kod; });
+  var g = icdGroupOf(this), $r = $(this).closest('.icd-row'), kod = String($r.data('kod')), nazwa = String($r.data('nazwa'));
+  var c = g && g.kody.find(function (x) { return x.kod === kod && x.nazwa === nazwa; });
   if (c) Editor.icdForm(g, c);
 });
 $(document).on('click', '[data-act="icd-grupa-add"]', function () { Editor.icdGroupForm(); });

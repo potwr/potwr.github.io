@@ -4158,6 +4158,7 @@
   "sciagi": [
     {
       "tytul": "Rozpoznanie NT",
+      "podtytul": "Wartości graniczne nadciśnienia tętniczego",
       "kolumny": [
         "Metoda pomiaru",
         "Optymalne",
@@ -4199,6 +4200,7 @@
     },
     {
       "tytul": "Docelowe wartości BP",
+      "podtytul": "Docelowe wartości ciśnienia tętniczego krwi w nadciśnieniu tętniczym",
       "kolumny": [
         "Cel BP [mmHg]",
         "Dla kogo"
@@ -4308,6 +4310,12 @@
         }
       ],
       "uwagi": "Dawki są równoważne tylko w obrębie danej grupy leków."
+    }
+  ],
+  "narzedzia": [
+    {
+      "id": "score2",
+      "odnosnik": "leki-hipolipemizujace"
     }
   ]
 }

@@ -84,6 +84,13 @@
     "domyslnyTag": "Alergia"
   },
   {
+    "id": "przeziebienie",
+    "nazwa": "Przeziębienie",
+    "skrot": "Przeziębienie",
+    "plik": "przeziebienie.json",
+    "domyslnyTag": null
+  },
+  {
     "id": "przeciwgrzybicze-i-przeciwwirusowe",
     "nazwa": "Przeciwgrzybicze i przeciwwirusowe",
     "skrot": "Grzyby/wirusy",

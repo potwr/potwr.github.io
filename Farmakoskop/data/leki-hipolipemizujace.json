@@ -1425,6 +1425,46 @@
         ]
       ],
       "uwagi": "¹ Atorwastatyna 20–40 mg, rosuwastatyna 10–20 mg\n² Atorwastatyna 80 mg, rosuwastatyna 30 lub 40 mg"
+    },
+    {
+      "tytul": "Wpływ leków normolipemizujących na lipidy i lipoproteiny osocza",
+      "podtytul": "Wpływ leków normolipemizujących na stężenie LDL-C, HDL-C i TG",
+      "kolumny": [
+        "Grupa",
+        "LDL-C",
+        "HDL-C",
+        "TG"
+      ],
+      "wiersze": [
+        [
+          "**Statyny**",
+          "↓ 18–60%",
+          "↑ 5–16%",
+          "↓ 10–30%"
+        ],
+        [
+          "**Ezetymib**",
+          "↓ 15–25%",
+          "↑ 2–5%",
+          "—"
+        ],
+        [
+          "**Fibraty**",
+          "↓ 5–20%",
+          "↑ 10–20%",
+          "↓ 25–30%"
+        ]
+      ],
+      "uwagi": "↓ obniżenie, ↑ podwyższenie stężenia w osoczu. Podane zakresy dotyczą całej grupy leków, a nie pojedynczej substancji. Statyny najsilniej obniżają LDL-C, fibraty – TG.",
+      "zrodlo": "Interna Szczeklika, tabela I.E.3‑4 (mp.pl), grudzień 2026 r."
+    }
+  ],
+  "narzedzia": [
+    {
+      "id": "score2",
+      "tytul": "SCORE2 / SCORE2-OP",
+      "opis": "10-letnie ryzyko sercowo-naczyniowe i jego zmiana po interwencjach",
+      "zrodlo": "Servier, Skala SCORE2/SCORE2-OP (karty ESC 2021 dla regionu wysokiego ryzyka), grudzień 2026 r."
     }
   ]
 }

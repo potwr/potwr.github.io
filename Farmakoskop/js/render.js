@@ -21,7 +21,8 @@ var ICONS = {
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
   feedback: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6.5A1.5 1.5 0 0 1 5 5z"/><path d="M12 8.5v3"/><path d="M12 13.4v.1"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
-  doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M13.5 3.5V8h4.5"/><path d="M9.5 12.5h5M9.5 16h5"/>'
+  doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M13.5 3.5V8h4.5"/><path d="M9.5 12.5h5M9.5 16h5"/>',
+  tool: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><rect x="8" y="6.5" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>'
 };
 function icn(name) {
   return '<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -201,7 +202,7 @@ R.TALLY = {
 R.tallyUrl = function (key) { return 'https://tally.so/r/' + R.TALLY[key].id; };
 R.tallyModal = function (key) {
   var f = R.TALLY[key];
-  return '<h2>' + f.title + '</h2><iframe class="feedback-frame" src="https://tally.so/embed/' + f.id + '?alignLeft=1&hideTitle=1" title="' + f.frame + '" loading="lazy"></iframe>' +
+  return '<h2>' + f.title + '</h2><iframe class="feedback-frame" src="https://tally.so/embed/' + f.id + '?alignLeft=1&hideTitle=1" aria-label="' + f.frame + '" loading="lazy"></iframe>' +
     '<div class="modal-actions"><a class="btn btn-ghost left" href="' + R.tallyUrl(key) + '" target="_blank" rel="noopener noreferrer">Otwórz w nowej karcie</a>' +
     '<button class="btn btn-primary" data-act="close-modal">Zamknij</button></div>';
 };
@@ -563,15 +564,30 @@ R.cheatClass = function (v) {
 // ściąga: jedna tabela ({ kolumny, wiersze }) albo kilka obok siebie ({ tabele: [{ kolumny, wiersze }, …] })
 // zwinięta do tytułu (akordeon); open = rozwinięta na starcie
 R.cheat = function (c, i, open) {
+  if (c.zRekordow && R.pz) c = R.pz.expand(c);   // ściąga składana z rekordów (data/przeziebienie.json)
   var body = c.drabina ? R.cheatLadder(c) : c.tabele
     ? '<div class="cheat-multi">' + c.tabele.map(R.cheatTable).join('') + '</div>'
     : c.panel ? '<div class="cheat-with-side">' + R.cheatTable(c) + R.cheatSide(c.panel) + '</div>' : R.cheatTable(c);
-  var meta = c.drabina ? plural(c.drabina.length, 'stopien') :
-    plural((c.tabele || [c]).reduce(function (n, t) { return n + t.wiersze.length; }, 0), 'wiersz');
   return '<details class="card cheat-card" id="sciaga-' + i + '" data-tytul="' + esc(c.tytul) + '"' + (open ? ' open' : '') + '>' +
-    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(c.tytul) + '</span><span class="cheat-meta">' + meta + '</span></summary>' +
+    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(c.tytul) + '</span>' +
+    (c.podtytul ? '<span class="cheat-meta">' + esc(c.podtytul) + '</span>' : '') + '</summary>' +
     '<div class="cheat-body">' + body +
-    (c.uwagi ? '<div class="small muted pre" style="margin-top:8px;white-space:pre-line">' + R.mdInline(c.uwagi) + '</div>' : '') + '</div></details>';
+    (c.uwagi ? '<div class="small muted pre" style="margin-top:8px;white-space:pre-line">' + R.mdInline(c.uwagi) + '</div>' : '') +
+    // zrodlo: osobna linia pod notatkami, oddzielona kreską, np. "ulotki i ChPL (mp.pl, doz.pl), grudzień 2026 r."
+    (c.zrodlo ? '<div class="cheat-src"><b>Źródło:</b> ' + R.mdInline(c.zrodlo) + '</div>' : '') + '</div></details>';
+};
+/* ---------- narzędzia (kalkulatory-formularze) ----------
+   Dane: w pliku kategorii tablica "narzedzia": [{ "id", "tytul", "opis", "zrodlo" }].
+   Sam formularz rejestruje się w R.tools[id] = { render: function (t) { return html; }, bind: function ($root, t) {} }.
+   Bez zarejestrowanego formularza karta pokazuje „w przygotowaniu”. */
+R.tools = {};
+R.tool = function (t, i, open) {
+  var impl = R.tools[t.id];
+  return '<details class="card cheat-card tool-card" id="narzedzie-' + esc(t.id || i) + '" data-tytul="' + esc(t.tytul) + '" data-tool="' + esc(t.id || '') + '"' + (open ? ' open' : '') + '>' +
+    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(t.tytul) + '</span>' +
+    (t.opis ? '<span class="cheat-meta tool-desc">' + esc(t.opis) + '</span>' : '') + '</summary>' +
+    '<div class="cheat-body">' + (impl ? impl.render(t) : '<div class="muted small">Narzędzie w przygotowaniu.</div>') +
+    (t.zrodlo ? '<div class="cheat-src"><b>Źródło:</b> ' + R.mdInline(t.zrodlo) + '</div>' : '') + '</div></details>';
 };
 // drabina (np. analgetyczna): { "drabina": [{ "stopien", "tytul", "tekst" }, …], "przejscie": "…" }
 // stopnie od lewej do prawej, każdy wyżej od poprzedniego; między nimi strzałka z opisem przejścia
@@ -593,11 +609,34 @@ R.cheatSide = function (p) {
     (p.opis ? '<div class="cheat-side-desc">' + R.mdInline(p.opis) + '</div>' : '') +
     '<ul class="cheat-side-grid">' + (p.elementy || []).map(function (e) { return '<li>' + R.mdInline(e) + '</li>'; }).join('') + '</ul></aside>';
 };
+// nagłówek ściągi: jeden wiersz z „kolumny” albo dwa, gdy jest „grupyKolumn”:
+// [{ "tekst": "", "span": 1 }, { "tekst": "Kaszel suchy", "span": 5 }, …] – grupa z pustym tekstem
+// bierze nagłówek z „kolumny” na wysokość obu wierszy (rowspan), pozostałe łączą kolumny (colspan)
+R.cheatHead = function (c) {
+  var th = function (k, attrs) { return '<th' + (attrs || '') + '>' + esc(k).replace(/\n/g, '<br>') + '</th>'; };
+  if (!c.grupyKolumn) return '<thead><tr>' + c.kolumny.map(function (k) { return th(k); }).join('') + '</tr></thead>';
+  var top = '', sub = '', col = 0;
+  c.grupyKolumn.forEach(function (g, gi) {
+    var span = g.span || 1, start = gi ? ' cheat-grp-start' : '';
+    if (!g.tekst) {
+      for (var j = 0; j < span; j++) top += th(c.kolumny[col + j], ' rowspan="2" class="' + (col + j === 0 ? 'sticky' : '') + (j ? '' : start) + '"');
+    } else {
+      top += th(g.tekst, ' colspan="' + span + '" class="cheat-grp' + start + '"');
+      for (var k = 0; k < span; k++) sub += th(c.kolumny[col + k], k ? '' : ' class="' + start.trim() + '"');
+    }
+    col += span;
+  });
+  return '<thead class="cheat-head2"><tr>' + top + '</tr><tr>' + sub + '</tr></thead>';
+};
 R.cheatTable = function (c) {
-  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + '">' +
+  // indeksy kolumn rozpoczynających grupę (pionowa linia między grupami); pierwsza kolumna przyklejona przy przewijaniu
+  var starts = {}, col = 0;
+  (c.grupyKolumn || []).forEach(function (g, gi) { if (gi) starts[col] = 1; col += g.span || 1; });
+  var grpCls = function (i) { return (starts[i] ? ' cheat-grp-start' : '') + (c.grupyKolumn && i === 0 ? ' sticky' : ''); };
+  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + (c.grupyKolumn ? ' cheat-grouped' : '') + '">' +
     // szerokosci: opcjonalne szerokości kolumn, np. ["28%", "30%", "42%"]
     (c.szerokosci ? '<colgroup>' + c.szerokosci.map(function (w) { return '<col style="width:' + esc(w) + '">'; }).join('') + '</colgroup>' : '') +
-    '<thead><tr>' + c.kolumny.map(function (k) { return '<th>' + esc(k).replace(/\n/g, '<br>') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    R.cheatHead(c) + '<tbody>' +
     // kolumnyNaglowkowe: ile pierwszych kolumn to nagłówki wierszy (domyślnie 1)
     c.wiersze.map(function (r) {
       var nh = c.kolumnyNaglowkowe || 1;
@@ -609,8 +648,10 @@ R.cheatTable = function (c) {
         // { "dopisek": "…" } – mniejsza linijka pod wyróżnionym tekstem głównym
         var note = v && typeof v === 'object' ? v.dopisek : '';
         if (note) inner = '<div class="cheat-main">' + inner + '</div><div class="cheat-note">' + R.mdInline(note) + '</div>';
-        var tip = info ? tipAttr('<div class="pre">' + esc(info) + '</div>') + ' style="cursor:help"' : '';
-        return i < nh ? '<th' + tip + '>' + inner + '</th>' : '<td class="' + cls + '"' + tip + '>' + inner + '</td>';
+        // dymek: prosty Markdown (### nagłówek, - lista, **pogrubienie**, *kursywa*, pusta linia = odstęp)
+        var tip = info ? tipAttr('<div class="cheat-tip">' + R.md(info) + '</div>') + ' style="cursor:help"' : '';
+        var gc = grpCls(i);
+        return i < nh ? '<th' + (gc ? ' class="' + gc.trim() + '"' : '') + tip + '>' + inner + '</th>' : '<td class="' + (cls + gc).trim() + '"' + tip + '>' + inner + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</tbody></table></div>';
 };

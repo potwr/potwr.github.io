@@ -100,6 +100,31 @@ Jeśli w formularzu leku wpiszesz nowego producenta, pojawi się wybór kraju i 
 }
 ```
 
+Ściąga może mieć nagłówek dwupoziomowy: `"grupyKolumn": [{ "tekst": "", "span": 1 }, { "tekst": "Kaszel suchy", "span": 5 }, …]`. Grupa z pustym tekstem bierze nagłówek z `kolumny` na wysokość obu wierszy, pozostałe łączą kolejne kolumny pod wspólnym tytułem. Komórka może być obiektem `{ "tekst": "…", "info": "dymek po najechaniu" }`.
+
+Źródło ściągi wpisuj w osobnym polu `"zrodlo": "ulotki i ChPL (mp.pl, doz.pl), grudzień 2026 r."` (bez słowa „Źródło:”, aplikacja dopisze je sama). Pokazuje się zawsze na dole, pod `uwagi`, oddzielone kreską. „Sprawdź bazę” wskazuje ściągi bez źródła.
+
+### Przeziębienie: ściągi z rekordów i narzędzie doboru
+
+Kategoria `przeziebienie` (`data/przeziebienie.json`) nie ma grup leków. Jedynym źródłem prawdy o preparatach jest drzewo `"preparaty"` (na górze pliku); z niego składają się trzy ściągi (katar, kaszel, przeciwgorączkowe) i działa narzędzie „Dobór leczenia przeziębienia u dzieci” (`js/przeziebienie.js`). Zmieniasz preparat w jednym miejscu, a ściąga i narzędzie zmieniają się razem.
+
+```jsonc
+"preparaty": {
+  "kaszel-suchy": {                       // objaw: katar | kaszel-suchy | kaszel-mokry | goraczka
+    "Dekstrometorfan": {                  // substancja (kolumna ściągi)
+      "syrop": {                          // postać (z listy "postaci"); „postać · grupa” łączy pozycje w jedną linię komórki
+        "od 2 lat": [                     // etykieta wiersza ściągi; z niej liczony zakres wieku
+          "**Tussi Drill**",              // pozycja = tekst jak w tabeli: **nazwa** opis
+          {"t": "**DexaPico**", "dodatek": "+ lipa", "wiekDo": "12 lat", "ograniczenie": "na zlecenie lekarza"}
+        ]
+      }
+    }
+  }
+}
+```
+
+Wyjątki wpisujesz tylko przy konkretnej pozycji (obiekt z `"t"`): `wiekOd`, `wiekDo` (np. `"12 lat"`), `masaOd`, `masaDo` (kg), `dodatek`, `skladnik`, `ograniczenie`, `uwaga`. „do N lat” oznacza wiek N lat włącznie. Wpis ściągi w tym samym pliku ma `"zRekordow": { "objaw": [...] }` zamiast `wiersze`, a `kolumny` to obiekty `{ "tekst", "substancja"?, "objaw"?, "postac"? }` (filtr preparatów do kolumny). Dymki z dawkowaniem trzymaj w `"komorki": [{ "wiek", "kolumna", "info" }]`, a ostrzeżenia w `"ostrzezenia": [{ "objaw": [...], "tekst" }]`. „Sprawdź bazę” zgłasza preparat bez pasującej kolumny, z nieznaną postacią lub etykietą wieku.
+
 ## Sortowanie i wyróżnianie producentów
 
 Tryb sortowania wybiera się w filtrach (domyślnie „Preferuj polskich producentów”, potem refundacja). Pozostałe: preferuj refundację, alfabetycznie wg leku lub producenta, cena rosnąco, najniższa dopłata pacjenta. Wyróżnienie tłem polskich producentów (kraj `PL`) włącza się checkboxem w filtrach. Filtr „Producent” to lista wielokrotnego wyboru z wyszukiwarką.
