@@ -8,7 +8,7 @@ var DB = {
   producenci: [],     // data/producenci.json
   ustawienia: {},     // data/ustawienia.json
   icd: { grupy: [] }, // data/icd10.json – ściąga kodów ICD-10
-  ogolne: { sciagi: [] }, // data/sciagi-ogolne.json – ściągi niezwiązane z kategorią leków
+  ogolne: { sciagi: [], narzedzia: [] }, // data/sciagi-ogolne.json – ściągi i narzędzia niezwiązane z kategorią leków
   kat: {},            // id kategorii -> zawartość pliku kategorii
   original: {},       // plik -> tekst JSON z dysku (do wykrywania zmian)
   dirty: {},          // plik -> true (zmienione w trybie edycji)
@@ -562,6 +562,11 @@ DB.buildSearch = function () {
     idx.push({ type: 'Ściąga', label: c.tytul, sub: 'Inne', key: norm(c.tytul + ' sciaga tabela'),
       href: '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i, rank: 2 });
   });
+  (DB.ogolne.narzedzia || []).forEach(function (t) {
+    if (!t.tytul) return;
+    idx.push({ type: 'Narzędzie', label: t.tytul, sub: 'Inne', key: norm(t.tytul + ' ' + (t.opis || '') + ' narzedzie kalkulator'),
+      href: '#/narzedzia?narzedzie=' + encodeURIComponent(t.id), rank: 2 });
+  });
   DB.kategorie.forEach(function (k) {
     // ściągi (tabele) – wyszukiwalne po tytule
     ((DB.kat[k.id] || {}).sciagi || []).forEach(function (c, i) {
@@ -667,6 +672,9 @@ DB.validate = function () {
   if (window.R && R.pz) R.pz.problems().forEach(function (p) { add('err', 'Przeziębienie › ' + p[0], p[1], '#/k/przeziebienie?tab=sciagi'); });
   (DB.ogolne.sciagi || []).forEach(function (c, i) {
     if (!c.zrodlo) add('info', 'Inne › Ściąga „' + c.tytul + '”', 'Ściąga bez źródła', '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i);
+  });
+  (DB.ogolne.narzedzia || []).forEach(function (t) {
+    if (!t.zrodlo) add('info', 'Inne › Narzędzie „' + t.tytul + '”', 'Narzędzie bez źródła', '#/narzedzia?narzedzie=' + encodeURIComponent(t.id));
   });
   DB.producenci.forEach(function (p) {
     var href = '#/producent/' + p.id;

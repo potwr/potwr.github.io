@@ -694,7 +694,7 @@ App.toolSections = function () {
     var own = ((DB.kat[k.id] || {}).narzedzia || []).filter(function (t) { return !t.odnosnik; });
     var ids = own.map(function (t) { return t.id; });
     return { id: k.id, nazwa: k.nazwa, href: '#/k/' + k.id + '?tab=narzedzia', list: DB.narzedzia(k.id).filter(function (t) { return ids.indexOf(t.id) >= 0; }) };
-  }).filter(function (s) { return s.list.length; });
+  }).concat([{ id: OGOLNE_ID, nazwa: 'Inne', href: '', list: DB.ogolne.narzedzia || [] }]).filter(function (s) { return s.list.length; });
 };
 
 /* spis wszystkich narzędzi (kalkulatorów), pogrupowany wg kategorii; karty rozwijane na miejscu */
@@ -706,7 +706,7 @@ App.viewTools = function (q) {
     '<div class="sub">' + plural(n, 'narzedzie') + ' w ' + (secs.length === 1 ? '1 sekcji' : plural(secs.length, 'sekcja')) + ' · kalkulatory i formularze</div></div></div>';
   if (!n) return h + '<div class="empty">Brak narzędzi w bazie.</div>';
   return h + secs.map(function (s) {
-    return '<div class="section-title"><h2><a href="' + s.href + '">' + esc(s.nazwa) + '</a></h2><span class="line"></span></div>' +
+    return '<div class="section-title"><h2>' + (s.href ? '<a href="' + s.href + '">' + esc(s.nazwa) + '</a>' : esc(s.nazwa)) + '</h2><span class="line"></span></div>' +
       '<div class="tool-list" data-kat="' + s.id + '">' + s.list.map(function (t, i) {
         return R.tool(t, i, n === 1 || q.narzedzie === t.id);
       }).join('') + '</div>';
