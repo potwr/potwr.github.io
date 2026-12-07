@@ -881,6 +881,12 @@
       "tytul": "Wiek ciążowy",
       "opis": "Tydzień i dzień ciąży z terminu porodu (USG), trymestr oraz okna szczepień w ciąży",
       "zrodlo": "ChPL Abrysvo (EMA), informacje PSSE o bezpłatnym szczepieniu przeciw krztuścowi kobiet w ciąży (gov.pl), Medycyna Praktyczna, grudzień 2026 r."
+    },
+    {
+      "id": "kalendarz-doroslych",
+      "tytul": "Kalendarz szczepień dorosłych",
+      "opis": "Szczepienia zalecane w zależności od wieku pacjenta (19–26, 27–49, 50–59, 60–64, 65+), z przypisami o grupach ryzyka",
+      "zrodlo": "Kalendarz szczepień dorosłych PTMR i Fundacji My Pacjenci (Komunikat GIS o PSO na 2024 r., Tomasiewicz 2020, szczepienia.pzh.gov.pl, ChPL, CDC) oraz kalendarz szczepienia.info (Narodowy Program Zdrowia 2021–2025, Ministerstwo Zdrowia), grudzień 2026 r."
     }
   ]
 }

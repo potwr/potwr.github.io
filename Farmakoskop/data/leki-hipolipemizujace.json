@@ -1464,7 +1464,13 @@
       "id": "score2",
       "tytul": "SCORE2 / SCORE2-OP",
       "opis": "10-letnie ryzyko sercowo-naczyniowe i jego zmiana po interwencjach",
-      "zrodlo": "Servier, Skala SCORE2/SCORE2-OP (karty ESC 2021 dla regionu wysokiego ryzyka), grudzień 2026 r."
+      "zrodlo": "Skala SCORE2/SCORE2-OP (karty ESC 2021 dla regionu wysokiego ryzyka), grudzień 2026 r."
+    },
+    {
+      "id": "score2-modyfikatory",
+      "tytul": "Stany nieuwzględniane w SCORE2 i SCORE2-OP",
+      "opis": "Czynniki, które przy ryzyku na granicy kategorii przesuwają pacjenta wyżej",
+      "zrodlo": "Wytyczne ESC dotyczące prewencji chorób sercowo-naczyniowych 2021, grudzień 2026 r."
     }
   ]
 }

@@ -4316,6 +4316,10 @@
     {
       "id": "score2",
       "odnosnik": "leki-hipolipemizujace"
+    },
+    {
+      "id": "score2-modyfikatory",
+      "odnosnik": "leki-hipolipemizujace"
     }
   ]
 }
