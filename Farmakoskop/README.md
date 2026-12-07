@@ -21,8 +21,6 @@ Przeglądarka nie wczyta plików JSON, gdy `index.html` otworzysz dwuklikiem (`f
 
 Każdy kolejny commit z podmienionymi plikami `data/*.json` automatycznie aktualizuje stronę.
 
-> Plik `Farmakologia.xlsx` nie jest potrzebny aplikacji. Jeśli repozytorium ma być publiczne, możesz go nie dodawać (np. przez `.gitignore`).
-
 ## Struktura
 
 ```
@@ -38,7 +36,6 @@ data/producenci.json  producenci (id, nazwa, kod kraju)
 data/kraje.json       kody krajów → nazwa, flaga, czy UE
 data/ustawienia.json  tagi rozpoznań
 data/icd10.json       ściąga kodów ICD-10 (grupy → kod, nazwa, notatka, tagi rozpoznań)
-tools/xlsx_to_json.py jednorazowa migracja z Excela (+ raport_migracji.md)
 ```
 
 ## Jak dodać lek, wskazanie albo producenta
@@ -129,10 +126,10 @@ Wyjątki wpisujesz tylko przy konkretnej pozycji (obiekt z `"t"`): `wiekOd`, `wi
 
 Tryb sortowania wybiera się w filtrach (domyślnie „Preferuj polskich producentów”, potem refundacja). Pozostałe: preferuj refundację, alfabetycznie wg leku lub producenta, cena rosnąco, najniższa dopłata pacjenta. Wyróżnienie tłem polskich producentów (kraj `PL`) włącza się checkboxem w filtrach. Filtr „Producent” to lista wielokrotnego wyboru z wyszukiwarką.
 
-## Ponowna migracja z Excela
+## Publikacja zmian (lokalnie)
+
+Strona leży w podfolderze `Farmakoskop/` repozytorium `potwr/potwr.github.io`. Skrypt `tools/publikuj.sh` kopiuje projekt do świeżego klona, pomija pliki robocze (`tools/`, `.impeccable/`, `.vscode/`, `.gitignore`), pokazuje listę zmian i po potwierdzeniu robi commit oraz push:
 
 ```
-python3 tools/xlsx_to_json.py Farmakologia.xlsx data
+tools/publikuj.sh "kalkulator eGFR"
 ```
-
-**Uwaga:** skrypt nadpisuje pliki kategorii i `producenci.json`. Zmiany wprowadzone potem w aplikacji (np. poprawione etykiety i tagi wskazań) zostałyby utracone. Skrypt służy do jednorazowego przeniesienia danych. `ustawienia.json` nie jest nadpisywany. Raport z niespójnościami trafia do `tools/raport_migracji.md`.

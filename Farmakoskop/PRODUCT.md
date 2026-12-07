@@ -50,8 +50,7 @@ Baza jest prowadzona przez praktykującego lekarza pod jego sposób pracy. Wskaz
 
 ## Evidence on Hand
 
-- Rzeczywista baza w `data/*.json`, zmigrowana z `Farmakologia.xlsx`. Przy migracji było ok. 435 leków i 73 producentów; kolejne kategorie dodano później. Raport niespójności: `tools/raport_migracji.md`.
-- `Farmakologia.xlsx` to źródło historyczne, którego aplikacja nie używa. Nie musi trafić do publicznego repozytorium.
+- Rzeczywista baza w `data/*.json`, zmigrowana z Excela (plik usunięty). Przy migracji było ok. 435 leków i 73 producentów; kolejne kategorie dodano później. Raport niespójności: `tools/raport_migracji.md`.
 - Brak opinii użytkowników, statystyk, logo i materiałów prasowych. Niczego takiego nie wolno wymyślać. Daty aktualności obwieszczenia ani źródła danych też nie wolno dopisywać bez potwierdzenia.
 
 ## Product Principles

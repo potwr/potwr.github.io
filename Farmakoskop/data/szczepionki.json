@@ -874,5 +874,13 @@
       ],
       "uwagi": "Proponowane wskazania do 50% refundacji rekombinowanej szczepionki przeciwko półpaścowi (Shingrix) po ukończeniu 65. roku życia z grupy zwiększonego ryzyka półpaśca.\nOpracowano na podstawie 1. i 3. pozycji piśmiennictwa.\nGFR – wskaźnik przesączania kłębuszkowego."
     }
+  ],
+  "narzedzia": [
+    {
+      "id": "wiek-ciazowy",
+      "tytul": "Wiek ciążowy",
+      "opis": "Tydzień i dzień ciąży z terminu porodu (USG), trymestr oraz okna szczepień w ciąży",
+      "zrodlo": "ChPL Abrysvo (EMA), informacje PSSE o bezpłatnym szczepieniu przeciw krztuścowi kobiet w ciąży (gov.pl), Medycyna Praktyczna, grudzień 2026 r."
+    }
   ]
 }
