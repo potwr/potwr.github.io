@@ -633,13 +633,14 @@ R.cheatTable = function (c) {
   var starts = {}, col = 0;
   (c.grupyKolumn || []).forEach(function (g, gi) { if (gi) starts[col] = 1; col += g.span || 1; });
   var grpCls = function (i) { return (starts[i] ? ' cheat-grp-start' : '') + (c.grupyKolumn && i === 0 ? ' sticky' : ''); };
-  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + (c.grupyKolumn ? ' cheat-grouped' : '') + '">' +
+  return '<div class="table-wrap"><table class="tbl cheat' + (c.kolumnyNaglowkowe ? ' cheat-rowheads' : '') + (c.grupyKolumn ? ' cheat-grouped' : '') + (c.paski ? ' cheat-striped' : '') + '">' +
+    // paski: true – co drugi wiersz z lekkim tłem (długie listy tekstu)
     // szerokosci: opcjonalne szerokości kolumn, np. ["28%", "30%", "42%"]
     (c.szerokosci ? '<colgroup>' + c.szerokosci.map(function (w) { return '<col style="width:' + esc(w) + '">'; }).join('') + '</colgroup>' : '') +
     R.cheatHead(c) + '<tbody>' +
-    // kolumnyNaglowkowe: ile pierwszych kolumn to nagłówki wierszy (domyślnie 1)
+    // kolumnyNaglowkowe: ile pierwszych kolumn to nagłówki wierszy (domyślnie 1; 0 = sama lista bez nagłówków wierszy)
     c.wiersze.map(function (r) {
-      var nh = c.kolumnyNaglowkowe || 1;
+      var nh = c.kolumnyNaglowkowe != null ? c.kolumnyNaglowkowe : 1;
       return '<tr>' + r.map(function (v, i) {
         // komórka: tekst albo { "tekst": "…", "dopisek": "…", "info": "dymek po najechaniu", "kolor": "niebieski|zolty|pomaranczowy|rozowy|czerwony|zielony" }
         var txt = v && typeof v === 'object' ? v.tekst : v, info = v && typeof v === 'object' ? v.info : '';
@@ -659,14 +660,39 @@ R.cheatTable = function (c) {
 /* ---------- prosty Markdown dla treści wskazań ----------
    **pogrubienie**, *kursywa*, ==wyróżnienie==, ### nagłówek,
    "- " lista, wcięcie (2+ spacje) = podpunkt, pusta linia = odstęp,
-   [tekst](#/k/…) – link wewnątrz aplikacji (tylko adresy zaczynające się od „#/”) */
+   [tekst](#/k/…) – link wewnątrz aplikacji (tylko adresy zaczynające się od „#/”),
+   {{tekst|dymek}} – podkreślony kropkami tekst z dymkiem po najechaniu (zamiast przypisu);
+   dymek to pełny Markdown (lista „- ”, pogrubienie, \n) i może zawierać własne {{…|…}} (dymek w dymku) */
+R.mdTips = function (s, tips) {
+  var out = '', i = 0;
+  while (i < s.length) {
+    var a = s.indexOf('{{', i);
+    if (a < 0) { out += s.slice(i); break; }
+    // dopasuj zamykające }} z uwzględnieniem zagnieżdżeń; podział na tekst|dymek przy pierwszym | na poziomie 1
+    var d = 0, j = a, bar = -1, end = -1;
+    while (j < s.length) {
+      if (s.substr(j, 2) === '{{') { d++; j += 2; continue; }
+      if (s.substr(j, 2) === '}}') { d--; if (!d) { end = j; break; } j += 2; continue; }
+      if (s[j] === '|' && d === 1 && bar < 0) bar = j;
+      j++;
+    }
+    if (end < 0 || bar < 0) { out += s.slice(i, a + 2); i = a + 2; continue; }
+    tips.push('<span class="md-tip"' + tipAttr('<div class="cheat-tip">' + R.md(s.slice(bar + 1, end)) + '</div>') + '>' + R.mdInline(s.slice(a + 2, bar)) + '</span>');
+    out += s.slice(i, a) + '\u0000' + (tips.length - 1) + '\u0000';
+    i = end + 2;
+  }
+  return out;
+};
 R.mdInline = function (s) {
+  var tips = [];
+  s = R.mdTips(String(s == null ? '' : s), tips);
   return esc(s)
     .replace(/\[([^\]]+)\]\((#\/[\w\/.?=&;,-]*)\)/g, '<a class="md-link" href="$2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>')
     .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<i>$2</i>')
-    .replace(/(^|[^_\w])_(?!\s)(.+?)_(?!\w)/g, '$1<i>$2</i>');
+    .replace(/(^|[^_\w])_(?!\s)(.+?)_(?!\w)/g, '$1<i>$2</i>')
+    .replace(/\u0000(\d+)\u0000/g, function (m, n) { return tips[n]; });
 };
 R.mdLine = function (line) {
   var m = line.match(/^(\s*)([-–•*])\s+(.*)$/);

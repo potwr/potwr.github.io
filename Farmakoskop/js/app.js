@@ -799,15 +799,18 @@ App.closeSubModal = function () { $('#modal-sub').prop('hidden', true).find('.mo
 App.showTip = function (el) {
   var html = $(el).attr('data-tip');
   if (!html) return;
-  var $t = $('#tip').html(html).prop('hidden', false);
+  // dymek w dymku (np. rozwinięcie skrótu w treści przypisu) – drugi poziom #tip2, pierwszy zostaje
+  var nested = !!$(el).closest('#tip').length;
+  if (!nested) $('#tip2').prop('hidden', true);
+  var $t = $(nested ? '#tip2' : '#tip').html(html).prop('hidden', false);
   var r = el.getBoundingClientRect(), tw = $t.outerWidth(), th = $t.outerHeight();
   var left = Math.min(Math.max(8, r.left), window.innerWidth - tw - 8);
   var top = r.bottom + 6;
   if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 6);
   $t.css({ left: left, top: top });
-  App.tipEl = el;
+  if (nested) App.tip2El = el; else App.tipEl = el;
 };
-App.hideTip = function () { $('#tip').prop('hidden', true); App.tipEl = null; };
+App.hideTip = function () { $('#tip, #tip2').prop('hidden', true); App.tipEl = App.tip2El = null; };
 
 /* ---------- wyszukiwarka ---------- */
 App.searchSel = 0;
@@ -953,9 +956,18 @@ $(function () {
     App.showTip(this);
   }).on('mouseleave', '[data-tip]', function () {
     var el = this;
-    setTimeout(function () { if (App.tipEl === el && !$('#tip').is(':hover')) App.hideTip(); }, 120);
+    setTimeout(function () {
+      if (App.tip2El === el && !$('#tip2').is(':hover')) { $('#tip2').prop('hidden', true); App.tip2El = null; }
+      if (App.tipEl === el && !$('#tip, #tip2').is(':hover')) App.hideTip();
+    }, 120);
   });
-  $('#tip').on('mouseleave', App.hideTip);
+  $('#tip').on('mouseleave', function () { setTimeout(function () { if (!$('#tip, #tip2').is(':hover')) App.hideTip(); }, 120); });
+  $('#tip2').on('mouseleave', function () {
+    setTimeout(function () {
+      if (!$('#tip').is(':hover')) App.hideTip();
+      else if (!$(App.tip2El).is(':hover')) { $('#tip2').prop('hidden', true); App.tip2El = null; }
+    }, 120);
+  });
 
   // ucięte nazwy grup w pasku bocznym
   $(document).on('mouseenter focusin', '.nav-sub .nav-link', function () { App.navFlyShow(this); })
@@ -964,7 +976,7 @@ $(function () {
   $(window).on('resize', App.navFlyHide);
   $(document).on('touchstart', function (ev) {
     var el = $(ev.target).closest('[data-tip]')[0];
-    if (!el && !$(ev.target).closest('#tip').length) App.hideTip();
+    if (!el && !$(ev.target).closest('#tip, #tip2').length) App.hideTip();
   });
 
   // filtry

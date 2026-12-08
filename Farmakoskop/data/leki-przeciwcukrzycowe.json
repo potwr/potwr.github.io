@@ -2000,6 +2000,64 @@
           "Pozostali pacjenci, w tym osoby z cukrzycą w wieku >65. roku życia, u których przewiduje się przeżycie dłuższe niż 10 lat"
         ]
       ]
+    },
+    {
+      "tytul": "Kategorie ryzyka sercowo-naczyniowego i docelowe LDL-C",
+      "podtytul": "Kryteria kategorii ryzyka i docelowe stężenie cholesterolu LDL",
+      "kolumny": [
+        "Kategoria ryzyka",
+        "Kryteria",
+        "Docelowe stężenie LDL-C"
+      ],
+      "szerokosci": [
+        "16%",
+        "62%",
+        "22%"
+      ],
+      "wiersze": [
+        [
+          "**Ekstremalne**",
+          "– {{ChSN|choroba sercowo-naczyniowa}} na podłożu miażdżycy z nawracającymi zdarzeniami naczyniowymi przy przyjmowaniu statyny w maksymalnej tolerowanej dawce\n– miażdżyca w wielu łożyskach tętniczych (np. choroba wieńcowa i choroba tętnic obwodowych)",
+          {
+            "tekst": "**<1,0 mmol/l**\n(40 mg/dl)",
+            "kolor": "czerwony"
+          }
+        ],
+        [
+          "**{{Bardzo duże|Dotyczy prewencji pierwotnej i wtórnej.}}**",
+          "– {{ChSN|choroba sercowo-naczyniowa}} na podłożu miażdżycy {{udokumentowana klinicznie|przebyty ostry zespół wieńcowy (zawał serca lub niestabilna dławica piersiowa), przewlekły zespół wieńcowy, rewaskularyzacja wieńcowa lub zabieg rewaskularyzacji innych tętnic, udar mózgu lub napad przemijającego niedokrwienia mózgu, choroba tętnic obwodowych}} lub {{udokumentowana jednoznacznie na podstawie badań obrazowych|istotne blaszki miażdżycowe (tj. zwężające światło o >50%) w koronarografii, USG tętnic szyjnych lub udowych lub angio-TK tętnic wieńcowych, lub znacznie zwiększony wskaźnik uwapnienia tętnic wieńcowych (tj. >300); nie obejmuje takich wskaźników jak grubość kompleksu błony wewnętrznej i środkowej tętnicy szyjnej}}\n– cukrzyca z {{uszkodzeniem narządowym|mikroalbuminuria, retinopatia lub neuropatia}} lub z ≥3 głównymi czynnikami ryzyka s-n (palenie tytoniu, dyslipidemia lub nadciśnienie tętnicze) lub cukrzyca typu 1 o wczesnym początku (trwająca >20 lat)\n– hipercholesterolemia rodzinna z {{ChSN|choroba sercowo-naczyniowa}} na podłożu miażdżycy lub z innym głównym czynnikiem ryzyka\n– ciężka PChN (GFR <30 ml/min/1,73 m²)\n– ryzyko bardzo duże w skali SCORE2, SCORE2-OP lub innej skali ryzyka",
+          {
+            "tekst": "**<1,4 mmol/l**\n(55 mg/dl)",
+            "kolor": "rozowy"
+          }
+        ],
+        [
+          "**Duże**",
+          "– znacznie nasilony pojedynczy czynnik ryzyka, szczególnie stężenie cholesterolu całkowitego >8 mmol/l (310 mg/dl) lub LDL-C >4,9 mmol/l (190 mg/dl), lub ciśnienie tętnicze ≥180/110 mm Hg\n– chorzy na cukrzycę bez {{uszkodzeniem narządowym|mikroalbuminuria, retinopatia lub neuropatia}}, z cukrzycą od ≥10 lat lub z dodatkowym czynnikiem ryzyka\n– hipercholesterolemia rodzinna bez innych głównych czynników ryzyka\n– umiarkowana PChN (GFR 30–59 ml/min/1,73 m²)\n– ryzyko duże w skali SCORE2, SCORE2-OP lub innej skali ryzyka",
+          {
+            "tekst": "**<1,8 mmol/l**\n(70 mg/dl)\ni zmniejszenie {{stężenia wyjściowego|Wartość wyjściowa odnosi się do stężenia LDL-C u osoby nieprzyjmującej żadnych leków hipolipemizujących; u osób, które przyjmują takie leki, należy oszacować, jakie było wyjściowe stężenie LDL-C (bez leczenia) na podstawie średniej skuteczności danego leku lub skojarzenia leków zmniejszających stężenie LDL-C.}} o ≥50%",
+            "kolor": "pomaranczowy"
+          }
+        ],
+        [
+          "**Umiarkowane**",
+          "– ryzyko umiarkowane w skali SCORE2, SCORE2-OP lub innej skali ryzyka\n– młodzi chorzy na cukrzycę (<35. rż. w cukrzycy typu 1 i <50. rż. w cukrzycy typu 2) od <10 lat, bez innych czynników ryzyka",
+          {
+            "tekst": "**<2,6 mmol/l**\n(100 mg/dl)",
+            "kolor": "zolty"
+          }
+        ],
+        [
+          "**Małe**",
+          "wynik w skali SCORE2 lub SCORE2-OP <2%",
+          {
+            "tekst": "**<3,0 mmol/l**\n(116 mg/dl)",
+            "kolor": "zielony"
+          }
+        ]
+      ],
+      "uwagi": "**Uwaga:** zobacz dodatkowe czynniki modyfikujące ryzyko sercowo-naczyniowe: [Stany nieuwzględniane w SCORE2 i SCORE2-OP](#/k/leki-hipolipemizujace?tab=sciagi&sciaga=5).\nW przypadku obecności tych czynników u pacjenta z ryzykiem na granicy dwóch kategorii przydziel go do wyższej kategorii ryzyka sercowo-naczyniowego.",
+      "zrodlo": "Wytyczne ESC i EAS (2025), grudzień 2026 r."
     }
   ]
 }
