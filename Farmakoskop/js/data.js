@@ -76,9 +76,9 @@ function substCount(g) {
   return plural(g.substancje.length, g.typ === 'zlozone' ? 'polaczenie' : 'substancja');
 }
 
-/* skrót klawiszowy wg systemu: „Ctrl + K” albo „Cmd + K” na Macu */
+/* skrót klawiszowy wg systemu: „Ctrl + K” albo „⌘K” na Macu */
 var IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
-var MOD_KEY = IS_MAC ? 'Cmd' : 'Ctrl';
+var KBD_SEARCH = IS_MAC ? '⌘K' : 'Ctrl + K';
 
 /* ---------- wczytywanie ---------- */
 DB.fileOfKat = function (katId) { return katId + '.json'; };

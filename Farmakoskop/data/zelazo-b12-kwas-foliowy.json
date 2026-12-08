@@ -26,6 +26,22 @@
       "typ": "mono",
       "wskazania": [],
       "substancje": []
+    },
+    {
+      "id": "potas",
+      "nazwa": "Potas",
+      "skrot": "Potas",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
+    },
+    {
+      "id": "witamina-d",
+      "nazwa": "Witamina D",
+      "skrot": "Witamina D",
+      "typ": "mono",
+      "wskazania": [],
+      "substancje": []
     }
   ],
   "sciagi": []

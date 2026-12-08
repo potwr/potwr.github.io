@@ -219,7 +219,7 @@ App.navFlyHide = function () { if (App.$navFly) { App.$navFly.remove(); App.$nav
 
 /* wskazówka skrótu w polu wyszukiwania (tylko z klawiaturą, znika po kliknięciu w pole) */
 App.kbdHint = function () {
-  return '<span class="kbd-hint" aria-hidden="true"><span class="kbd">/</span><span class="kbd">' + MOD_KEY + ' + K</span></span>';
+  return '<span class="kbd-hint" aria-hidden="true"><span class="kbd">/</span><span class="kbd">' + KBD_SEARCH + '</span></span>';
 };
 
 /* ---------- widoki ---------- */
@@ -951,21 +951,42 @@ $(function () {
   });
 
   // dymki: najechanie (mysz) lub dotknięcie
+  // czy kursor jest nad elementem (selektor albo element); natywne matches, bo jQuery 3.7 rzuca błąd przy .is(':hover'),
+  // gdy wynik jest fałszywy – wyjątek w setTimeout przerywał chowanie dymka i dymek zostawał na ekranie
+  function hov(x) {
+    if (!x) return false;
+    var els = typeof x === 'string' ? document.querySelectorAll(x) : [x];
+    return Array.prototype.some.call(els, function (e) { return e.matches(':hover'); });
+  }
   $(document).on('mouseenter', '[data-tip]', function (ev) {
     if (ev.originalEvent && ev.originalEvent.pointerType === 'touch') return;
     App.showTip(this);
   }).on('mouseleave', '[data-tip]', function () {
     var el = this;
     setTimeout(function () {
-      if (App.tip2El === el && !$('#tip2').is(':hover')) { $('#tip2').prop('hidden', true); App.tip2El = null; }
-      if (App.tipEl === el && !$('#tip, #tip2').is(':hover')) App.hideTip();
+      if (App.tip2El === el && !hov('#tip2')) { $('#tip2').prop('hidden', true); App.tip2El = null; }
+      if (App.tipEl === el && !hov('#tip, #tip2')) App.hideTip();
     }, 120);
   });
-  $('#tip').on('mouseleave', function () { setTimeout(function () { if (!$('#tip, #tip2').is(':hover')) App.hideTip(); }, 120); });
+  // zabezpieczenie: mouseleave nie przychodzi, gdy element pod kursorem zniknie z DOM (przerysowanie widoku,
+  // zwinięcie karty) albo przesunie się spod kursora przy przewijaniu – wtedy dymek chowamy przy ruchu myszy poza nim
+  var tipGuard = null;
+  function tipStale(t) {
+    if ($('#tip').prop('hidden') && $('#tip2').prop('hidden')) return false;
+    var $own = $(t).closest('[data-tip], #tip, #tip2');
+    return !$own.length || ($own[0] !== App.tipEl && $own[0] !== App.tip2El && !$own.is('#tip, #tip2'));
+  }
+  $(document).on('mousemove', function (ev) {
+    if (tipGuard || !tipStale(ev.target)) return;
+    var t = ev.target;
+    tipGuard = setTimeout(function () { tipGuard = null; if (tipStale(t) && !hov('#tip, #tip2')) App.hideTip(); }, 150);
+  });
+  $(window).on('scroll', function () { if (App.tipEl && !hov(App.tipEl)) App.hideTip(); });
+  $('#tip').on('mouseleave', function () { setTimeout(function () { if (!hov('#tip, #tip2')) App.hideTip(); }, 120); });
   $('#tip2').on('mouseleave', function () {
     setTimeout(function () {
-      if (!$('#tip').is(':hover')) App.hideTip();
-      else if (!$(App.tip2El).is(':hover')) { $('#tip2').prop('hidden', true); App.tip2El = null; }
+      if (!hov('#tip')) App.hideTip();
+      else if (!hov(App.tip2El)) { $('#tip2').prop('hidden', true); App.tip2El = null; }
     }, 120);
   });
 
