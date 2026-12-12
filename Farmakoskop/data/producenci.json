@@ -5,6 +5,11 @@
     "kraj": "IL"
   },
   {
+    "id": "activlab-pharma",
+    "nazwa": "Activlab Pharma",
+    "kraj": "PL"
+  },
+  {
     "id": "adamed",
     "nazwa": "Adamed",
     "kraj": "PL"
@@ -105,11 +110,6 @@
     "kraj": "DE"
   },
   {
-    "id": "dr-max-pharma",
-    "nazwa": "Dr. Max Pharma",
-    "kraj": "CZ"
-  },
-  {
     "id": "egis",
     "nazwa": "EGIS",
     "kraj": "HU"
@@ -150,6 +150,11 @@
     "kraj": "AT"
   },
   {
+    "id": "galena",
+    "nazwa": "Galena",
+    "kraj": "PL"
+  },
+  {
     "id": "gedeon-richter",
     "nazwa": "Gedeon Richter",
     "kraj": "HU"
@@ -173,11 +178,6 @@
     "id": "holsten",
     "nazwa": "Holsten",
     "kraj": "DE"
-  },
-  {
-    "id": "johnson-johnson",
-    "nazwa": "Johnson & Johnson",
-    "kraj": "US"
   },
   {
     "id": "karo-pharma",
@@ -225,6 +225,11 @@
     "kraj": "US"
   },
   {
+    "id": "mip-pharma",
+    "nazwa": "MIP Pharma",
+    "kraj": "DE"
+  },
+  {
     "id": "molteni",
     "nazwa": "Molteni",
     "kraj": "IT"
@@ -260,6 +265,16 @@
     "kraj": "DK"
   },
   {
+    "id": "olimp-labs",
+    "nazwa": "Olimp Laboratories",
+    "kraj": "PL"
+  },
+  {
+    "id": "organon",
+    "nazwa": "Organon",
+    "kraj": "US"
+  },
+  {
     "id": "orion",
     "nazwa": "Orion",
     "kraj": "FI"
@@ -288,6 +303,11 @@
     "id": "pharmaswiss",
     "nazwa": "PharmaSwiss",
     "kraj": "CH"
+  },
+  {
+    "id": "pierre-fabre",
+    "nazwa": "Pierre Fabre",
+    "kraj": "FR"
   },
   {
     "id": "polfa-tarchomin",
@@ -333,11 +353,6 @@
     "id": "recordati",
     "nazwa": "Recordati",
     "kraj": "IT"
-  },
-  {
-    "id": "roche",
-    "nazwa": "Roche",
-    "kraj": "CH"
   },
   {
     "id": "s-lab",
@@ -395,14 +410,19 @@
     "kraj": "JP"
   },
   {
-    "id": "taro",
-    "nazwa": "Taro",
-    "kraj": "IL"
+    "id": "teofarma",
+    "nazwa": "Teofarma",
+    "kraj": "IT"
   },
   {
     "id": "teva",
     "nazwa": "Teva",
     "kraj": "IL"
+  },
+  {
+    "id": "tillomed-pharma",
+    "nazwa": "Tillomed Pharma",
+    "kraj": "IN"
   },
   {
     "id": "upsa",
@@ -473,5 +493,15 @@
     "id": "worwag",
     "nazwa": "Wörwag Pharma",
     "kraj": "DE"
+  },
+  {
+    "id": "janssen-cilag",
+    "nazwa": "Janssen-Cilag",
+    "kraj": "US"
+  },
+  {
+    "id": "roche",
+    "nazwa": "Roche",
+    "kraj": "CH"
   }
 ]
