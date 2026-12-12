@@ -22,7 +22,9 @@ var ICONS = {
   feedback: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6.5A1.5 1.5 0 0 1 5 5z"/><path d="M12 8.5v3"/><path d="M12 13.4v.1"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
   doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M13.5 3.5V8h4.5"/><path d="M9.5 12.5h5M9.5 16h5"/>',
-  tool: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><rect x="8" y="6.5" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>'
+  tool: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><rect x="8" y="6.5" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/>',
+  patient: '<path d="M7 3.5h10a1 1 0 0 1 1 1V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="9.5" r="2.5"/><path d="M8.5 16.5c.6-1.9 2-2.8 3.5-2.8s2.9.9 3.5 2.8"/>',
+  print: '<path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/><path d="M16.5 11.5h.01"/>'
 };
 function icn(name) {
   return '<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -95,6 +97,10 @@ R.seniorTip = function (e) {
   if (e.l.seniorUwaga) h += '<div class="pre muted">' + esc(e.l.seniorUwaga) + '</div>';
   return h;
 };
+R.otcBadge = function (l) {
+  if (l.sd) return '<span class="badge otc-badge"' + tipAttr('<b>SD</b> – suplement diety') + '>SD</span>';
+  return l.otc ? '<span class="badge otc-badge"' + tipAttr('<b>OTC</b> – lek bez recepty') + '>OTC</span>' : '';
+};
 R.senior = function (e) {
   var si = DB.seniorInfo(e.l), h = '';
   if (si.typ === 'full') h += '<span class="badge s-badge s-full"' + tipAttr(R.seniorTip(e)) + '>S</span>';
@@ -137,7 +143,7 @@ R.searchBadges = function (it) {
         .sort(function (a, b) { return DB.levelRank(a) - DB.levelRank(b); })
         .forEach(function (lv) { h += R.levelBadge(lv); });
     } else h += R.levelBadge('100%', NOREF_TIP);
-    h += R.senior(e) + R.kidney(e.s);
+    h += R.otcBadge(e.l) + R.senior(e) + R.kidney(e.s);
   } else if (it.subst) h += R.kidney(it.subst);
   return h ? '<span class="sr-badges">' + h + '</span>' : '';
 };
@@ -315,10 +321,11 @@ R.drugRow = function (e, o) {
     extra = '<div class="vacc-extra">' + parts.join('<span>·</span>') + '</div>';
   }
   return '<div class="' + cls + '" data-uid="' + esc(e.uid) + '">' +
-    '<div class="drug-name">' + R.words(l.nazwa) +
+    '<div class="drug-name"><div class="dn">' + R.words(l.nazwa) +
     (l.wariant ? ' <span class="var">' + R.words(l.wariant) + '</span>' : '') +
+    (l.otc || l.sd ? ' ' + R.otcBadge(l) : '') +
     (l.uwagi ? ' <span class="info-dot"' + tipAttr('<div class="pre">' + esc(l.uwagi) + '</div>') + '>ⓘ</span>' : '') +
-    (o.showSubst ? '<div class="var">' + esc(e.s.nazwa) + '</div>' : '') + '</div>' +
+    (o.showSubst ? '<div class="var">' + esc(e.s.nazwa) + '</div>' : '') + '</div></div>' +
     '<div class="chpl-cell">' + R.chplLink(e) + '</div>' +
     R.prod(l.producent) +
     (e.g.typ === 'szczepionki' ? R.schedule(l) : R.doses(l)) +
@@ -576,6 +583,39 @@ R.cheat = function (c, i, open) {
     // zrodlo: osobna linia pod notatkami, oddzielona kreską, np. "ulotki i ChPL (mp.pl, doz.pl), grudzień 2026 r."
     (c.zrodlo ? '<div class="cheat-src"><b>Źródło:</b> ' + R.mdInline(c.zrodlo) + '</div>' : '') + '</div></details>';
 };
+/* ---------- materiały dla pacjentów (do druku) ----------
+   Dane: w pliku kategorii (albo sciagi-ogolne.json → „Pozostałe”) tablica "materialy":
+   [{ "id"?, "tytul", "podtytul"?, "tresc": [blok, …], "zrodlo"? }] (źródło opcjonalne).
+   "id" (slug, np. "posiew-moczu") daje stały link ?material=<id>, niezależny od kolejności; bez niego link używa pozycji. Bloki (tekst: prosty Markdown jak w ściągach):
+     { "typ": "naglowek", "tekst" }            { "typ": "akapit", "tekst" }
+     { "typ": "lista", "elementy": [], "numerowana"? }
+     { "typ": "tabela", "kolumny", "wiersze", … }  – jak tabela ściągi
+     { "typ": "ramka", "tytul"?, "tekst", "kolor"?: "uwaga|info" }
+   Na wydruku tylko tytuł i treść (bez źródła i stopki). */
+R.matBlock = function (b) {
+  var t = function (s) { return R.mdInline(s).replace(/\n/g, '<br>'); };
+  switch (b && b.typ) {
+    case 'naglowek': return '<h2 class="mat-h">' + t(b.tekst) + '</h2>';
+    case 'akapit': return '<p class="mat-p">' + t(b.tekst) + '</p>';
+    case 'lista':
+      var tag = b.numerowana ? 'ol' : 'ul';
+      return '<' + tag + ' class="mat-list-items">' + (b.elementy || []).map(function (e) { return '<li>' + t(e) + '</li>'; }).join('') + '</' + tag + '>';
+    case 'tabela': return '<div class="mat-table">' + R.cheatTable(b) + '</div>';
+    case 'ramka':
+      return '<div class="mat-box' + (b.kolor === 'info' ? ' mat-box-info' : ' mat-box-uwaga') + '">' +
+        (b.tytul ? '<div class="mat-box-t">' + t(b.tytul) + '</div>' : '') + '<div>' + t(b.tekst) + '</div></div>';
+    default: return '';
+  }
+};
+R.material = function (m, id, open, target) {
+  return '<details class="card cheat-card mat-card' + (target ? ' mat-target' : '') + '" id="material-' + esc(id) + '" data-tytul="' + esc(m.tytul) + '"' + (open ? ' open' : '') + '>' +
+    '<summary class="cheat-sum">' + icn('chevron') + '<span class="cheat-title">' + esc(m.tytul) + '</span>' +
+    (m.podtytul ? '<span class="cheat-meta">' + esc(m.podtytul) + '</span>' : '') +
+    '<button type="button" class="btn btn-sm mat-print" data-act="mat-print" title="Drukuj ten materiał">' + icn('print') + 'Drukuj</button></summary>' +
+    '<div class="cheat-body"><div class="mat-doc"><h1 class="mat-title">' + esc(m.tytul) + '</h1>' +
+    (m.tresc || []).map(R.matBlock).join('') + '</div>' +
+    (m.zrodlo ? '<div class="cheat-src"><b>Źródło:</b> ' + R.mdInline(m.zrodlo) + '</div>' : '') + '</div></details>';
+};
 /* ---------- narzędzia (kalkulatory-formularze) ----------
    Dane: w pliku kategorii tablica "narzedzia": [{ "id", "tytul", "opis", "zrodlo" }].
    Sam formularz rejestruje się w R.tools[id] = { render: function (t) { return html; }, bind: function ($root, t) {} }.
@@ -658,7 +698,7 @@ R.cheatTable = function (c) {
 };
 
 /* ---------- prosty Markdown dla treści wskazań ----------
-   **pogrubienie**, *kursywa*, ==wyróżnienie==, ### nagłówek,
+   **pogrubienie**, *kursywa*, __podkreślenie__, ==wyróżnienie==, ### nagłówek,
    "- " lista, wcięcie (2+ spacje) = podpunkt, pusta linia = odstęp,
    [tekst](#/k/…) – link wewnątrz aplikacji (tylko adresy zaczynające się od „#/”),
    {{tekst|dymek}} – podkreślony kropkami tekst z dymkiem po najechaniu (zamiast przypisu);
@@ -690,6 +730,7 @@ R.mdInline = function (s) {
     .replace(/\[([^\]]+)\]\((#\/[\w\/.?=&;,-]*)\)/g, '<a class="md-link" href="$2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>')
+    .replace(/__(.+?)__/g, '<u>$1</u>')   // __podkreślenie__ (przed _kursywą_)
     .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<i>$2</i>')
     .replace(/(^|[^_\w])_(?!\s)(.+?)_(?!\w)/g, '$1<i>$2</i>')
     .replace(/\u0000(\d+)\u0000/g, function (m, n) { return tips[n]; });
@@ -739,6 +780,17 @@ R.checklist = function (text) {
 };
 
 /* ---------- szczegóły leku (szuflada) ---------- */
+/* dawkowanie substancji w szufladzie: te same odcinki co w pasku karty substancji, jeden pod drugim, z uwagą do dawkowania */
+R.drawerDose = function (s) {
+  if (!s.dawkowanie) return '';
+  var segs = R.parseDose(s.dawkowanie);
+  if (!segs.length) return '';
+  return '<dt>Dawkowanie</dt><dd><div class="dd-dose">' + segs.map(function (g) {
+    return '<div class="seg">' + (g.label ? '<span class="l">' + esc(g.label) + '</span>' : '') +
+      g.lines.map(function (ln) { return '<span class="d">' + R.doseText(ln) + '</span>'; }).join('') + '</div>';
+  }).join('') + '</div>' +
+    (s.dawkowanieUwaga ? '<div class="small muted pre" style="white-space:pre-line;margin-top:4px">' + esc(s.dawkowanieUwaga) + '</div>' : '') + '</dd>';
+};
 R.drugDetail = function (e) {
   var l = e.l, p = DB.prodById[l.producent];
   var c = p ? DB.country(p.kraj) : null;
@@ -751,9 +803,11 @@ R.drugDetail = function (e) {
     '<button class="btn btn-sm btn-danger edit-only" data-act="del-lek" data-uid="' + esc(e.uid) + '">Usuń</button></div>' +
     '<dl class="dl">' +
     '<dt>Substancja</dt><dd><a href="#/k/' + e.kat.id + '/' + e.g.id + '/' + e.s.id + '" data-act="close-drawer">' + esc(e.s.nazwa) + '</a>' +
-    (e.s.dawkowanie ? '<div class="muted small pre" style="white-space:pre-line">' + esc(e.s.dawkowanie) + '</div>' : '') + '</dd>' +
+    '</dd>' + R.drawerDose(e.s) +
     '<dt>Producent</dt><dd>' + (p ? '<a href="#/producent/' + p.id + '" data-act="close-drawer">' + esc(p.nazwa) + '</a> · ' + DB.flag(p.kraj) + esc(c.nazwa) : esc(l.producent)) +
     (p ? R.ueTag(p.kraj) : '') + '</dd>';
+  if (l.sd) h += '<dt>Rodzaj produktu</dt><dd>' + R.otcBadge(l) + ' <span class="small muted">suplement diety</span></dd>';
+  else if (l.otc) h += '<dt>Wydawanie</dt><dd>' + R.otcBadge(l) + ' <span class="small muted">bez recepty</span></dd>';
   if (e.g.typ === 'szczepionki') h += '<dt>Schemat szczepienia</dt><dd>' + R.schedule(l) + '</dd>';
   else if ((l.dawki || []).length) h += '<dt>Dawki / postacie</dt><dd>' + R.doses(l) + '</dd>';
   if (e.s.nerki) h += '<dt>Nerki</dt><dd>' + R.kidney(e.s) + (e.s.nerki.opis ? '<div class="small pre" style="white-space:pre-line;margin-top:4px">' + esc(e.s.nerki.opis) + '</div>' : '') + '</dd>';

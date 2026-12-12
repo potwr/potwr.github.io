@@ -89,6 +89,7 @@ Jeśli w formularzu leku wpiszesz nowego producenta, pojawi się wybór kraju i 
         "refundacja": [ { "poziom": "30%", "wskazania": [4] } ],  // R | 30% | 50% | 100% | B
         "senior": "auto",     // "auto" = S we wszystkich wskazaniach refundacyjnych,
                               // [1, 2] = S tylko w tych (pokazuje się jako S*), false = brak S
+        "sd": true,           // suplement diety (odznaka SD); opcjonalne
         "cena": 25            // liczba, {"min": 19, "max": 28} albo null
       }]
     }]
@@ -100,6 +101,26 @@ Jeśli w formularzu leku wpiszesz nowego producenta, pojawi się wybór kraju i 
 Ściąga może mieć nagłówek dwupoziomowy: `"grupyKolumn": [{ "tekst": "", "span": 1 }, { "tekst": "Kaszel suchy", "span": 5 }, …]`. Grupa z pustym tekstem bierze nagłówek z `kolumny` na wysokość obu wierszy, pozostałe łączą kolejne kolumny pod wspólnym tytułem. Komórka może być obiektem `{ "tekst": "…", "info": "dymek po najechaniu" }`.
 
 Źródło ściągi wpisuj w osobnym polu `"zrodlo": "ulotki i ChPL (mp.pl, doz.pl), grudzień 2026 r."` (bez słowa „Źródło:”, aplikacja dopisze je sama). Pokazuje się zawsze na dole, pod `uwagi`, oddzielone kreską. „Sprawdź bazę” wskazuje ściągi bez źródła.
+
+### Materiały dla pacjentów
+
+Materiały do wydruku i wręczenia pacjentowi. Tablica `"materialy"` w pliku kategorii (materiał przypisany do kategorii leków) albo w `data/sciagi-ogolne.json` (bez kategorii – sekcja „Pozostałe”). Spis wszystkich: `#/materialy`; w kategorii zakładka „Materiały dla pacjentów”.
+
+```jsonc
+"materialy": [{
+  "tytul": "…", "podtytul": "…",           // podtytul opcjonalny
+  "tresc": [
+    { "typ": "naglowek", "tekst": "…" },
+    { "typ": "akapit", "tekst": "… **pogrubienie** …" },
+    { "typ": "lista", "elementy": ["…", "…"], "numerowana": false },
+    { "typ": "tabela", "kolumny": ["…"], "wiersze": [["…"]] },   // jak tabela ściągi
+    { "typ": "ramka", "tytul": "Ważne", "tekst": "…", "kolor": "uwaga" }  // kolor: "uwaga" | "info"
+  ],
+  "zrodlo": "…"                              // opcjonalne
+}]
+```
+
+Tekst bloków to prosty Markdown jak w ściągach (`**pogrubienie**`, `*kursywa*`, `__podkreślenie__`, `\n` = nowa linia). Przycisk „Drukuj” na karcie drukuje tylko ten materiał (A4, jasny motyw): tytuł i treść, bez źródła i stopki. `zrodlo` jest opcjonalne (jeśli jest, widać je tylko na ekranie); „Sprawdź bazę” wskazuje materiały bez treści.
 
 ### Przeziębienie: ściągi z rekordów i narzędzie doboru
 

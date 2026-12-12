@@ -178,6 +178,10 @@ components:
     backgroundColor: "{colors.powierzchnia}"
     padding: "16px 22px 40px"
     width: "560px"
+  copy-value:
+    textColor: "{colors.tekst}"
+    rounded: "{rounded.md}"
+    padding: "2px 6px"
   toast:
     backgroundColor: "{colors.tekst}"
     textColor: "{colors.tlo}"
@@ -201,6 +205,7 @@ Rules:
 - The 12px Floor Rule. Tekst czytany nigdy nie schodzi poniżej 12px; drobne rozmiary zapisuj jako `max(12px, .85em)`.
 - The Weight Over Size Rule. Hierarchię w wierszu leku buduj wagą (400/600/700) i kolorem wyciszonym, nie powiększaniem tekstu.
 - The One Screen Answer Rule. Odpowiedź na typowe pytanie przy recepcie ma być widoczna bez przewijania i bez otwierania drugiego widoku przy 1440px; szczegóły idą do tooltipa lub szuflady, nie do nowej strony.
+- The Click-To-Copy Result Rule. Wynik narzędzia sam jest przyciskiem kopiowania: hover = Powierzchnia 2, ikona kopiowania po prawej przy hover/fokusie, title „Kliknij, aby skopiować”; bez osobnego przycisku „Kopiuj wynik”.
 - The Flat-By-Default Rule. Treść leży płasko: karta to obramowanie + Powierzchnia, bez cienia.
 Elevation:
 - Nakładka: --shadow-lg

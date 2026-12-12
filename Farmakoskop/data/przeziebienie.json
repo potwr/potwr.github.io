@@ -182,18 +182,23 @@
     },
     "goraczka": {
       "Paracetamol": {
-        "krople": {
+        "krople · krople 100 mg/ml": {
           "od urodzenia": [
-            {"t": "**Pedicetamol** krople 100 mg/ml", "masaDo": 32, "uwaga": "< 3 mies. tylko na zlecenie lekarza"}
+            {"t": "**Pedicetamol**", "masaDo": 32, "uwaga": "< 3 mies. tylko na zlecenie lekarza"}
           ]
         },
-        "syrop": {
+        "syrop · zaw. 120 mg/5 ml": {
           "od urodzenia": [
-            {"t": "**Paracetamol Hasco** zaw. 120 mg/5 ml", "uwaga": "< 3 mies. tylko na zlecenie lekarza"}
+            {"t": "**Paracetamol Hasco**", "uwaga": "< 3 mies. tylko na zlecenie lekarza"}
           ],
           "od 3 mies.": [
-            "**Panadol dla dzieci** zaw. 120 mg/5 ml",
-            "**Paracetamol Aflofarm** zaw. 120 mg/5 ml"
+            "**Panadol dla dzieci**",
+            "**Paracetamol Aflofarm**"
+          ]
+        },
+        "syrop · zaw. 200 mg/5 ml": {
+          "od urodzenia": [
+            {"t": "**Apap dla dzieci Forte**", "uwaga": "< 3 mies. tylko na zlecenie lekarza"}
           ]
         },
         "czopki": {
@@ -202,7 +207,7 @@
           ],
           "od 3 mies.": ["**Paracetamol Hasco** czopki 80 mg"]
         },
-        "tabletki · tabl. 500 mg": {
+        "tabletki · 500 mg": {
           "od 6 lat": ["**Panadol**", "**Paracetamol Aflofarm**"],
           "od 12 lat": ["**Apap**"]
         }
@@ -232,13 +237,18 @@
             {"t": "**Ibum dla dzieci**", "masaOd": 12.5}
           ]
         },
-        "kapsulki": {
+        "tabletki · 200 mg": {
           "od 6 lat": [
-            {"t": "**Ibufen Junior** kaps. 200 mg", "masaOd": 20}
-          ]
-        },
-        "tabletki · tabl. 200 mg, 400 mg": {
+            {"t": "**Ibufen Junior**", "masaOd": 20}
+          ],
           "od 12 lat": ["**Ibuprom**", "**Nurofen**", "**Ibum**"]
+        },
+        "tabletki · 400 mg": {
+          "od 12 lat": [
+            "**Ibuprom Max**",
+            "**Nurofen Forte**",
+            {"t": "**Ibum Forte**", "masaOd": 40}
+          ]
         }
       }
     }
@@ -296,7 +306,7 @@
         {
           "wiek": "od urodzenia",
           "kolumna": 1,
-          "info": "### Paracetamol · od urodzenia\n**10–15 mg/kg** co 4–6 h, maks. **60 mg/kg/d**\n- **Pedicetamol** 100 mg/ml: **0,1–0,15 ml/kg**\n  - do 4 kg: 0,6 ml (15 kropli)\n- **Paracetamol Hasco** zaw. 120 mg/5 ml: **0,4–0,6 ml/kg**\n- **Paracetamol Farmina** czopki 50 mg (3,3–5 kg): **1 czopek** 3–4 × na dobę\n\n*Niemowlęta < 3 mies.: tylko na zlecenie lekarza.*"
+          "info": "### Paracetamol · od urodzenia\n**10–15 mg/kg** co 4–6 h, maks. **60 mg/kg/d**\n- **Pedicetamol** 100 mg/ml: **0,1–0,15 ml/kg**\n  - do 4 kg: 0,6 ml (15 kropli)\n- **Paracetamol Hasco** zaw. 120 mg/5 ml: **0,4–0,6 ml/kg**\n- **Apap dla dzieci Forte** zaw. 200 mg/5 ml: **0,25–0,375 ml/kg**\n- **Paracetamol Farmina** czopki 50 mg (3,3–5 kg): **1 czopek** 3–4 × na dobę\n\n*Niemowlęta < 3 mies.: tylko na zlecenie lekarza.*"
         },
         {
           "wiek": "od 3 mies.",
@@ -360,5 +370,40 @@
       "objaw": ["goraczka"],
       "tekst": "Innych leków nie dodano: kwas acetylosalicylowy jest przeciwwskazany u dzieci < 12 lat (zespół Reye’a), a metamizolu nie zaleca się u dzieci jako leku pierwszego wyboru."
     }
-  ]
+  ],
+  "dawki": {
+    "goraczka": {
+      "Paracetamol": {
+        "plynne": {"mgKg": [15, 15], "co": 6, "maksDawka": 1000},
+        "kolumny": [
+          {"klucz": "krople · krople 100 mg/ml", "postac": "Krople", "moc": "100 mg/ml", "mgMl": 100},
+          {"klucz": "syrop · zaw. 120 mg/5 ml", "postac": "Zawiesina", "moc": "120 mg/5 ml", "mgMl": 24},
+          {"klucz": "syrop · zaw. 200 mg/5 ml", "postac": "Zawiesina", "moc": "200 mg/5 ml", "mgMl": 40},
+          {"klucz": "tabletki · 500 mg", "postac": "Tabletki", "moc": "500 mg", "pasma": [
+            {"wiekOd": 6, "wiekDo": 11, "dawka": "½–1 tabl. co 6 h", "mg": "250–500 mg co 6 h", "maks": "maks. 2000 mg na dobę"},
+            {"wiekOd": 12, "dawka": "1–2 tabl. co 6 h", "mg": "500–1000 mg co 6 h", "maks": "maks. 4000 mg na dobę"}
+          ]}
+        ]
+      },
+      "Ibuprofen": {
+        "plynne": {"mgKg": [7, 10], "co": 8, "maksMgKgDoba": 30, "maksDoba": 1200},
+        "kolumny": [
+          {"klucz": "syrop · zaw. 100 mg/5 ml", "postac": "Zawiesina", "moc": "100 mg/5 ml", "mgMl": 20},
+          {"klucz": "syrop · zaw. 200 mg/5 ml", "postac": "Zawiesina", "moc": "200 mg/5 ml", "mgMl": 40},
+          {"klucz": "syrop · zaw. 250 mg/5 ml", "postac": "Zawiesina", "moc": "250 mg/5 ml", "mgMl": 50},
+          {"klucz": "tabletki · 200 mg", "postac": "Tabletki / kapsułki", "moc": "200 mg", "pasma": [
+            {"masaOd": 20, "masaDo": 30, "wiekOd": 6, "wiekDo": 9, "dawka": "1 tabl./kaps. co 8 h", "mg": "200 mg co 8 h", "maks": "maks. 3 na dobę (600 mg)"},
+            {"masaOd": 30, "masaDo": 40, "wiekOd": 10, "wiekDo": 11, "dawka": "1 tabl./kaps. co 6 h", "mg": "200 mg co 6 h", "maks": "maks. 4 na dobę (800 mg)"},
+            {"masaOd": 40, "wiekOd": 12, "dawka": "1–2 tabl./kaps. co 8 h", "mg": "200–400 mg co 8 h", "maks": "maks. 6 na dobę (1200 mg)"}
+          ]},
+          {"klucz": "tabletki · 400 mg", "postac": "Tabletki / kapsułki", "moc": "400 mg", "pasma": [
+            {"wiekOd": 12, "dawka": "1 tabl./kaps. co 8 h", "mg": "400 mg co 8 h", "maks": "maks. 3 na dobę (1200 mg)"}
+          ]}
+        ]
+      }
+    }
+  },
+  "dawkowanieObjawu": {
+    "katar": "2–3 razy dziennie 1 dawka do każdego otworu nosowego; kierować na boczną ścianę nosa. Nie stosować dłużej niż 7 dni."
+  }
 }

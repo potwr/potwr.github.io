@@ -463,5 +463,15 @@
     "id": "vedim",
     "nazwa": "Vedim",
     "kraj": "BE"
+  },
+  {
+    "id": "pg-health",
+    "nazwa": "P&G Health",
+    "kraj": "US"
+  },
+  {
+    "id": "worwag",
+    "nazwa": "Wörwag Pharma",
+    "kraj": "DE"
   }
 ]

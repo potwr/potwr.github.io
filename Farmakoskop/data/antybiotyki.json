@@ -2060,5 +2060,94 @@
         "42%"
       ]
     }
+  ],
+  "materialy": [
+    {
+      "id": "posiew-moczu",
+      "tytul": "Zasady pobierania moczu na posiew",
+      "podtytul": "przygotowanie, pobranie, transport",
+      "tresc": [
+        {
+          "typ": "akapit",
+          "tekst": "Staranne przygotowanie się do pobrania moczu na posiew i prawidłowe jego pobranie ma duże znaczenie dla uzyskania właściwego wyniku badania i jego interpretacji. Nieprawidłowe pobranie materiału (w tym zanieczyszczenie) lub nieprawidłowe jego przechowywanie może zaburzyć wynik badania."
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "Przygotowanie do badania"
+        },
+        {
+          "typ": "tabela",
+          "kolumny": [
+            "Kobiety",
+            "Mężczyźni"
+          ],
+          "kolumnyNaglowkowe": 0,
+          "szerokosci": [
+            "50%",
+            "50%"
+          ],
+          "wiersze": [
+            [
+              "• Umyć dokładnie wodą z mydłem okolicę krocza i ujścia cewki moczowej.\n• Wytrzeć jednorazowym ręcznikiem lub gazikiem, w kierunku od przodu do tyłu.\n• Podczas oddawania moczu rozchylić wargi sromowe.",
+              "• Odciągnąć napletek i umyć wodą z mydłem okolicę ujścia cewki moczowej.\n• Wytrzeć jednorazowym ręcznikiem lub gazikiem."
+            ]
+          ]
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "Zasady ogólne"
+        },
+        {
+          "typ": "akapit",
+          "tekst": "Do wykonania posiewu wystarczy ok. 3 ml moczu. Należy pobrać **mocz poranny** lub mocz oddany co najmniej **4 godziny** od ostatniego oddania moczu."
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "Pobieranie moczu ze środkowego strumienia"
+        },
+        {
+          "typ": "lista",
+          "numerowana": true,
+          "elementy": [
+            "Pierwszą porcję moczu oddać do toalety – wypłukuje ona cewkę moczową.",
+            "__Nie przerywając strumienia__, pobrać środkową porcję moczu do jałowego pojemnika.",
+            "Szczelnie zamknąć pojemnik."
+          ]
+        },
+        {
+          "typ": "ramka",
+          "tytul": "Ważne",
+          "tekst": "Nie wolno używać żadnych naczyń pośrednich (basen, kaczka) – mocz oddaje się bezpośrednio do jałowego pojemnika."
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "Pobieranie moczu od niemowląt i małych dzieci"
+        },
+        {
+          "typ": "lista",
+          "numerowana": true,
+          "elementy": [
+            "Osoba pobierająca dokładnie myje ręce wodą z mydłem i osusza je jednorazowym ręcznikiem.",
+            "Rozchylić nóżki dziecka i dokładnie umyć okolicę cewki moczowej, sromu i odbytu (zawsze w kierunku do tyłu), także fałdy skórne.",
+            "Jeśli to możliwe, postarać się, aby dziecko oddało mocz bezpośrednio do jałowego pojemnika. W pozostałych przypadkach przykleić jałowy woreczek, nie dotykając jego brzegów.",
+            "Obserwować dziecko i natychmiast po oddaniu moczu odkleić woreczek.",
+            "Zamknąć woreczek, nie dotykając jego wewnętrznej powierzchni ani brzegów, i od razu wstawić go do lodówki."
+          ]
+        },
+        {
+          "typ": "ramka",
+          "tytul": "Ważne",
+          "tekst": "Nie wolno przelewać moczu z woreczka do innego pojemnika ani zostawiać przyklejonego woreczka bez stałej obserwacji dziecka."
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "Przechowywanie i transport do pracowni bakteriologicznej"
+        },
+        {
+          "typ": "akapit",
+          "tekst": "Mocz w jałowym pojemniku dostarczyć do pracowni **w ciągu 2 godz.** od pobrania. Jeśli to niemożliwe, do czasu transportu przechowywać go w lodówce (4–8 °C) **do 4 godz.**"
+        }
+      ]
+    }
   ]
 }

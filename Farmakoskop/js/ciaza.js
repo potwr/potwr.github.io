@@ -12,9 +12,8 @@
 
   /* okna szczepień: tygodnie od–do włącznie (do = do końca tygodnia, czyli +6) */
   var WINDOWS = [
-    { name: 'Boostrix (dTpa)', tag: 'bezpłatnie', from: 27, to: 36, note: 'W ciąży zagrożonej przedwczesnym porodem już po&nbsp;20.&nbsp;tc. (decyduje lekarz prowadzący ciążę).' },
-    { name: 'Abrysvo', tag: 'ChPL', from: 24, to: 36 },
-    { name: 'Abrysvo', tag: 'rekomendacja ginekologiczna', from: 32, to: 36 }
+    { name: 'Boostrix (dTpa)', from: 27, to: 36, note: 'W ciąży zagrożonej przedwczesnym porodem już po&nbsp;20.&nbsp;tc. (decyduje lekarz prowadzący ciążę).' },
+    { name: 'Abrysvo', parts: [{ lbl: 'ChPL', from: 24, to: 36 }, { lbl: 'rekomendacja ginekologiczna', from: 32, to: 36 }] }
   ];
 
   /* spójnik/przyimek jednoliterowy nie może zostać na końcu wiersza */
@@ -44,20 +43,37 @@
 
   function trimester(d) { return d < 98 ? 'I trymestr' : d < 196 ? 'II trymestr' : 'III trymestr'; }
 
+  /* stan okna względem daty odniesienia */
+  function winState(x, start, ref) {
+    var from = start + x.from * 7 * DAY, to = start + (x.to * 7 + 6) * DAY, r = { from: from, to: to, now: false };
+    if (ref < from) r.st = 'za ' + plDays(Math.round((from - ref) / DAY));
+    else if (ref > to) r.st = 'okno minęło';
+    else { r.st = 'teraz, jeszcze ' + plDays(Math.round((to - ref) / DAY) + 1); r.now = true; }
+    return r;
+  }
+  /* wiersz szczepionki; „parts” = kilka okien jednej szczepionki (np. ChPL i rekomendacja) w jednym wierszu */
   function windowRow(w, start, ref) {
-    var from = start + w.from * 7 * DAY, to = start + (w.to * 7 + 6) * DAY, st, cls = '';
-    if (ref < from) st = 'za ' + plDays(Math.round((from - ref) / DAY));
-    else if (ref > to) st = 'okno minęło';
-    else { st = 'teraz, jeszcze ' + plDays(Math.round((to - ref) / DAY) + 1); cls = ' is-now'; }
-    return '<tr class="gw-w' + cls + '"><th scope="row"><span class="gw-n">' + w.name + '</span> <span class="gw-tag">' + w.tag + '</span></th>' +
-      '<td class="gw-wk"><span class="gw-wks">' + w.from + '+0&nbsp;–&nbsp;' + w.to + '+6&nbsp;tc.</span><span class="gw-dt">' + fmt(from) + ' – ' + fmt(to) + '</span></td>' +
-      '<td class="gw-st">' + st + '</td></tr>' +
+    var parts = w.parts || [{ from: w.from, to: w.to }], any = false;
+    var cells = parts.map(function (x) {
+      var s = winState(x, start, ref), lbl = x.lbl ? '<span class="gw-pl">' + x.lbl + '</span>' : '';
+      any = any || s.now;
+      return {
+        wk: '<div class="gw-part">' + lbl + '<span class="gw-wks">' + x.from + '+0&nbsp;–&nbsp;' + x.to + '+6&nbsp;tc.</span><span class="gw-dt">' + fmt(s.from) + ' – ' + fmt(s.to) + '</span></div>',
+        st: '<div class="gw-part">' + lbl + '<span class="gw-s' + (s.now ? ' is-now' : '') + '">' + s.st + '</span></div>'
+      };
+    });
+    var cls = any ? ' is-now' : '';
+    return '<tr class="gw-w' + cls + '"><th scope="row"><span class="gw-n">' + w.name + '</span>' + (w.tag ? ' <span class="gw-tag">' + w.tag + '</span>' : '') + '</th>' +
+      '<td class="gw-wk">' + cells.map(function (c) { return c.wk; }).join('') + '</td>' +
+      '<td class="gw-st">' + cells.map(function (c) { return c.st; }).join('') + '</td></tr>' +
       (w.note ? '<tr class="gw-note-row' + cls + '"><td colspan="3">' + nb(w.note) + '</td></tr>' : '');
   }
   /* grypa i COVID-19: bez ograniczeń tygodniowych, więc w trakcie ciąży zawsze „teraz” */
   function anyRow() {
-    return '<tr class="gw-w is-now"><th scope="row"><span class="gw-n">Grypa i COVID-19</span> <span class="gw-tag">bez ograniczeń</span></th>' +
-      '<td class="gw-wk"><span class="gw-wks">każdy okres ciąży</span></td><td class="gw-st">teraz</td></tr>';
+    return ['Grypa', 'COVID-19'].map(function (name) {
+      return '<tr class="gw-w is-now"><th scope="row"><span class="gw-n">' + name + '</span></th>' +
+        '<td class="gw-wk"><span class="gw-wks">każdy okres ciąży</span></td><td class="gw-st"><span class="gw-s is-now">teraz</span></td></tr>';
+    }).join('');
   }
 
   function update($root) {

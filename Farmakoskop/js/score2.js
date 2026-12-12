@@ -172,7 +172,8 @@
     var two = !(fin && fin.g === base.g) && !!fin;
     $tbl.html(html).toggleClass('sc2-two', two);
     $meta.html(legendHtml(age) + '<div class="sc2-keys"><span class="k-base">stan wyjściowy</span>' + (fin ? '<span class="k-target">po interwencjach</span>' : '') + '</div>');
-    $res.html('<div class="sc2-big-col"><div class="sc2-big">' + base.v + '<small>%</small></div><button type="button" class="btn btn-sm sc2-copy">' + icn('copy') + 'Kopiuj wynik</button></div><div class="sc2-res-txt"><div class="sc2-res-lbl">10-letnie ryzyko sercowo-naczyniowe (' + (op ? 'SCORE2-OP' : 'SCORE2') + ')</div>' + chip(base.cat) +
+    $res.html('<button type="button" class="sc2-val" title="Kliknij, aby skopiować" aria-label="10-letnie ryzyko sercowo-naczyniowe ' + base.v + '%. Kliknij, aby skopiować">' +
+      '<span class="sc2-big">' + base.v + '<small>%</small></span><span class="sc2-ico" aria-hidden="true">' + icn('copy') + '</span></button><div class="sc2-res-txt"><div class="sc2-res-lbl">10-letnie ryzyko sercowo-naczyniowe (' + (op ? 'SCORE2-OP' : 'SCORE2') + ')</div>' + chip(base.cat) +
             p.warn.map(function (x) { return '<div class="sc2-note">' + nb(x) + '</div>'; }).join('') +
       '</div>');
     var copy = (op ? 'SCORE2-OP' : 'SCORE2') + ': ' + base.v + '% – ryzyko ' + CATS[base.cat].short;
@@ -281,7 +282,7 @@
       save(); update($root);
     });
     $root.on('click', '.sc2-clear', function () { STATE = {}; TOUCH = {}; restore(); update($root); $root.find('[name="age"]').trigger('focus'); });
-    $root.on('click', '.sc2-copy', function () {
+    $root.on('click', '.sc2-val', function () {
       var txt = $root.data('copy') || '';
       if (!txt) return;
       App.copyText(txt).then(function () { App.toast('Skopiowano wynik'); }, function () { App.toast('Nie udało się skopiować – zaznacz tekst ręcznie'); });

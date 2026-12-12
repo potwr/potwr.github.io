@@ -4,7 +4,7 @@
    Trzy ściągi nie mają własnych komórek: R.cheat wywołuje R.pz.expand(), które składa tabelę z rekordów.
    Narzędzie (R.tools['przeziebienie-dzieci']) filtruje te same rekordy wg wieku, masy ciała, objawów i postaci.
    ========================================================= */
-/* global $, DB, R, App, esc */
+/* global $, DB, R, App, esc, icn */
 (function () {
   var KAT = 'przeziebienie';
   var TOOL = 'przeziebienie-dzieci';
@@ -297,20 +297,126 @@
     return out;
   }
 
+  /* ---------- dawkowanie (data "dawki"): tabela postać × moc z dawką pod każdą kolumną ----------
+     kolumna: { klucz: "postać · grupa" z "preparaty", postac, moc, mgMl? (płynne – dawka z masy ciała) | pasma? (tabletki) }
+     pasmo: { masaOd?, masaDo? (bez górnej granicy), wiekOd?, wiekDo? (lata, włącznie), tekst } – masa ciała ma pierwszeństwo przed wiekiem */
+  function keyOf(r) { return r.postac + (r.grupa ? ' · ' + r.grupa : ''); }
+  function fnum(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function floor1(x) { return Math.floor(x * 10 + 1e-9) / 10; }
+  function ceil1(x) { return Math.ceil(x * 10 - 1e-9) / 10; }
+
+  function bandFor(col, wiekM, kgv) {
+    var y = Math.floor(wiekM / 12);
+    function byAge(b) { return (b.wiekOd == null || y >= b.wiekOd) && (b.wiekDo == null || y <= b.wiekDo); }
+    var hit = (col.pasma || []).filter(function (b) {
+      var hasMass = b.masaOd != null || b.masaDo != null;
+      if (kgv !== null && hasMass) return (b.masaOd == null || kgv >= b.masaOd) && (b.masaDo == null || kgv < b.masaDo);
+      return byAge(b);
+    })[0];
+    return hit || null;
+  }
+  function bandMass(b) {
+    if (b.masaOd != null && b.masaDo != null) return kg(b.masaOd) + '–' + kg(b.masaDo - 1) + ' kg';
+    if (b.masaOd != null) return '≥ ' + kg(b.masaOd) + ' kg';
+    return b.masaDo != null ? '< ' + kg(b.masaDo) + ' kg' : '';
+  }
+
+  /* dawka dla kolumny: { main, sub?, maks?, note? } albo null, gdy postać/moc nie jest zalecana w tym przedziale
+     main – pogrubiona linia (ml / tabl. co N h), sub – drobnym (≈ mg co N h), maks – drobnym, note – żółty dopisek */
+  function doseFor(rule, col, wiekM, kgv) {
+    if (col.pasma) {
+      var b = bandFor(col, wiekM, kgv);
+      if (!b) return null;
+      var m = kgv === null ? bandMass(b) : '';
+      return { main: b.dawka, sub: b.mg ? '(' + b.mg + ')' : '', maks: b.maks || '', note: m ? 'dla ' + m : '', copy: true };
+    }
+    var pr = rule.plynne, lo = pr.mgKg[0], hi = pr.mgKg[1], co = ' co ' + pr.co + ' h';
+    if (kgv === null) {
+      return {
+        main: (lo === hi ? lo : lo + '–' + hi) + ' mg/kg' + co,
+        maks: pr.maksDawka ? 'maks. ' + pr.maksDawka + ' mg na dawkę' : pr.maksMgKgDoba ? 'maks. ' + pr.maksMgKgDoba + ' mg/kg i ' + pr.maksDoba + ' mg na dobę' : '',
+        note: 'podaj masę ciała'
+      };
+    }
+    var mgLo = lo * kgv, mgHi = hi * kgv, doba = null;
+    if (pr.maksDawka) { mgLo = Math.min(mgLo, pr.maksDawka); mgHi = Math.min(mgHi, pr.maksDawka); }
+    if (pr.maksMgKgDoba || pr.maksDoba) {
+      doba = Math.min(pr.maksMgKgDoba ? pr.maksMgKgDoba * kgv : Infinity, pr.maksDoba || Infinity);
+      var cap = doba / Math.floor(24 / pr.co);
+      mgHi = Math.min(mgHi, cap); mgLo = Math.min(mgLo, mgHi);
+    }
+    // objętość: górna granica w dół, dolna w górę (do 0,1 ml) – nigdy powyżej dawki maksymalnej
+    var mlHi = floor1(mgHi / col.mgMl), mlLo = Math.min(ceil1(mgLo / col.mgMl), mlHi);
+    var ml = mlLo === mlHi ? fnum(mlHi) : fnum(mlLo) + '–' + fnum(mlHi);
+    var mg = mlLo === mlHi ? Math.round(mlHi * col.mgMl) : Math.round(mlLo * col.mgMl) + '–' + Math.round(mlHi * col.mgMl);
+    return { main: ml + ' ml' + co, sub: '(≈ ' + mg + ' mg' + co + ')', maks: doba !== null ? 'maks. ' + fnum(Math.floor(doba)) + ' mg na dobę' : '', copy: true };
+  }
+  /* przycisk „kliknij, aby skopiować” (DESIGN.md: The Click-To-Copy Result Rule) */
+  function copyBtn(cls, txt, label, inner) {
+    return '<button type="button" class="pz-cp ' + cls + '" data-copy="' + esc(txt) + '" title="Kliknij, aby skopiować" aria-label="' + esc(label + ': ' + txt) + '. Kliknij, aby skopiować">' +
+      inner + '<span class="pz-cp-ico" aria-hidden="true">' + icn('copy') + '</span></button>';
+  }
+  /* dawka: kopiowana jest linia główna + maks. (gotowa do sygnatury); reguła mg/kg bez masy ciała nie jest kopiowana */
+  function doseHtml(d, label) {
+    var inner = '<span class="pz-dose-main">' + esc(d.main) + '</span>' +
+      (d.sub ? '<span class="pz-dose-sub">' + esc(d.sub) + '</span>' : '') +
+      (d.maks ? '<span class="pz-dose-max">' + esc(d.maks) + '</span>' : '');
+    var note = d.note ? '<div class="pz-dose-max"><mark>' + esc(d.note) + '</mark></div>' : '';
+    if (!d.copy) return '<div class="pz-dosev">' + inner + '</div>' + note;
+    return copyBtn('pz-dosev', d.main + (d.maks ? ', ' + d.maks : ''), label, inner) + note;
+  }
+
+  /* kolumny jednej substancji: tylko z preparatami dopuszczonymi dla wieku/masy i z zaleceniem dawki */
+  function doseCols(rule, rs, p) {
+    var cols = [];
+    rule.kolumny.forEach(function (c) {
+      var list = rs.filter(function (r) { return keyOf(r) === c.klucz; });
+      if (!list.length) return;
+      var d = doseFor(rule, c, p.wiek, p.kg);
+      if (d) cols.push({ c: c, recs: list, d: d });
+    });
+    return cols;
+  }
+  /* tabela: kolumna opisów wierszy = LBL % szerokości wyniku, każda kolumna postaci = (100 − LBL) / maxN % –
+     te same szerokości w tabelach paracetamolu i ibuprofenu */
+  var LBL = 13;
+  function doseTable(subst, cols, p, maxN) {
+    var heads = [];
+    cols.forEach(function (x, i) {
+      var last = heads[heads.length - 1];
+      x.start = !last || last.lbl !== x.c.postac;
+      if (x.start) heads.push({ lbl: x.c.postac, n: 1, i: i }); else last.n++;
+    });
+    function cls(x) { return x.start && x !== cols[0] ? ' class="pz-dt-start"' : ''; }
+    var w = LBL + cols.length * (100 - LBL) / maxN;
+    function lbl(t) { return '<th scope="row" class="pz-dt-lbl sticky">' + t + '</th>'; }
+    return '<div class="pz-dt-wrap"><h4 class="pz-dt-h">' + esc(subst) + '</h4><div class="table-wrap pz-dt-scroll" style="width:' + w.toFixed(3) + '%">' +
+      '<table class="tbl pz-dt" style="min-width:' + (110 + cols.length * 150) + 'px"><colgroup><col style="width:' + (LBL / w * 100).toFixed(3) + '%">' +
+      cols.map(function () { return '<col>'; }).join('') + '</colgroup><thead><tr>' + lbl('Postać') +
+      heads.map(function (g) { return '<th colspan="' + g.n + '"' + (g.i ? ' class="pz-dt-start"' : '') + '>' + esc(g.lbl) + '</th>'; }).join('') +
+      '</tr><tr>' + lbl('Stężenie/<wbr>dawka') + cols.map(function (x) { return '<th' + cls(x) + '>' + esc(x.c.moc) + '</th>'; }).join('') + '</tr></thead><tbody><tr>' + lbl('Preparaty') +
+      cols.map(function (x) {
+        return '<td' + cls(x) + '><ul class="pz-list">' + x.recs.map(function (r) {
+          // uwaga „< N mies. …” nieistotna dla starszego dziecka
+          var u = r.uwaga && r.uwaga.match(/^<\s(\d+)\smies\./), uw = u && p.wiek >= +u[1] ? null : r.uwaga;
+          return item($.extend({}, r, { grupa: null, uwaga: uw }), p.kg !== null);
+        }).join('') + '</ul></td>';
+      }).join('') + '</tr><tr class="pz-dt-dose">' + lbl('Wyliczona dawka') +
+      cols.map(function (x) { return '<td' + cls(x) + '>' + doseHtml(x.d, subst + ' ' + x.c.postac.toLowerCase() + ' ' + x.c.moc) + '</td>'; }).join('') + '</tr></tbody></table></div></div>';
+  }
+
   function compute($root, st) {
     var p = parse(st), d = data(), $res = $root.find('.pz-res');
     $root.find('.pz-err-age').text(p.errs.age || ''); $root.find('.pz-err-kg').text(p.errs.kg || '');
     $root.find('[name="lat"],[name="mies"]').attr('aria-invalid', p.errs.age ? 'true' : null);
     $root.find('[name="kg"]').attr('aria-invalid', p.errs.kg ? 'true' : null);
-    $root.data('copy', '');
     if (p.errs.age) { $res.html('<div class="pz-empty">Popraw wiek dziecka.</div>'); return; }
     if (p.wiek === null) { $res.html('<div class="pz-empty">Wpisz wiek dziecka i zaznacz objawy, aby zobaczyć propozycje preparatów.</div>'); return; }
     var sel = OBJAWY.filter(function (o) { return st[o.name]; });
     if (!sel.length) { $res.html('<div class="pz-empty">Zaznacz co najmniej jeden objaw.</div>'); return; }
 
-    var anyMass = false, txt = ['Wiek: ' + fmtWiek(p.wiek) + (p.kg ? ', masa: ' + kg(p.kg) + ' kg' : '')], hiddenKg = 0;
-    var h = '<div class="pz-sum"><span><b>' + esc(fmtWiek(p.wiek)) + '</b>' + (p.kg ? ' · ' + esc(kg(p.kg)) + ' kg' : '') + '</span>' +
-      '<button type="button" class="btn btn-sm pz-copy">Kopiuj wynik</button></div>';
+    var anyMass = false, hiddenKg = 0;
+    var h = '<div class="pz-sum"><span><b>' + esc(fmtWiek(p.wiek)) + '</b>' + (p.kg ? ' · ' + esc(kg(p.kg)) + ' kg' : '') + '</span></div>';
 
     // ostrzeżenia ze ściąg dla wybranych objawów (bez powtórzeń)
     var ost = [];
@@ -322,7 +428,13 @@
     OBJAWY.forEach(function (ob) {
       if (!st[ob.name]) return;
       var all = recs().filter(function (r) { return r.objaw === ob.id; }), ok = [];
+      // objaw z regułami dawkowania: tylko postacie/moce z "dawki" (np. bez czopków)
+      var dz = (d.dawki || {})[ob.id], inDz = function (r) {
+        var rule = dz[r.substancja];
+        return !!rule && rule.kolumny.some(function (c) { return c.klucz === keyOf(r); });
+      };
       all.forEach(function (r) {
+        if (dz && !inDz(r)) return;
         var rg = range(r);
         if (p.wiek < rg.od || p.wiek > rg.do) return;
         if (p.kg !== null && ((r.masaOd != null && p.kg < r.masaOd) || (r.masaDo != null && p.kg > r.masaDo))) { hiddenKg++; return; }
@@ -330,11 +442,27 @@
         if (p.kg === null && (r.masaOd != null || r.masaDo != null)) anyMass = true;
         ok.push(r);
       });
-      h += '<section class="pz-sec"><h3 class="pz-h">' + esc(ob.nazwa) + ' <small>' + pl(ok.length) + '</small></h3>';
-      txt.push('', ob.nazwa.toUpperCase());
+      // tabele z dawkami: kolumna bez zalecenia dla tego wieku/masy znika razem z preparatami
+      var tables = [], nOk = 0;
+      if (dz && ok.length) {
+        var bySub = Object.keys(dz).map(function (s) {
+          return { s: s, cols: doseCols(dz[s], ok.filter(function (r) { return r.substancja === s; }), p) };
+        }).filter(function (x) { return x.cols.length; });
+        var maxN = Math.max.apply(null, bySub.map(function (x) { return x.cols.length; }).concat(1));
+        bySub.forEach(function (x) {
+          tables.push(doseTable(x.s, x.cols, p, maxN));
+          x.cols.forEach(function (c) { nOk += c.recs.length; });
+        });
+        if (!nOk) ok = [];   // żadna kolumna nie ma zalecenia → komunikat „brak preparatów”
+      }
+      var shown = dz ? nOk : ok.length;
+      h += '<section class="pz-sec"><h3 class="pz-h">' + esc(ob.nazwa) + ' <small>' + pl(shown) + '</small></h3>';
+      if (dz && ok.length) {
+        h += (p.kg !== null ? '<p class="pz-dt-note">Objętości zaokrąglone do 0,1&nbsp;ml w&nbsp;granicach dawki.</p>' : '') + tables.join('') + '</section>';
+        return;
+      }
       if (!ok.length) {
         h += '<div class="pz-empty">Brak preparatów dla podanego wieku' + (p.kg !== null ? ', masy ciała' : '') + (st.postaci.length ? ' i wybranej postaci' : '') + '.</div></section>';
-        txt.push('— brak preparatów dla podanych kryteriów');
         return;
       }
       // grupowanie: katar wg postaci, kaszel i gorączka wg substancji
@@ -349,10 +477,6 @@
       });
       groups.forEach(function (g) {
         h += '<div class="pz-grp"><div class="pz-grp-h">' + esc(g.lbl) + '</div><div><ul class="pz-list">' + g.recs.map(function (r) { return item(r, p.kg !== null); }).join('') + '</ul>';
-        txt.push(g.lbl + ':');
-        g.recs.forEach(function (r) {
-          txt.push('- ' + r.nazwa + (r.opis ? ' ' + r.opis : '') + (r.grupa ? ' (' + r.grupa + ')' : '') + ' – ' + r.wiek + (limits(r).length ? ', ' + limits(r).join(', ') : '') + (r.uwaga ? ' [' + r.uwaga + ']' : ''));
-        });
         // dawkowanie (dymek ze ściągi) – tylko dla komórek, w których stoją pokazane preparaty
         if (ob.id === 'goraczka') {
           var infos = [];
@@ -361,12 +485,14 @@
         }
         h += '</div></div>';
       });
+      // wspólne dawkowanie objawu (np. katar: krople, aerozole, żele)
+      var dw = (d.dawkowanieObjawu || {})[ob.id];
+      if (dw) h += '<div class="pz-dw"><span class="pz-dw-h">Dawkowanie</span>' + copyBtn('pz-dw-val', dw, 'Dawkowanie', '<span>' + nb(esc(dw)) + '</span>') + '</div>';
       h += '</section>';
     });
     if (hiddenKg) h += '<p class="pz-hid">Pominięto ' + pl(hiddenKg) + ' niedopasowanych do masy ciała.</p>';
     if (anyMass) h += '<p class="pz-hid">Bez masy ciała nie sprawdzono progów masy (zaznaczone na żółto).</p>';
     $res.html(h);
-    $root.data('copy', txt.join('\n'));
   }
 
   function bind($card) {
@@ -380,13 +506,13 @@
       var on = !$(this).hasClass('on');
       $(this).toggleClass('on', on).attr('aria-pressed', on); upd();
     });
-    $root.on('click', '.pz-clear', function () {
-      STATE = {}; restore($root, $.extend({}, DEF)); compute($root, read($root)); $root.find('[name="lat"]').trigger('focus');
-    });
-    $root.on('click', '.pz-copy', function () {
-      var t = $root.data('copy') || '';
+    $root.on('click', '.pz-cp', function () {
+      var t = $(this).attr('data-copy') || '';
       if (!t) return;
       App.copyText(t).then(function () { App.toast('Skopiowano wynik'); }, function () { App.toast('Nie udało się skopiować – zaznacz tekst ręcznie'); });
+    });
+    $root.on('click', '.pz-clear', function () {
+      STATE = {}; restore($root, $.extend({}, DEF)); compute($root, read($root)); $root.find('[name="lat"]').trigger('focus');
     });
   }
 

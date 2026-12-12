@@ -12,9 +12,19 @@
     pref: 'Szczególnie zalecane w tym wieku',
     all: 'Zalecane wszystkim nieuodpornionym',
     risk: 'Przy czynnikach ryzyka',
-    shared: 'Po wspólnej decyzji z pacjentem'
+    shared: 'Po wspólnej decyzji z pacjentem',
+    ci: 'Przeciwwskazane w ciąży',
+    def: 'Odroczyć do czasu po porodzie'
   };
-  var CAT_ORDER = ['pref', 'all', 'risk', 'shared'];
+  var CAT_ORDER = ['ci', 'def', 'pref', 'all', 'risk', 'shared'];
+  /* szczepionki żywe (VZV, MMR): w trybie „ciąża” nigdy jako zalecenie */
+  var LIVE_TXT = 'Szczepionka żywa – przeciwwskazana w ciąży. Zaszczepić przed planowaną ciążą lub po porodzie; po szczepieniu unikać zajścia w ciążę przez 1 miesiąc (ChPL).';
+  /* tryb „ciąża”: zamiana zalecenia na przeciwwskazanie (ci) albo odroczenie (def) */
+  function pregSeg(r, s) {
+    if (r.live) return [s[0], s[1], 'ci', LIVE_TXT, 0];
+    if (r.defer) return [s[0], s[1], 'def', r.defer, 0];
+    return null;
+  }
 
   /* przypisy z kalendarza PTMR: tytuł + lista (podlista w "sub") */
   var FN = {
@@ -48,15 +58,15 @@
     { id: 'tdap', n: 'Tężec, błonica, krztusiec', ab: 'Tdap', segs: [
       [0, 4, 'all', 'Tdap co 10 lat'] ],
       preg: [0, 1, 'risk', '1 dawka Tdap w III trymestrze każdej ciąży'] },
-    { id: 'ospa', n: 'Ospa wietrzna', ab: 'VZV', segs: [
+    { id: 'ospa', n: 'Ospa wietrzna', ab: 'VZV', live: true, segs: [
       [0, 4, 'all', '2 dawki (osoby, które nie chorowały na ospę wietrzną i nie były szczepione)'] ] },
-    { id: 'polpasiec', n: 'Półpasiec', ab: 'RZV', segs: [
+    { id: 'polpasiec', n: 'Półpasiec', ab: 'RZV', defer: 'Brak danych o stosowaniu w ciąży – zaszczepić po porodzie (ChPL).', segs: [
       [0, 1, 'risk', '2 dawki', 3, 'w odstępie 2–6 miesięcy'],
       [2, 4, 'pref', '2 dawki', 0, 'w odstępie 2–6 miesięcy'] ] },
-    { id: 'hpv', n: 'HPV', ab: 'ludzki wirus brodawczaka', segs: [
+    { id: 'hpv', n: 'HPV', ab: 'ludzki wirus brodawczaka', defer: 'Nie szczepić w ciąży – rozpocząć lub dokończyć schemat po porodzie (ChPL).', segs: [
       [0, 0, 'all', '3 dawki'],
       [1, 1, 'shared', '3 dawki (po rozmowie z lekarzem o korzyściach ze szczepienia)'] ] },
-    { id: 'mmr', n: 'Odra, świnka, różyczka', ab: 'MMR', segs: [
+    { id: 'mmr', n: 'Odra, świnka, różyczka', ab: 'MMR', live: true, segs: [
       [0, 4, 'all', '1 lub 2 dawki (osoby nieszczepione wcześniej)', 0, 'wg szczepienia.info: 2 dawki u osób, które nie chorowały na odrę lub różyczkę i nie były szczepione'] ] },
     { id: 'kzm', n: 'Kleszczowe zapalenie mózgu', ab: 'KZM', segs: [
       [0, 4, 'risk', '3 dawki, następnie dawka przypominająca co 3–5 lat', 4] ] },
@@ -88,7 +98,11 @@
   function items(a) {
     var out = [];
     ROWS.forEach(function (r) {
-      r.segs.forEach(function (s) { if (a >= s[0] && a <= s[1]) out.push({ r: r, s: s, preg: false }); });
+      r.segs.forEach(function (s) {
+        if (a < s[0] || a > s[1]) return;
+        var ps = STATE.preg && pregSeg(r, s);
+        out.push({ r: r, s: ps || s, preg: false });
+      });
       if (STATE.preg && r.preg && a >= r.preg[0] && a <= r.preg[1]) out.push({ r: r, s: r.preg.concat([0]), preg: true });
     });
     return out;
@@ -132,7 +146,9 @@
     var h = '<div class="kd-tw"><table class="kd-t"><thead><tr><th class="kd-corner">Szczepienie</th>' +
       AGES.map(function (g, i) { return '<th scope="col" class="' + (i === a ? 'is-sel' : '') + '">' + g + '</th>'; }).join('') + '</tr></thead><tbody>';
     ROWS.forEach(function (r) {
-      h += '<tr><th scope="row"><span class="kd-rn">' + esc(r.n) + '</span>' + (r.ab ? '<span class="kd-ra">' + esc(r.ab) + '</span>' : '') + '</th>' + rowCells(r.segs, a) + '</tr>';
+      var segs = !STATE.preg ? r.segs : r.live ? [[0, 4, 'ci', 'szczepionka żywa – przeciwwskazana w ciąży']] :
+        r.defer ? r.segs.map(function (x) { return [x[0], x[1], 'def', 'odroczyć do czasu po porodzie']; }) : r.segs;
+      h += '<tr><th scope="row"><span class="kd-rn">' + esc(r.n) + '</span>' + (r.ab ? '<span class="kd-ra">' + esc(r.ab) + '</span>' : '') + '</th>' + rowCells(segs, a) + '</tr>';
       if (r.preg) h += '<tr class="kd-pr"><th scope="row"><span class="kd-preg">w ciąży</span></th>' + rowCells([r.preg], a) + '</tr>';
     });
     h += '</tbody></table></div><h3 class="sc2-h kd-fnh">Przypisy: kto się kwalifikuje</h3><div class="kd-fns">' +
@@ -142,7 +158,7 @@
 
   function legend() {
     return '<ul class="kd-legend" aria-label="Znaczenie kolorów">' + CAT_ORDER.map(function (c) {
-      return '<li class="kd-' + c + '"><span class="kd-dot" aria-hidden="true"></span>' + CATS[c] + '</li>';
+      return '<li class="kd-' + c + '"' + (c === 'ci' || c === 'def' ? ' hidden' : '') + '><span class="kd-dot" aria-hidden="true"></span>' + CATS[c] + (c === 'ci' ? ' (szczepionki żywe)' : '') + '</li>';
     }).join('') + '</ul>';
   }
 
@@ -150,6 +166,7 @@
     $root.find('.kd-age input').each(function () { this.checked = (+this.value === STATE.age); });
     $root.find('.kd-tab').each(function () { var on = $(this).data('v') === STATE.view; $(this).toggleClass('is-on', on).attr('aria-selected', on ? 'true' : 'false'); });
     $root.attr('data-view', STATE.view);
+    $root.find('.kd-legend .kd-ci, .kd-legend .kd-def').prop('hidden', !STATE.preg);
     $root.find('.kd-out').html(STATE.view === 'wiek' ? listView() : tableView());
     var hint = STATE.preg && STATE.age > 1;
     $root.find('.kd-pg-hint').text(hint ? 'Szczepienia w ciąży dotyczą wieku 19–49 lat.' : '').prop('hidden', !hint);

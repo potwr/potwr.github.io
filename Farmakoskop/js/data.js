@@ -19,6 +19,7 @@ var DB = {
 var DRAFT_KEY = 'farmakologia.szkice';
 var RECENT_KEY = 'farmakologia.ostatnie';
 var CHEAT_KEY = 'farmakologia.sciagi-otwarte'; // { idKategorii: [tytuły rozwiniętych ściąg] }
+var MAT_KEY = 'farmakologia.materialy-otwarte'; // { idKategorii: [tytuły rozwiniętych materiałów dla pacjentów] }
 var RECENT_MAX = 8;
 var OGOLNE_ID = 'ogolne'; // klucz ściąg ogólnych (spis ściąg, CHEAT_KEY)
 
@@ -44,6 +45,10 @@ function store(key, val) {
 function load(key, def) {
   try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; }
 }
+/* klucz materiału dla pacjentów w linkach (?material=): stałe "id" z danych, bez niego pozycja na liście */
+function matKey(m, i) { return m && m.id ? String(m.id) : String(i); }
+/* czy ?material= wskazuje ten materiał – po id albo po pozycji (starsze linki); prefix np. „antybiotyki-” w spisie */
+function matMatch(q, m, i, prefix) { prefix = prefix || ''; return q != null && (q === prefix + matKey(m, i) || q === prefix + i); }
 function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
 
 /* odmiana liczebników: plural(5, 'lek') → „5 leków” */
@@ -60,6 +65,7 @@ var PLURALS = {
   wiersz: ['wiersz', 'wiersze', 'wierszy'],
   stopien: ['stopień', 'stopnie', 'stopni'],
   sciaga: ['ściąga', 'ściągi', 'ściąg'],
+  material: ['materiał', 'materiały', 'materiałów'],
   narzedzie: ['narzędzie', 'narzędzia', 'narzędzi'],
   kategoria: ['kategoria', 'kategorie', 'kategorii'],
   sekcja: ['sekcja', 'sekcje', 'sekcji'],
@@ -551,7 +557,8 @@ DB.buildSearch = function () {
   DB.leki.forEach(function (e) {
     var p = DB.prodById[e.l.producent];
     idx.push({ type: 'Lek', label: e.l.nazwa + (e.l.wariant ? ' (' + e.l.wariant + ')' : ''),
-      sub: e.s.nazwa + ' · ' + (p ? p.nazwa : '?'), key: norm(e.l.nazwa), uid: e.uid, rank: 1 });
+      sub: e.s.nazwa + ' · ' + (p ? p.nazwa : '?'), key: norm(e.l.nazwa), uid: e.uid, rank: 1,
+      href: '#/k/' + e.kat.id + '/' + e.g.id + '/' + e.s.id + '?lek=' + e.idx });
   });
   DB.producenci.forEach(function (p) {
     idx.push({ type: 'Producent', label: p.nazwa, sub: DB.country(p.kraj).nazwa, kraj: p.kraj,
@@ -561,6 +568,11 @@ DB.buildSearch = function () {
     if (!c.tytul) return;
     idx.push({ type: 'Ściąga', label: c.tytul, sub: 'Inne', key: norm(c.tytul + ' sciaga tabela'),
       href: '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i, rank: 2 });
+  });
+  (DB.ogolne.materialy || []).forEach(function (m, i) {
+    if (!m.tytul) return;
+    idx.push({ type: 'Materiał', label: m.tytul, sub: 'Pozostałe', key: norm(m.tytul + ' material dla pacjenta wydruk'),
+      href: '#/materialy?material=' + OGOLNE_ID + '-' + matKey(m, i), rank: 2 });
   });
   (DB.ogolne.narzedzia || []).forEach(function (t) {
     if (!t.tytul) return;
@@ -573,6 +585,11 @@ DB.buildSearch = function () {
       if (!c.tytul) return;
       idx.push({ type: 'Ściąga', label: c.tytul, sub: k.nazwa, key: norm(c.tytul + ' sciaga tabela'),
         href: '#/k/' + k.id + '?tab=sciagi&sciaga=' + i, rank: 2 });
+    });
+    ((DB.kat[k.id] || {}).materialy || []).forEach(function (m, i) {
+      if (!m.tytul) return;
+      idx.push({ type: 'Materiał', label: m.tytul, sub: k.nazwa, key: norm(m.tytul + ' material dla pacjenta wydruk'),
+        href: '#/k/' + k.id + '?tab=materialy&material=' + matKey(m, i), rank: 2 });
     });
     // narzędzie z odnośnikiem (ta sama karta w kilku kategoriach) – jeden wpis, przy kategorii-właścicielu
     ((DB.kat[k.id] || {}).narzedzia || []).forEach(function (t) {
@@ -667,11 +684,20 @@ DB.validate = function () {
     ((DB.kat[k.id] || {}).sciagi || []).forEach(function (c, i) {
       if (!c.zrodlo) add('info', k.skrot + ' › Ściąga „' + c.tytul + '”', 'Ściąga bez źródła', '#/k/' + k.id + '?tab=sciagi&sciaga=' + i);
     });
+    ((DB.kat[k.id] || {}).materialy || []).forEach(function (m, i) {
+      // źródło w materiałach opcjonalne – brak nie jest zgłaszany
+      var href = '#/k/' + k.id + '?tab=materialy&material=' + matKey(m, i), nm = k.skrot + ' › Materiał „' + m.tytul + '”';
+      if (!(m.tresc || []).length) add('err', nm, 'Materiał bez treści', href);
+    });
   });
   // rekordy preparatów (Przeziębienie): etykiety wieku, postacie, przynależność do kolumn ściągi
   if (window.R && R.pz) R.pz.problems().forEach(function (p) { add('err', 'Przeziębienie › ' + p[0], p[1], '#/k/przeziebienie?tab=sciagi'); });
   (DB.ogolne.sciagi || []).forEach(function (c, i) {
     if (!c.zrodlo) add('info', 'Inne › Ściąga „' + c.tytul + '”', 'Ściąga bez źródła', '#/sciagi?sciaga=' + OGOLNE_ID + '-' + i);
+  });
+  (DB.ogolne.materialy || []).forEach(function (m, i) {
+    var href = '#/materialy?material=' + OGOLNE_ID + '-' + matKey(m, i), nm = 'Pozostałe › Materiał „' + m.tytul + '”';
+    if (!(m.tresc || []).length) add('err', nm, 'Materiał bez treści', href);
   });
   (DB.ogolne.narzedzia || []).forEach(function (t) {
     if (!t.zrodlo) add('info', 'Inne › Narzędzie „' + t.tytul + '”', 'Narzędzie bez źródła', '#/narzedzia?narzedzie=' + encodeURIComponent(t.id));
