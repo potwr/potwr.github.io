@@ -7,7 +7,6 @@
 var playerList = [
     ["Davy Jones", false, 0, 1, 'Dreszczowiec', 'Adrian', []],
     ["Thyme", false, 0, 2, 'Przywoływaczka', 'Mateusz', []],
-    ["Lilith", false, 0, 3, 'Tkaczka Zaklęć', 'Marzena', []],
     ["Ulmus", false, 0, 4, 'Orchid', 'Kuba', []],
     ["Baller", false, 0, 5, 'Łapiduch', 'Maciek', []]
 ];
@@ -61,78 +60,40 @@ function openAddPlayerAlert()
 var starterCharacters = [
     ["Davy Jones", false, 0, 1, 'Dreszczowiec', 'Adrian', []],
     ["Thyme", false, 0, 2, 'Przywoływaczka', 'Mateusz', []],
-    ["Lilith", false, 0, 3, 'Tkaczka Zaklęć', 'Marzena', []],
     ["Squick", false, 0, 4, 'Myślołap', 'Kuba', []],
     ["Baller", false, 0, 5, 'Łapiduch', 'Maciek', []]
 ]
 
+const crossIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const plusIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+
 function createPlayerTableCode(playerObj, playerIndex)
 {
     let player = playerObj;
-    let playerTableCode = '<div class="player-line"><div class="player-line-top" style="background-image: url(backgrounds/';
-    
-    if(player[1] == false && player[3] != undefined)
+    let isMonster = player[1] == true;
+    let art = isMonster ? 'monster' : (player[3] != undefined ? player[3] : 'ally');
+
+    let playerTableCode = '<div class="entry-group"><div class="player-line"><div class="player-line-top art-'+art+'"><input class="player-line-initiative-input" type="number" min="0" max="99" inputmode="numeric" pattern="[0-9]{2}" aria-label="Inicjatywa: '+player[0]+'" value="'+player[2]+'" id="player-line-initiative-input-'+playerIndex+'" onclick="this.select();" oninput="handleInitiativeInput(event)"><div class="player-line-top-titles"><span class="titles-class-name">'+player[4]+'</span>';
+
+    if(!isMonster)
     {
-        playerTableCode = playerTableCode + player[3] + '.jpeg); background-size: 250%; ';
+        playerTableCode = playerTableCode + '<br><span class="titles-player-real-name">'+player[5]+'</span>';
     }
 
-    if(player[1] == true)
-    {
-        playerTableCode = playerTableCode + 'monster.jpeg); background-position: 0% 20%; background-size: 100%; box-shadow: inset 0 0 0 1000px rgba(115,11,0,0.6); ';
-    }
-
-    if(player[1] == false && player[3] == undefined)
-    {
-        playerTableCode = playerTableCode + 'ally.jpeg); background-position: 50% 40%; box-shadow: inset 0 0 0 1000px rgba(172,119,21,0.6); background-size: 200%; ';
-    }
-    
-    switch(player[3]) {
-        case 1:
-            playerTableCode = playerTableCode + 'background-position: 50% 5%; background-size: 100%; box-shadow: inset 0 0 0 1000px rgba(118,133,86,0.4);'
-            break;
-
-        case 2:
-            playerTableCode = playerTableCode + 'background-position: 0% 22%; background-size: 100%; box-shadow: inset 0 0 0 1000px rgba(140,98,185,0.4);'
-            break;
-
-        case 3:
-            playerTableCode = playerTableCode + 'background-position: 40% 28%; background-size: 150%; box-shadow: inset 0 0 0 1000px rgba(93,211,208,0.5);'
-            break;
-
-        case 4:
-            playerTableCode = playerTableCode + 'background-position: 0% 15%; background-size: 100%; box-shadow: inset 0 0 0 1000px rgba(93,211,208,0.6);'
-            break;
-
-        case 5:
-            playerTableCode = playerTableCode + 'background-position: 0% 20%; background-size: 100%; box-shadow: inset 0 0 0 1000px rgba(61,51,45,0.6);'
-            break;
-    }
-
-    playerTableCode = playerTableCode + '"><div class="player-line-top-left"><input class="player-line-initiative-input" type="number" min="0" max="99" inputmode="numeric" pattern="[0-9]{2}" value="'+player[2]+'" id="player-line-initiative-input-'+playerIndex+'" onclick="this.select();" oninput="handleInitiativeInput(event)"><div class="player-line-top-titles"><span class="titles-class-name">'+player[4]+'</span>';
-    
-    if(player[1] != true)
-    {
-        playerTableCode = playerTableCode + '<span class="titles-divider">·</span><span class="titles-player-real-name">'+player[5]+'</span>'; //<button class="add-summon-button" onclick="openAddSummonAlert('+playerIndex+')">+towarzysz</button>'
-    }
-    
-    playerTableCode = playerTableCode + '</div></div><div class="player-line-top-right"><button class="delete-player" onclick="deletePlayer('+playerIndex+')">X</button></div></div><div class="player-line-bottom">';
-
-    if(player[1] == true || (player[1] == false && player[3] == undefined))
-    {
-        playerTableCode = playerTableCode + '<span class="player-name monster-name">';
-    }
+    playerTableCode = playerTableCode + '</div><button class="delete-player" aria-label="Usuń: '+player[0]+'" onclick="deletePlayer('+playerIndex+')">'+crossIcon+'</button></div><div class="player-line-bottom">';
 
     if(player[3] != undefined)
     {
-        playerTableCode = playerTableCode + '<img class="character-symbol character-symbol-of-default-player'+player[3]+'" src="symbols/'+player[3]+'.svg"><span class="player-name">';
+        playerTableCode = playerTableCode + '<img class="character-symbol character-symbol-of-default-player'+player[3]+'" src="symbols/'+player[3]+'.svg" alt="">';
     }
 
-    playerTableCode = playerTableCode + player[0];
-
-    if(player[1] == true || player[3] != undefined)
+    playerTableCode = playerTableCode + '<span class="player-name' + (player[3] == undefined ? ' monster-name' : '') + '">' + player[0] + '</span>';
+    if(!isMonster)
     {
-        playerTableCode = playerTableCode + '</span><button class="add-summon-button" onclick="openAddSummonAlert('+playerIndex+')">+</button></div></div>';
+        playerTableCode = playerTableCode + '<button class="add-summon-button" aria-label="Dodaj sojusznika: '+player[0]+'" onclick="openAddSummonAlert('+playerIndex+')">'+plusIcon+'</button>';
     }
+
+    playerTableCode = playerTableCode + '</div></div>';
 
     if(player[6].length > 0)
     {
@@ -140,12 +101,18 @@ function createPlayerTableCode(playerObj, playerIndex)
         for(let i = 0; i < player[6].length; i++)
         {
             console.log("Dodaję summon " + player[6][i][0] + " dla gracza " + player[0]);
-            playerTableCode = playerTableCode + '<div class="summon-line-wrapper"><div class="summon-token" style="background-color: '+player[6][i][1]+';"><div class="summon-token-number">'+player[6][i][3]+'</div></div><div class="summon-line"><div class="summon-line-top"><span class="summon-title">Sojusznik</span><button class="delete-summon" onclick="deleteSummon('+playerIndex+', '+i+')">X</button></div><div class="summon-line-bottom"><span class="summon-name">'+player[6][i][0]+'</span></div></div></div>';
+            playerTableCode = playerTableCode + '<div class="summon-line-wrapper"><div class="summon-token" style="background-color: '+player[6][i][1]+';"><div class="summon-token-number">'+player[6][i][3]+'</div></div><div class="summon-line"><span class="summon-name">'+player[6][i][0]+'</span><span class="summon-title">Sojusznik</span><button class="delete-summon" aria-label="Usuń sojusznika: '+player[6][i][0]+'" onclick="deleteSummon('+playerIndex+', '+i+')">'+crossIcon+'</button></div></div>';
             console.log("Dodano summona " + player[6][i][0] + " dla gracza " + player[0]);
         }
     }
 
-    $('.player-table').append(playerTableCode);
+    $('.player-table').append(playerTableCode + '</div>');
+}
+
+function sortAndShowTop()
+{
+    sortPlayers();
+    window.scrollTo(0, 0);
 }
 
 function addPlayer()
