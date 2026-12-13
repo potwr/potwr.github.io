@@ -399,15 +399,9 @@ button {
     background-color: var(--owner);
 }
 
-/* Sojusznicy leżą wprost na kolorze właściciela, oddzieleni kreską. */
-.summon-line-wrapper + .summon-line-wrapper {
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-    padding-top: var(--space-1);
-}
-
 .owner-1 { --owner: #5f6e45; }
 .owner-2 { --owner: #6f4a9c; }
-.owner-3 { --owner: #27736f; }
+.owner-3 { --owner: #2f8f8c; }
 .owner-4 { --owner: #44557d; }
 .owner-5 { --owner: #6b5a38; }
 
@@ -415,6 +409,7 @@ button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    padding-left: var(--space-6);
 }
 
 /* Żeton jak w pudełku: kolorowy krążek z numerem. */
@@ -440,8 +435,15 @@ button {
     align-items: center;
     gap: var(--space-2);
     height: var(--summon-size);
-    padding: 0 var(--space-1) 0 var(--space-2);
+    padding: 0 var(--space-1) 0 var(--space-4);
+    border-radius: 14px;
     color: #fff;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.15)),
+        linear-gradient(rgba(187, 132, 50, 0.6), rgba(187, 132, 50, 0.6)),
+        url('backgrounds/ally.jpeg') 40% 37% / 160%;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--shadow);
 }
 
 .summon-name {

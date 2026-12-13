@@ -42,7 +42,7 @@ Built for this one group: its players and characters are preset, so a round star
 
 - All interface text stays in Polish.
 - Never separate information with a middle dot (·). Use separate lines or spacing.
-- Game art stays: character and monster backgrounds (`backgrounds/`) and class symbols (`symbols/`). Ally rows have no art: they sit on the owner's colour.
+- Game art stays: character, monster and ally backgrounds (`backgrounds/`) and class symbols (`symbols/`).
 - The Pirata One font and `logo.png` are current, but keeping them was not requested.
 
 ## Evidence on Hand
