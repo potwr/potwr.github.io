@@ -144,8 +144,14 @@ button {
 }
 
 .zone-name {
-    font-size: 14px;
-    color: #666;
+    align-self: stretch;
+    margin: 0 var(--space-1);
+    padding: 2px 0;
+    border-radius: 999px;
+    background-color: #e5a72c;
+    color: var(--ink);
+    font-size: 16px;
+    text-align: center;
 }
 
 /* Dwa rzędy po trzy, żeby wysokość paska się nie zmieniała. */
@@ -175,16 +181,6 @@ button {
     width: 100%;
     height: 100%;
     pointer-events: none;
-}
-
-/* Jak na planszy: zgaszony wyszarzony, słaby przyblakły, silny w pełnym kolorze. */
-.zone[data-zone="0"] .element img {
-    filter: grayscale(1);
-    opacity: 0.4;
-}
-
-.zone[data-zone="1"] .element img {
-    opacity: 0.6;
 }
 
 .element.dragging {
