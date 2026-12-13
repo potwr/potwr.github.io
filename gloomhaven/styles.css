@@ -18,6 +18,7 @@
     --name-size: 28px;
     --token-size: 34px;
     --button-size: 28px;
+    --summon-size: 44px;
 }
 
 * {
@@ -226,6 +227,7 @@ button {
 }
 
 .player-line {
+    background-color: #fff;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow);
@@ -396,29 +398,40 @@ button {
 
 /* Allies */
 
+/* Ramka w kolorze właściciela spina sojuszników z jego kartą. */
+.entry-group.has-summons {
+    padding: var(--space-1);
+    border: 3px solid var(--owner);
+    border-radius: 22px;
+    background-color: var(--owner);
+}
+
+.owner-1 { --owner: #5f6e45; }
+.owner-2 { --owner: #6f4a9c; }
+.owner-3 { --owner: #2f8f8c; }
+.owner-4 { --owner: #44557d; }
+.owner-5 { --owner: #6b5a38; }
+
 .summon-line-wrapper {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding-left: var(--space-2);
 }
 
+/* Żeton jak w pudełku: kolorowy krążek z numerem. */
 .summon-token {
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: var(--summon-size);
+    height: var(--summon-size);
+    display: grid;
+    place-items: center;
     border-radius: 50%;
-    overflow: hidden;
-}
-
-.summon-token-number {
-    width: 45%;
-    height: 100%;
-    background-color: #000;
+    border: 3px solid #fff;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35), inset 0 -5px 8px rgba(0, 0, 0, 0.25), var(--shadow);
     color: #fff;
-    font-size: 20px;
-    line-height: 36px;
-    text-align: center;
+    font-size: calc(var(--summon-size) * 0.62);
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .summon-line {
@@ -427,7 +440,7 @@ button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 44px;
+    height: var(--summon-size);
     padding: 0 var(--space-1) 0 var(--space-4);
     border-radius: 14px;
     color: #fff;
@@ -441,12 +454,16 @@ button {
 
 .summon-name {
     flex: 1;
-    font-size: 24px;
+    font-size: calc(var(--name-size) * 0.85);
 }
 
 .summon-title {
     flex: none;
-    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: calc(var(--title-size) * 0.85);
+    line-height: 1.15;
 }
 
 /* Action bar */
@@ -659,6 +676,7 @@ body[data-phase="round"] .only-entry {
         --name-size: 42px;
         --token-size: 56px;
         --button-size: 40px;
+        --summon-size: 60px;
     }
 
     .header-logo {

@@ -106,11 +106,11 @@ function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 }
 
-function summonHtml(summon) {
+function summonHtml(summon, owner) {
     const name = escapeHtml(summon.name);
     return '<div class="summon-line-wrapper">' +
-        '<div class="summon-token" style="background-color:' + escapeHtml(summon.color) + '"><div class="summon-token-number">' + Number(summon.number) + '</div></div>' +
-        '<div class="summon-line"><span class="summon-name">' + name + '</span><span class="summon-title">Sojusznik</span>' +
+        '<div class="summon-token" style="background-color:' + escapeHtml(summon.color) + '">' + Number(summon.number) + '</div>' +
+        '<div class="summon-line"><span class="summon-name">' + name + '</span><span class="summon-title"><span>Sojusznik</span><span>' + escapeHtml(owner.name) + '</span></span>' +
         '<button class="delete-summon" data-action="delete-summon" data-summon="' + summon.id + '" aria-label="Usuń sojusznika: ' + name + '">' + crossIcon + '</button></div></div>';
 }
 
@@ -123,13 +123,14 @@ function entryHtml(entry) {
     const name = escapeHtml(entry.name);
     const remove = '<button class="delete-player" data-action="delete" aria-label="Usuń: ' + name + '">' + crossIcon + '</button>';
     const classes = ['entry-group'];
+    if (entry.summons.length) classes.push('has-summons', 'owner-' + entry.art);
     if (state.phase === 'round') {
         if (entry.id === state.activeId) classes.push('active');
         if (!entry.initiative) classes.push('missing');
     }
 
     let html = '<div class="' + classes.join(' ') + '" data-id="' + entry.id + '">' +
-        entry.summons.map(summonHtml).join('') +
+        entry.summons.map((summon) => summonHtml(summon, entry)).join('') +
         '<div class="player-line">';
 
     if (entry.kind === 'monster') {
