@@ -160,38 +160,26 @@ button {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    border: 2px solid var(--element);
-    color: var(--element);
-    background-color: #fff;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
-.element svg {
-    width: 68%;
-    height: 68%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.element img {
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
-.zone[data-zone="0"] .element {
-    border-color: #999;
-    color: #777;
+/* Jak na planszy: zgaszony wyszarzony, słaby przyblakły, silny w pełnym kolorze. */
+.zone[data-zone="0"] .element img {
+    filter: grayscale(1);
+    opacity: 0.4;
 }
 
-.zone[data-zone="1"] .element {
-    background-color: color-mix(in srgb, var(--element) 30%, #fff);
-    color: #111;
-}
-
-.zone[data-zone="2"] .element {
-    background-color: var(--element);
-    color: #fff;
+.zone[data-zone="1"] .element img {
+    opacity: 0.6;
 }
 
 .element.dragging {

@@ -20,12 +20,12 @@ const SUMMON_COLORS = [
 
 // Poziomy żywiołu: 0 zgaszony, 1 słaby, 2 silny.
 const ELEMENTS = [
-    { id: 'fire', name: 'Ogień', color: '#c44e28', path: 'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 3 1-2 1-5 1-8z' },
-    { id: 'ice', name: 'Lód', color: '#3f93b5', path: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9' },
-    { id: 'air', name: 'Powietrze', color: '#7d8c99', path: 'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6' },
-    { id: 'earth', name: 'Ziemia', color: '#5f7d3a', path: 'M2 19l7-12 5 8 3-4 5 8z' },
-    { id: 'light', name: 'Światło', color: '#c79212', path: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5' },
-    { id: 'dark', name: 'Mrok', color: '#4b3a63', path: 'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z' }
+    { id: 'fire', name: 'Ogień' },
+    { id: 'ice', name: 'Lód' },
+    { id: 'air', name: 'Powietrze' },
+    { id: 'earth', name: 'Ziemia' },
+    { id: 'light', name: 'Światło' },
+    { id: 'dark', name: 'Mrok' }
 ];
 
 const crossIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -154,9 +154,9 @@ function renderElements() {
     for (const element of ELEMENTS) {
         const level = state.elements[element.id] || 0;
         zones[level].insertAdjacentHTML('beforeend',
-            '<button class="element" data-element="' + element.id + '" style="--element:' + element.color + '" ' +
+            '<button class="element" data-element="' + element.id + '" ' +
             'aria-label="' + element.name + '" title="' + element.name + '">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + element.path + '"/></svg></button>');
+            '<img src="elements/' + element.id + '.png" alt="" draggable="false"></button>');
     }
 }
 
