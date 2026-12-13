@@ -506,6 +506,15 @@ function init() {
         button.addEventListener('click', closeDialogs);
     });
 
+    // Ten sam warunek co w styles.css: jedna kolumna nie pobiera odtwarzacza.
+    const wide = window.matchMedia('(min-width: 768px) and (min-height: 600px) and (orientation: landscape)');
+    const loadMusic = () => {
+        const player = $('music');
+        if (wide.matches && !player.src) player.src = player.dataset.src;
+    };
+    wide.addEventListener('change', loadMusic);
+    loadMusic();
+
     $('sort').addEventListener('click', sortAndStart);
     $('next').addEventListener('click', nextTurn);
     $('new-round').addEventListener('click', newRound);

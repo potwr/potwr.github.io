@@ -77,7 +77,6 @@ button {
 .header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2);
     padding: var(--space-1) var(--space-3) 0;
 }
@@ -89,6 +88,7 @@ button {
 }
 
 .header-title {
+    margin-right: auto;
     font-size: 20px;
     white-space: nowrap;
 }
@@ -737,6 +737,17 @@ body[data-phase="round"] .only-entry {
     font-size: 26px;
 }
 
+.music {
+    display: none;
+}
+
+.music iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
 /* Tablet i komputer */
 
 @media (min-width: 768px) and (min-height: 600px) {
@@ -775,10 +786,11 @@ body[data-phase="round"] .only-entry {
     body {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 500px;
-        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr);
         grid-template-areas:
             "header header"
             "queue bar"
+            "queue music"
             "queue actions";
         column-gap: var(--space-4);
         height: 100vh;
@@ -796,6 +808,16 @@ body[data-phase="round"] .only-entry {
     .table-bar {
         grid-area: bar;
         max-width: none;
+    }
+
+    .music {
+        display: block;
+        grid-area: music;
+        padding: var(--space-2) 0 0;
+    }
+
+    .elements {
+        border-radius: 12px;
     }
 
     .round-label {
