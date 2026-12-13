@@ -8,20 +8,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Pirata+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=19">
 </head>
 
 <body data-phase="entry">
-    <header class="header">
-        <img class="header-logo" src="logo.png" alt="Gloomhaven">
-        <span class="header-title">kolejka inicjatywy</span>
-    </header>
+    <div class="top-section">
+        <header class="header">
+            <img class="header-logo" src="logo.png" alt="Gloomhaven">
+            <span class="header-title">Kolejka inicjatywy</span>
+            <button class="new-scenario" id="new-scenario" aria-label="Reset: nowy scenariusz">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1 0 4"/></svg>
+                Reset
+            </button>
+        </header>
+        <div class="round-row">
+            <i class="round-rule" aria-hidden="true"></i>
+            <span class="round-label" id="round-label"></span>
+            <i class="round-rule" aria-hidden="true"></i>
+        </div>
+    </div>
 
     <section class="table-bar" aria-label="Stan stołu">
-        <div class="round-row">
-            <span class="round-label" id="round-label"></span>
-            <button class="new-scenario" id="new-scenario">Nowy scenariusz</button>
-        </div>
         <div class="elements" id="elements">
             <div class="zone" data-zone="0"><span class="zone-name">zgaszony</span><div class="zone-tokens"></div></div>
             <div class="zone" data-zone="1"><span class="zone-name">słaby</span><div class="zone-tokens"></div></div>
@@ -39,7 +46,7 @@
     </nav>
 
     <div class="toast" id="toast" hidden>
-        <span>Zaczęta nowa runda</span>
+        <span id="toast-text"></span>
         <button id="undo">Cofnij</button>
     </div>
 
@@ -78,6 +85,17 @@
         </form>
     </div>
 
+    <div class="dialog" id="delete-dialog" role="alertdialog" aria-label="Usuwanie postaci" hidden>
+        <div class="dialog-header">
+            <span>Usunąć postać?</span>
+            <button class="dialog-close" aria-label="Zamknij"></button>
+        </div>
+        <div class="dialog-body">
+            <p id="delete-text"></p>
+            <button class="dialog-submit" id="delete-confirm">Usuń</button>
+        </div>
+    </div>
+
     <div class="dialog" id="reset-dialog" role="alertdialog" aria-label="Nowy scenariusz" hidden>
         <div class="dialog-header">
             <span>Nowy scenariusz?</span>
@@ -89,7 +107,7 @@
         </div>
     </div>
 
-    <script src="monsters.js?v=13"></script>
-    <script src="script.js?v=13"></script>
+    <script src="monsters.js?v=14"></script>
+    <script src="script.js?v=16"></script>
 </body>
 </html>

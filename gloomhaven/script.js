@@ -148,16 +148,18 @@ function entryHtml(entry) {
     return html + '</div></div>';
 }
 
+// Każdy żywioł ma w każdej strefie swoje stałe miejsce; żeton leży w jednym z trzech.
 function renderElements() {
-    const zones = document.querySelectorAll('.zone-tokens');
-    zones.forEach((zone) => { zone.innerHTML = ''; });
-    for (const element of ELEMENTS) {
-        const level = state.elements[element.id] || 0;
-        zones[level].insertAdjacentHTML('beforeend',
-            '<button class="element" data-element="' + element.id + '" ' +
-            'aria-label="' + element.name + '" title="' + element.name + '">' +
-            '<img src="elements/' + element.id + '.png" alt="" draggable="false"></button>');
-    }
+    document.querySelectorAll('.zone-tokens').forEach((zone, level) => {
+        zone.innerHTML = ELEMENTS.map((element) => {
+            const token = (state.elements[element.id] || 0) !== level ? '' :
+                '<button class="element" data-element="' + element.id + '" ' +
+                'aria-label="' + element.name + '" title="' + element.name + '">' +
+                '<img src="elements/' + element.id + '.png" alt="" draggable="false"></button>';
+            return '<span class="slot"><i class="slot-mark" style="background-image:url(elements/' +
+                element.id + '.png)"></i>' + token + '</span>';
+        }).join('');
+    });
 }
 
 function renderControls() {
@@ -202,11 +204,20 @@ function nextTurn() {
     scrollToActive();
 }
 
-let undoSnapshot = null;
+let undoAction = null;
 let toastTimer;
 
+// Jedno „Cofnij” naraz: nowsza czynność zastępuje poprzednią.
+function showUndo(message, action) {
+    undoAction = action;
+    $('toast-text').textContent = message;
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+}
+
 function newRound() {
-    undoSnapshot = JSON.stringify(state);
+    const snapshot = JSON.stringify(state);
     state.round++;
     state.phase = 'entry';
     state.activeId = null;
@@ -215,9 +226,9 @@ function newRound() {
         state.elements[id] = Math.max(0, state.elements[id] - 1);
     }
     commit();
-    $('toast').hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, 6000);
+    showUndo('Zaczęta nowa runda', () => {
+        state = JSON.parse(snapshot);
+    });
     window.scrollTo(0, 0);
     $('player-table').scrollTop = 0;
     // W obsłudze kliknięcia, żeby iOS pokazał klawiaturę.
@@ -227,12 +238,12 @@ function newRound() {
 
 function hideToast() {
     $('toast').hidden = true;
-    undoSnapshot = null;
+    undoAction = null;
 }
 
-function undoNewRound() {
-    if (!undoSnapshot) return;
-    state = JSON.parse(undoSnapshot);
+function undo() {
+    if (!undoAction) return;
+    undoAction();
     hideToast();
     document.activeElement.blur();
     commit();
@@ -437,14 +448,52 @@ function addSummon() {
 
 /* ---------- Usuwanie ---------- */
 
+let deleteId = null;
+
+// Postaci nie da się dodać ponownie, więc najpierw pytamy. Przeciwnicy znikają od razu.
+function requestDelete(id) {
+    const entry = findEntry(id);
+    if (entry.kind !== 'player') {
+        deleteEntry(id);
+        return;
+    }
+    deleteId = id;
+    $('delete-text').textContent = entry.name + ' (' + entry.player + ') zniknie z kolejki' +
+        (entry.summons.length ? ' razem z sojusznikami.' : '.');
+    document.activeElement.blur();
+    openDialog('delete-dialog');
+}
+
+function confirmDelete() {
+    closeDialogs();
+    if (findEntry(deleteId)) deleteEntry(deleteId);
+}
+
+// Cofnięcie przywraca tylko usuniętą pozycję, bez ruszania tego, co zmieniono później.
 function deleteEntry(id) {
     const index = state.entries.findIndex((e) => e.id === id);
-    state.entries.splice(index, 1);
-    if (state.activeId === id) {
+    const [entry] = state.entries.splice(index, 1);
+    const wasActive = state.activeId === id;
+    if (wasActive) {
         const next = state.entries[Math.min(index, state.entries.length - 1)];
         state.activeId = next ? next.id : null;
     }
+    const successorId = state.activeId;
     commit();
+    showUndo('Usunięto: ' + entry.name, () => {
+        state.entries.splice(index, 0, entry);
+        if (wasActive && state.activeId === successorId) state.activeId = id;
+    });
+}
+
+function deleteSummon(ownerId, summonId) {
+    const owner = findEntry(ownerId);
+    const index = owner.summons.findIndex((s) => s.id === summonId);
+    const [summon] = owner.summons.splice(index, 1);
+    commit();
+    showUndo('Usunięto: ' + summon.name, () => {
+        findEntry(ownerId).summons.splice(index, 0, summon);
+    });
 }
 
 /* ---------- Start ---------- */
@@ -460,7 +509,8 @@ function init() {
     $('sort').addEventListener('click', sortAndStart);
     $('next').addEventListener('click', nextTurn);
     $('new-round').addEventListener('click', newRound);
-    $('undo').addEventListener('click', undoNewRound);
+    $('undo').addEventListener('click', undo);
+    $('delete-confirm').addEventListener('click', confirmDelete);
     $('add-enemy').addEventListener('click', openEnemyDialog);
     $('new-scenario').addEventListener('click', () => openDialog('reset-dialog'));
     $('reset-confirm').addEventListener('click', newScenario);
@@ -479,13 +529,9 @@ function init() {
         const button = event.target.closest('[data-action]');
         if (!button) return;
         const id = button.closest('.entry-group').dataset.id;
-        if (button.dataset.action === 'delete') deleteEntry(id);
+        if (button.dataset.action === 'delete') requestDelete(id);
         if (button.dataset.action === 'add-summon') openSummonDialog(id);
-        if (button.dataset.action === 'delete-summon') {
-            const owner = findEntry(id);
-            owner.summons = owner.summons.filter((s) => s.id !== button.dataset.summon);
-            commit();
-        }
+        if (button.dataset.action === 'delete-summon') deleteSummon(id, button.dataset.summon);
     });
     table.addEventListener('focusout', () => setTimeout(applyEdits, 0));
 
