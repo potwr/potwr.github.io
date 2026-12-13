@@ -3,75 +3,93 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff"/>
+    <meta name="theme-color" content="#ffffff">
     <title>Gloomhaven Counter</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Pirata+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 
-<body>
+<body data-phase="entry">
     <header class="header">
-        <img class="header-logo" src="logo.png" alt="Gloomhaven"/>
+        <img class="header-logo" src="logo.png" alt="Gloomhaven">
         <span class="header-title">kolejka inicjatywy</span>
     </header>
 
-    <main class="player-table"></main>
+    <section class="table-bar" aria-label="Stan stołu">
+        <div class="round-row">
+            <span class="round-label" id="round-label"></span>
+            <button class="new-scenario" id="new-scenario">Nowy scenariusz</button>
+        </div>
+        <div class="elements" id="elements">
+            <div class="zone" data-zone="0"><span class="zone-name">zgaszony</span><div class="zone-tokens"></div></div>
+            <div class="zone" data-zone="1"><span class="zone-name">słaby</span><div class="zone-tokens"></div></div>
+            <div class="zone" data-zone="2"><span class="zone-name">silny</span><div class="zone-tokens"></div></div>
+        </div>
+    </section>
+
+    <main class="player-table" id="player-table"></main>
 
     <nav class="main-buttons">
-        <button class="add-gamer main-button" onclick="openAddPlayerAlert()">Dodaj</button>
-        <button class="sort-players main-button" onclick="sortAndShowTop()">Sortuj</button>
+        <button class="main-button secondary" id="add-enemy">Dodaj</button>
+        <button class="main-button primary only-entry" id="sort">Sortuj</button>
+        <button class="main-button primary only-round" id="next">Następny</button>
+        <button class="main-button secondary only-round" id="new-round">Nowa runda</button>
     </nav>
 
-    <div class="add-player-alert-background" id="add-player-alert-background" onclick="closeAddPlayerAlert(); closeAddSummonAlert()"></div>
+    <div class="toast" id="toast" hidden>
+        <span>Zaczęta nowa runda</span>
+        <button id="undo">Cofnij</button>
+    </div>
 
-    <div class="add-player-alert dialog">
-        <div class="add-player-alert-header">
-            <span>Nazwa przeciwnika</span>
-            <button class="close-add-player-alert" onclick="closeAddPlayerAlert()" aria-label="Zamknij"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <div class="dialog" id="enemy-dialog" role="dialog" aria-label="Nowy przeciwnik" hidden>
+        <div class="dialog-header">
+            <span>Nowy przeciwnik</span>
+            <button class="dialog-close" aria-label="Zamknij"></button>
         </div>
+        <form class="dialog-body" id="enemy-form" autocomplete="off">
+            <label for="enemy-name">Nazwa przeciwnika</label>
+            <input type="text" id="enemy-name" autocorrect="off" autocapitalize="sentences">
+            <div class="suggestions" id="suggestions"></div>
+            <div class="field only-round">
+                <label for="enemy-initiative">Inicjatywa</label>
+                <input type="number" id="enemy-initiative" min="1" max="99" inputmode="numeric">
+            </div>
+            <button type="submit" class="dialog-submit">Dodaj przeciwnika</button>
+        </form>
+    </div>
 
-        <div class="add-player-alert-body">
-            <form name="addplayeralert" onsubmit="addPlayer(); return false;">
-                <label for="playername">Nazwa przeciwnika</label>
-                <input type="text" id="playername" name="playername" autocorrect="off" autocapitalize="words">
-            </form>
-            <button class="run-add-player" onclick="addPlayer()">Dodaj przeciwnika</button>
+    <div class="dialog" id="summon-dialog" role="dialog" aria-label="Nowy sojusznik" hidden>
+        <div class="dialog-header">
+            <span>Nowy sojusznik</span>
+            <button class="dialog-close" aria-label="Zamknij"></button>
+        </div>
+        <form class="dialog-body" id="summon-form" autocomplete="off">
+            <label for="summon-name">Nazwa sojusznika</label>
+            <input type="text" id="summon-name" autocorrect="off" autocapitalize="words">
+            <label for="summon-color">Kolor</label>
+            <select id="summon-color"></select>
+            <label>Numer</label>
+            <div class="summon-numbers" id="summon-numbers"></div>
+            <button type="submit" class="dialog-submit">Dodaj sojusznika</button>
+        </form>
+    </div>
+
+    <div class="dialog" id="reset-dialog" role="alertdialog" aria-label="Nowy scenariusz" hidden>
+        <div class="dialog-header">
+            <span>Nowy scenariusz?</span>
+            <button class="dialog-close" aria-label="Zamknij"></button>
+        </div>
+        <div class="dialog-body">
+            <p>Usunie przeciwników, sojuszników, inicjatywy, licznik rund i żywioły. Postacie graczy zostaną.</p>
+            <button class="dialog-submit" id="reset-confirm">Wyczyść</button>
         </div>
     </div>
 
-    <div class="add-summon-alert dialog">
-        <div class="add-player-alert-header">
-            <span>Nazwa sojusznika</span>
-            <button class="close-add-player-alert" onclick="closeAddSummonAlert()" aria-label="Zamknij"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-
-        <div class="add-player-alert-body">
-            <form name="addsummonalert" onsubmit="addSummonToPlayer(playerIndexNumber); return false;">
-                <label for="summonname">Nazwa sojusznika</label>
-                <input type="text" id="summonname" name="summonname" autocorrect="off" autocapitalize="words">
-
-                <label for="summoncolor">Kolor</label>
-                <div class="summon-select-wrapper"><select id="summoncolor" name="summoncolor"></select></div>
-
-                <label>Numer</label>
-                <div class="summon-number-wrapper">
-                    <button type="button" class="summon-number-default-button summon-number-active-button" onclick="activateSummonNumberButton(this, 1)">1</button>
-                    <button type="button" class="summon-number-default-button" onclick="activateSummonNumberButton(this, 2)">2</button>
-                    <button type="button" class="summon-number-default-button" onclick="activateSummonNumberButton(this, 3)">3</button>
-                    <button type="button" class="summon-number-default-button" onclick="activateSummonNumberButton(this, 4)">4</button>
-                </div>
-            </form>
-            <button class="run-add-player" onclick="addSummonToPlayer(playerIndexNumber)">Dodaj sojusznika</button>
-        </div>
-    </div>
-
-    <script>
-        addFirstPlayers();
-        fillSummonColorsSelect();
-    </script>
+    <script src="monsters.js?v=2"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

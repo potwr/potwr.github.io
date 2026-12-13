@@ -20,23 +20,28 @@ Built for this one group: its players and characters are preset, so a round star
 
 ## Operating Context
 
-- Used at the table during a board game session, one shared phone passed or reached for.
-- Each round: type initiative values (0–99; focus jumps to the next field after two digits), then sort.
+- Used at the table during a board game session, one shared device.
+- Primary: Safari on iPhone 17 Pro, held upright and mirrored to a TV. Secondary: iPad Air 5 and desktop (two columns in landscape).
+- Each round: type initiative values (focus jumps after two digits), sort, step through turns, start a new round.
 - Enemies are added and removed as a scenario progresses.
 - Characters can have allies (summons), each with a name, a token colour and a number from 1 to 4.
 
 ## Capabilities and Constraints
 
-- Current functions: preset characters, add and delete entries, add and delete allies, sort by initiative.
-- On a tie, player characters sort ahead of enemies.
-- No persistence: reloading the page resets to the preset four.
-- Currently plain HTML, CSS and JavaScript with jQuery, with no build step. Keeping this is not a stated requirement.
+- Four preset characters; add and delete enemies (with a Polish suggestion list in `monsters.js`, names not yet verified against the game box) and allies.
+- Sort by initiative; missing values go last; on a tie characters go before enemies.
+- Current turn is highlighted; an enemy added mid-round never lands before the active entry.
+- Round counter, "Nowa runda" with undo, "Nowy scenariusz" with confirmation.
+- Six elements with three states (inert, waning, strong), moved by drag or tap, decaying each new round.
+- State is saved in `localStorage`, per device. No sync between devices.
+- Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages from `main`.
 - Terminology in the UI: "przeciwnik" (enemy), "sojusznik" (ally), "Dodaj" (add), "Sortuj" (sort).
-- Undecided: which characters are current. `script.js` has two preset lists that differ in the fourth entry (`playerList`: Ulmus, "Orchid"; unused `starterCharacters`: Squick, "Myślołap").
+- Bump the `?v=` query in `index.html` when changing CSS or JS.
 
 ## Brand Commitments
 
 - All interface text stays in Polish.
+- Never separate information with a middle dot (·). Use separate lines or spacing.
 - Game art stays: character, monster and ally backgrounds (`backgrounds/`) and class symbols (`symbols/`).
 - The Pirata One font and `logo.png` are current, but keeping them was not requested.
 

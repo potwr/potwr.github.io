@@ -11,6 +11,13 @@
     --font-text: 'Crimson Text', serif;
     --bar-height: 72px;
     --content-width: 480px;
+    --row-top: 50px;
+    --row-bottom: 36px;
+    --initiative-size: 40px;
+    --title-size: 17px;
+    --name-size: 28px;
+    --token-size: 34px;
+    --button-size: 28px;
 }
 
 * {
@@ -60,24 +67,136 @@ button {
     stroke-linecap: round;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* Header */
 
 .header {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: var(--space-2) var(--space-3) 0;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-3) 0;
 }
 
 .header-logo {
-    height: 32px;
-    max-width: 100%;
+    height: 26px;
+    min-width: 0;
     object-fit: contain;
 }
 
 .header-title {
-    font-size: 20px;
-    line-height: 1.1;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+/* Round and elements */
+
+.table-bar {
+    max-width: var(--content-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+
+.round-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.round-label {
+    font-size: 24px;
+}
+
+.new-scenario {
+    min-height: 36px;
+    font-size: 17px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.elements {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-1);
+}
+
+.zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 0 var(--space-1);
+    border-radius: 12px;
+    background-color: var(--field);
+}
+
+.zone.over {
+    outline: 2px dashed var(--ink);
+    outline-offset: -2px;
+}
+
+.zone-name {
+    font-size: 14px;
+}
+
+/* Dwa rzędy po trzy, żeby wysokość paska się nie zmieniała. */
+.zone-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 2px;
+    width: calc(3 * var(--token-size) + 4px);
+    height: calc(2 * var(--token-size) + 2px);
+}
+
+.element {
+    width: var(--token-size);
+    height: var(--token-size);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--element);
+    color: var(--element);
+    background-color: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.element svg {
+    width: 68%;
+    height: 68%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.zone[data-zone="0"] .element {
+    border-color: #999;
+    color: #777;
+}
+
+.zone[data-zone="1"] .element {
+    background-color: color-mix(in srgb, var(--element) 30%, #fff);
+    color: #111;
+}
+
+.zone[data-zone="2"] .element {
+    background-color: var(--element);
+    color: #fff;
+}
+
+.element.dragging {
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow);
 }
 
 /* Turn order */
@@ -85,8 +204,9 @@ button {
 .player-table {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
     max-width: var(--content-width);
+    width: 100%;
     margin: 0 auto;
     padding: var(--space-2) var(--space-3) 0;
 }
@@ -95,10 +215,18 @@ button {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
+    flex: none;
+    border-radius: 18px;
+    scroll-margin: var(--space-2) 0 calc(var(--bar-height) + var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.entry-group.active {
+    outline: 4px solid var(--ink);
+    outline-offset: 2px;
 }
 
 .player-line {
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow);
 }
@@ -108,7 +236,7 @@ button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 60px;
+    height: var(--row-top);
     padding: 0 var(--space-1) 0 var(--space-2);
     color: #fff;
     background-image:
@@ -131,20 +259,23 @@ button {
 
 .player-line-initiative-input {
     flex: none;
-    width: 56px;
-    height: 56px;
+    width: calc(var(--initiative-size) * 1.3);
+    height: calc(var(--row-top) - 4px);
     padding: 0;
     border: none;
     border-radius: 12px;
     background: none;
     color: #fff;
     caret-color: #fff;
-    font-size: 48px;
-    line-height: 56px;
+    font-size: var(--initiative-size);
     text-align: center;
     text-shadow: inherit;
     appearance: textfield;
     -moz-appearance: textfield;
+}
+
+.player-line-initiative-input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
 }
 
 .player-line-initiative-input::-webkit-outer-spin-button,
@@ -159,16 +290,43 @@ button {
     outline-offset: -2px;
 }
 
+.entry-group.missing .player-line-initiative-input {
+    background-color: #fff;
+    color: var(--ink);
+    text-shadow: none;
+}
+
+.entry-group.missing .player-line-initiative-input::placeholder {
+    color: #8b1a0e;
+}
+
 .player-line-top-titles {
     flex: 1;
-    align-self: flex-end;
-    padding-bottom: var(--space-1);
     min-width: 0;
-    font-size: clamp(17px, 5.2vw, 20px);
-    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--title-size);
+    line-height: 1.15;
+}
+
+.titles-class-name,
+.titles-player-real-name,
+.monster-name,
+.player-name,
+.summon-name {
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.titles-player-real-name {
+    opacity: 0.85;
+}
+
+.monster-name {
+    flex: 1;
+    font-size: var(--name-size);
 }
 
 .delete-player,
@@ -192,7 +350,7 @@ button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 44px;
+    height: var(--row-bottom);
     padding: 0 var(--space-1) 0 var(--space-4);
 }
 
@@ -224,23 +382,14 @@ button {
 
 .player-name {
     flex: 1;
-    min-width: 0;
-    font-size: 34px;
-    line-height: 44px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Enemies have no symbol: keep their names on the same left edge. */
-.monster-name {
-    padding-left: 36px;
+    font-size: var(--name-size);
+    line-height: var(--row-bottom);
 }
 
 .add-summon-button {
     flex: none;
     width: 44px;
-    height: 44px;
+    height: var(--row-bottom);
     display: grid;
     place-items: center;
 }
@@ -256,8 +405,8 @@ button {
 
 .summon-token {
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     overflow: hidden;
 }
@@ -267,8 +416,8 @@ button {
     height: 100%;
     background-color: #000;
     color: #fff;
-    font-size: 22px;
-    line-height: 40px;
+    font-size: 20px;
+    line-height: 36px;
     text-align: center;
 }
 
@@ -278,9 +427,9 @@ button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 52px;
+    height: 44px;
     padding: 0 var(--space-1) 0 var(--space-4);
-    border-radius: 16px;
+    border-radius: 14px;
     color: #fff;
     background:
         linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.15)),
@@ -292,19 +441,15 @@ button {
 
 .summon-name {
     flex: 1;
-    min-width: 0;
-    font-size: 26px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 24px;
 }
 
 .summon-title {
     flex: none;
-    font-size: 18px;
+    font-size: 16px;
 }
 
-/* Bottom action bar */
+/* Action bar */
 
 .main-buttons {
     position: fixed;
@@ -315,47 +460,82 @@ button {
     width: 100%;
     max-width: var(--content-width);
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
     background-color: #fff;
     box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.1);
 }
 
 .main-button {
-    height: 56px;
+    flex: 1;
+    min-height: 56px;
     border-radius: 16px;
-    font-size: 32px;
+    font-size: var(--button-size);
+    line-height: 1;
     border: 2px solid var(--ink);
 }
 
-.add-gamer {
-    flex: 1;
-}
-
-.sort-players {
-    flex: 2;
+.main-button.primary {
+    flex: 1.5;
     background-color: var(--ink);
     color: #fff;
 }
 
-.sort-players:focus-visible {
+.main-button.primary:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -5px;
 }
 
+.main-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+body[data-phase="entry"] .only-round,
+body[data-phase="round"] .only-entry {
+    display: none;
+}
+
+/* Undo */
+
+.toast {
+    position: fixed;
+    z-index: 2;
+    left: 50%;
+    bottom: calc(var(--bar-height) + var(--space-3) + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+    border-radius: 14px;
+    background-color: var(--ink);
+    color: #fff;
+    font-size: 20px;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+}
+
+.toast button {
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--ink);
+    font-size: 22px;
+}
+
 /* Dialogs */
 
-.add-player-alert-background {
+.backdrop {
     z-index: 3;
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.8);
-    display: none;
 }
 
 /* Anchored to the top so the on-screen keyboard does not cover the fields. */
 .dialog {
-    display: none;
     position: fixed;
     z-index: 4;
     top: calc(var(--space-3) + env(safe-area-inset-top));
@@ -370,18 +550,18 @@ button {
     background-color: #fff;
 }
 
-.add-player-alert-header {
+.dialog-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
     background-color: var(--ink);
     color: #fff;
     font-size: 28px;
 }
 
-.close-add-player-alert {
+.dialog-close {
     flex: none;
     width: 44px;
     height: 44px;
@@ -390,27 +570,24 @@ button {
     border-radius: 12px;
 }
 
-.add-player-alert-body {
+.dialog-body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-2);
+    margin: 0;
     padding: var(--space-4);
     font-family: var(--font-text);
     font-size: 18px;
 }
 
-.add-player-alert-body form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin: 0;
+.dialog-body p {
+    margin: 0 0 var(--space-2);
 }
 
-.add-player-alert-body #playername,
-.add-player-alert-body #summonname,
-.summon-select-wrapper select {
+.dialog-body input,
+.dialog-body select {
     width: 100%;
-    height: 48px;
+    min-height: 48px;
     padding: 0 var(--space-3);
     border: none;
     border-radius: 12px;
@@ -418,31 +595,163 @@ button {
     font-size: 20px;
 }
 
-.summon-number-wrapper {
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    max-height: 144px;
+    overflow: auto;
+}
+
+.suggestion {
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: 10px;
+    border: 1px solid #bbb;
+}
+
+.summon-numbers {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-2);
 }
 
-.summon-number-default-button {
+.summon-number {
     height: 48px;
     border-radius: 12px;
     background-color: var(--field);
     font-size: 22px;
 }
 
-.summon-number-active-button {
+.summon-number.selected {
     background-color: var(--ink);
     color: #fff;
 }
 
-.run-add-player {
+.dialog-submit {
     align-self: flex-end;
     min-height: 48px;
+    margin-top: var(--space-2);
     padding: 0 var(--space-6);
     border-radius: 12px;
     background-color: var(--ink);
     color: #fff;
     font-family: var(--font-display);
     font-size: 26px;
+}
+
+/* Tablet i komputer */
+
+@media (min-width: 768px) and (min-height: 600px) {
+    :root {
+        --content-width: 700px;
+        --bar-height: 92px;
+        --row-top: 72px;
+        --row-bottom: 52px;
+        --initiative-size: 56px;
+        --title-size: 24px;
+        --name-size: 42px;
+        --token-size: 56px;
+        --button-size: 40px;
+    }
+
+    .header-logo {
+        height: 44px;
+    }
+
+    .header-title {
+        font-size: 30px;
+    }
+
+    .main-button {
+        min-height: 76px;
+    }
+}
+
+/* Poziomo: kolejka po lewej, stół i przyciski po prawej. */
+@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
+    :root {
+        --token-size: 48px;
+    }
+
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 500px;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "queue bar"
+            "queue actions";
+        column-gap: var(--space-4);
+        height: 100vh;
+        height: 100dvh;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: env(safe-area-inset-top) var(--space-3) env(safe-area-inset-bottom);
+    }
+
+    .header {
+        grid-area: header;
+        padding-bottom: var(--space-2);
+    }
+
+    .table-bar {
+        grid-area: bar;
+        max-width: none;
+    }
+
+    .round-label {
+        font-size: 44px;
+    }
+
+    .new-scenario {
+        font-size: 22px;
+    }
+
+    .zone-name {
+        font-size: 20px;
+    }
+
+    .player-table {
+        grid-area: queue;
+        max-width: none;
+        overflow-y: auto;
+        padding: var(--space-2) var(--space-3) var(--space-6);
+    }
+
+    .entry-group {
+        scroll-margin: var(--space-4) 0;
+    }
+
+    .main-buttons {
+        grid-area: actions;
+        position: static;
+        transform: none;
+        max-width: none;
+        flex-direction: column;
+        justify-content: flex-end;
+        box-shadow: none;
+    }
+
+    .main-button,
+    .main-button.primary {
+        flex: none;
+    }
+
+    .main-button.primary {
+        min-height: 130px;
+        order: -1;
+    }
+
+    .toast {
+        bottom: var(--space-4);
+        left: var(--space-4);
+        transform: none;
+    }
 }
