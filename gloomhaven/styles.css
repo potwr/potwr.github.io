@@ -389,6 +389,7 @@ button {
     border: 3px solid var(--owner);
     border-radius: 22px;
     background-color: var(--owner);
+    box-shadow: var(--shadow);
 }
 
 .owner-1 { --owner: #5f6e45; }
