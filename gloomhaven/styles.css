@@ -126,17 +126,13 @@ button {
     grid-template-columns: repeat(3, 1fr);
 }
 
-/* Same kolumny z cienką kreską, bez pudełek. */
+/* Same kolumny, bez pudełek i kresek. */
 .zone {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-1);
     padding-bottom: var(--space-1);
-}
-
-.zone + .zone {
-    border-left: 1px solid #ddd;
 }
 
 .zone.over {
