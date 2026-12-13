@@ -122,25 +122,28 @@ button {
 .elements {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-1);
 }
 
+/* Same kolumny z cienką kreską, bez pudełek. */
 .zone {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 2px 0 var(--space-1);
-    border-radius: 12px;
-    background-color: var(--field);
+    gap: var(--space-1);
+    padding-bottom: var(--space-1);
+}
+
+.zone + .zone {
+    border-left: 1px solid #ddd;
 }
 
 .zone.over {
-    outline: 2px dashed var(--ink);
-    outline-offset: -2px;
+    background-color: var(--field);
 }
 
 .zone-name {
     font-size: 14px;
+    color: #666;
 }
 
 /* Dwa rzędy po trzy, żeby wysokość paska się nie zmieniała. */
