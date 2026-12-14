@@ -208,8 +208,10 @@ let undoAction = null;
 let toastTimer;
 
 // Jedno „Cofnij” naraz: nowsza czynność zastępuje poprzednią.
-function showUndo(message, action) {
+// Bez akcji pasek jest samym komunikatem.
+function showToast(message, action = null) {
     undoAction = action;
+    $('undo').hidden = !action;
     $('toast-text').textContent = message;
     $('toast').hidden = false;
     clearTimeout(toastTimer);
@@ -226,7 +228,7 @@ function newRound() {
         state.elements[id] = Math.max(0, state.elements[id] - 1);
     }
     commit();
-    showUndo('Zaczęta nowa runda', () => {
+    showToast('Zaczęta nowa runda', () => {
         state = JSON.parse(snapshot);
     });
     window.scrollTo(0, 0);
@@ -377,8 +379,16 @@ function openDialog(id) {
 }
 
 function closeDialogs() {
-    document.querySelectorAll('.dialog').forEach((d) => { d.hidden = true; });
+    document.querySelectorAll('.dialog, .drawer').forEach((d) => { d.hidden = true; });
     $('backdrop').hidden = true;
+    $('menu-button').setAttribute('aria-expanded', 'false');
+}
+
+function openMenu() {
+    document.activeElement.blur();
+    openDialog('menu');
+    $('menu-button').setAttribute('aria-expanded', 'true');
+    $('new-scenario').focus({ preventScroll: true });
 }
 
 const fold = (text) => text.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -480,7 +490,7 @@ function deleteEntry(id) {
     }
     const successorId = state.activeId;
     commit();
-    showUndo('Usunięto: ' + entry.name, () => {
+    showToast('Usunięto: ' + entry.name, () => {
         state.entries.splice(index, 0, entry);
         if (wasActive && state.activeId === successorId) state.activeId = id;
     });
@@ -491,9 +501,199 @@ function deleteSummon(ownerId, summonId) {
     const index = owner.summons.findIndex((s) => s.id === summonId);
     const [summon] = owner.summons.splice(index, 1);
     commit();
-    showUndo('Usunięto: ' + summon.name, () => {
+    showToast('Usunięto: ' + summon.name, () => {
         findEntry(ownerId).summons.splice(index, 0, summon);
     });
+}
+
+/* ---------- Przekazywanie scenariusza ---------- */
+
+// Stan jedzie w samym linku, więc zapis jest zwarty: z postaci zostaje numer,
+// a ze znanego przeciwnika pozycja na liście w monsters.js (ujemna).
+const LINK_VERSION = 1;
+const LINK_PREFIX = '#s=';
+
+function encodeState(source) {
+    const entries = source.entries.map((e) => {
+        const known = MONSTERS.indexOf(e.name);
+        const who = e.kind === 'player' ? Number(e.id.slice(1)) : (known >= 0 ? -1 - known : e.name);
+        const row = [who, e.initiative || 0];
+        if (e.summons.length) {
+            row.push(e.summons.map((s) => [s.name, SUMMON_COLORS.findIndex((c) => c[1] === s.color), s.number]));
+        }
+        return row;
+    });
+    const data = [
+        LINK_VERSION,
+        source.round,
+        source.phase === 'round' ? 1 : 0,
+        source.entries.findIndex((e) => e.id === source.activeId),
+        ELEMENTS.map((e) => source.elements[e.id] || 0),
+        entries
+    ];
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// Link może być ucięty albo przerobiony, więc wszystko poza zakresem odrzucamy.
+function decodeState(code) {
+    const binary = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    const [version, round, phase, active, levels, rows] = JSON.parse(new TextDecoder().decode(bytes));
+
+    const check = (ok) => {
+        if (!ok) throw new Error('Nieprawidłowy zapis w linku');
+    };
+    const int = (value, min, max) => {
+        check(Number.isInteger(value) && value >= min && value <= max);
+        return value;
+    };
+    const text = (value) => {
+        check(typeof value === 'string' && value.length > 0);
+        return value;
+    };
+
+    check(version === LINK_VERSION);
+    const used = new Set();
+    const entries = rows.map(([who, initiative, summons = []]) => {
+        const common = {
+            initiative: int(initiative, 0, 99) || null,
+            summons: summons.map(([name, color, number]) => ({
+                id: newId(),
+                name: text(name),
+                color: SUMMON_COLORS[int(color, 0, SUMMON_COLORS.length - 1)][1],
+                number: int(number, 1, 4)
+            }))
+        };
+        if (typeof who === 'number' && who >= 0) {
+            int(who, 0, PLAYERS.length - 1);
+            check(!used.has(who));
+            used.add(who);
+            return { id: 'p' + who, kind: 'player', ...PLAYERS[who], ...common };
+        }
+        const name = typeof who === 'number' ? MONSTERS[-1 - who] : who;
+        return { id: newId(), kind: 'monster', name: text(name), ...common };
+    });
+
+    const activeAt = int(active, -1, entries.length - 1);
+    return {
+        entries,
+        round: int(round, 1, 999),
+        phase: int(phase, 0, 1) ? 'round' : 'entry',
+        activeId: activeAt >= 0 ? entries[activeAt].id : null,
+        elements: Object.fromEntries(ELEMENTS.map((e, i) => [e.id, int(levels[i], 0, 2)]))
+    };
+}
+
+const shareLink = () => location.origin + location.pathname + LINK_PREFIX + encodeState(state);
+
+// Kod w barwach gry z logo na środku. Poziom H znosi zasłonięcie tego fragmentu.
+async function drawQr(link) {
+    const qr = qrcode(0, 'H');
+    qr.addData(link);
+    qr.make();
+
+    const count = qr.getModuleCount();
+    const quiet = 4;
+    const cell = Math.max(4, Math.floor(900 / (count + 2 * quiet)));
+    const size = (count + 2 * quiet) * cell;
+    const canvas = $('qr');
+    const context = canvas.getContext('2d');
+    canvas.width = canvas.height = size;
+
+    context.fillStyle = '#f7f5f3';
+    context.fillRect(0, 0, size, size);
+    context.fillStyle = '#1c140a';
+    for (let row = 0; row < count; row++) {
+        for (let col = 0; col < count; col++) {
+            if (qr.isDark(row, col)) context.fillRect((col + quiet) * cell, (row + quiet) * cell, cell, cell);
+        }
+    }
+
+    const logo = document.querySelector('.header-logo');
+    try {
+        await logo.decode();
+    } catch (error) {
+        return; // Bez logo kod nadal działa.
+    }
+    // Wycinek logo.png bez przezroczystych marginesów (ułamki rozmiaru pliku).
+    const sx = logo.naturalWidth * 0.019;
+    const sy = logo.naturalHeight * 0.136;
+    const sw = logo.naturalWidth * 0.963;
+    const sh = logo.naturalHeight * 0.75;
+    const width = count * cell * 0.54;
+    const height = width * sh / sw;
+    const x = (size - width) / 2;
+    const y = (size - height) / 2;
+    context.fillStyle = '#f7f5f3';
+    context.beginPath();
+    const pad = cell;
+    if (context.roundRect) context.roundRect(x - pad, y - pad, width + 2 * pad, height + 2 * pad, 2 * cell);
+    else context.rect(x - pad, y - pad, width + 2 * pad, height + 2 * pad);
+    context.fill();
+    context.drawImage(logo, sx, sy, sw, sh, x, y, width, height);
+}
+
+function openShareDialog() {
+    closeDialogs();
+    $('share-button').textContent = 'Udostępnij link';
+    drawQr(shareLink());
+    openDialog('share-dialog');
+}
+
+async function sendLink() {
+    const url = shareLink();
+    if (navigator.share) {
+        try {
+            await navigator.share({ url });
+            return;
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        $('share-button').textContent = 'Skopiowano link';
+    } catch (error) {
+        $('share-button').textContent = 'Nie udało się skopiować';
+    }
+}
+
+let incoming = null;
+
+function applyIncoming() {
+    if (!incoming) return;
+    state = incoming;
+    incoming = null;
+    edited.clear();
+    hideToast();
+    closeDialogs();
+    commit();
+    window.scrollTo(0, 0);
+    scrollToActive();
+}
+
+// Pyta tylko wtedy, gdy na tym urządzeniu jest coś do stracenia.
+function receiveFromLink() {
+    if (!location.hash.startsWith(LINK_PREFIX)) return;
+    const code = location.hash.slice(LINK_PREFIX.length);
+    history.replaceState(null, '', location.pathname + location.search);
+    closeDialogs();
+    try {
+        incoming = decodeState(code);
+    } catch (error) {
+        console.warn('Nie udało się odczytać linku', error);
+        showToast('Uszkodzony link');
+        return;
+    }
+    const current = encodeState(state);
+    if (current === code || current === encodeState(defaultState())) {
+        applyIncoming();
+        return;
+    }
+    document.activeElement.blur();
+    $('import-text').textContent = 'Obecny stan (runda ' + state.round + ') zostanie zastąpiony przesłanym (runda ' + incoming.round + ').';
+    openDialog('import-dialog');
 }
 
 /* ---------- Start ---------- */
@@ -521,7 +721,23 @@ function init() {
     $('undo').addEventListener('click', undo);
     $('delete-confirm').addEventListener('click', confirmDelete);
     $('add-enemy').addEventListener('click', openEnemyDialog);
-    $('new-scenario').addEventListener('click', () => openDialog('reset-dialog'));
+    $('menu-button').addEventListener('click', openMenu);
+    $('new-scenario').addEventListener('click', () => {
+        closeDialogs();
+        openDialog('reset-dialog');
+    });
+    $('share-scenario').addEventListener('click', openShareDialog);
+    $('share-button').addEventListener('click', sendLink);
+    $('import-confirm').addEventListener('click', applyIncoming);
+    window.addEventListener('hashchange', receiveFromLink);
+    // Inna karta zapisała stan (np. wczytała link): nie nadpisujemy go starym.
+    window.addEventListener('storage', (event) => {
+        if (event.key !== STORAGE_KEY) return;
+        state = load();
+        edited.clear();
+        hideToast();
+        render();
+    });
     $('reset-confirm').addEventListener('click', newScenario);
     $('backdrop').addEventListener('click', closeDialogs);
     document.addEventListener('keydown', (event) => {
@@ -566,6 +782,7 @@ function init() {
 
     setupElements();
     render();
+    receiveFromLink();
 }
 
 init();

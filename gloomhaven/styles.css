@@ -75,10 +75,20 @@ button {
 /* Header */
 
 .header {
-    display: flex;
+    display: grid;
+    /* Trzecia, pusta kolumna równoważy przycisk menu i środkuje logo. */
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-1) var(--space-3) 0;
+}
+
+.header-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
 }
 
 .header-logo {
@@ -88,7 +98,6 @@ button {
 }
 
 .header-title {
-    margin-right: auto;
     font-size: 20px;
     white-space: nowrap;
 }
@@ -129,31 +138,22 @@ button {
     text-transform: uppercase;
 }
 
-.new-scenario {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+.menu-button {
     position: relative;
-    min-height: 30px;
-    padding: 0 var(--space-2);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
     border-radius: 9px;
     background: var(--ink);
     color: #fff;
-    font-size: 15px;
-    text-transform: uppercase;
 }
 
 /* Mały przycisk, pole dotyku nadal ok. 44 px. */
-.new-scenario::after {
+.menu-button::after {
     content: '';
     position: absolute;
-    inset: -7px;
-}
-
-.new-scenario .icon {
-    width: 14px;
-    height: 14px;
+    inset: -6px;
 }
 
 /* Plansza żywiołów jak w pudełku: drewno, stałe miejsca, wytłoczone symbole. */
@@ -737,6 +737,77 @@ body[data-phase="round"] .only-entry {
     font-size: 26px;
 }
 
+/* Menu boczne */
+
+.drawer {
+    position: fixed;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(320px, 85%);
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow: auto;
+    background-color: #fff;
+    animation: drawer-in .2s ease-out;
+}
+
+.drawer .dialog-header {
+    padding-top: calc(var(--space-1) + env(safe-area-inset-top));
+}
+
+.drawer-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 60px;
+    padding: 0 var(--space-4);
+    border-bottom: 2px solid var(--field);
+    font-size: 26px;
+    text-align: left;
+}
+
+@keyframes drawer-in {
+    from { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer {
+        animation: none;
+    }
+}
+
+/* Kod QR */
+
+.share-body {
+    align-items: center;
+    text-align: center;
+}
+
+/* Drewniana ramka jak na planszy żywiołów. */
+.qr-frame {
+    box-sizing: border-box;
+    width: min(100%, 380px, 62vh);
+    padding: 10px;
+    border-radius: 22px;
+    background:
+        repeating-linear-gradient(91deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 9px, rgba(255, 190, 120, .07) 9px 12px, transparent 12px 23px),
+        linear-gradient(180deg, #a4522b, #7c3517);
+    box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 200, 140, .35);
+}
+
+.qr-frame canvas {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+}
+
+.share-body .dialog-submit {
+    align-self: stretch;
+}
+
 .music {
     display: none;
 }
@@ -822,10 +893,6 @@ body[data-phase="round"] .only-entry {
 
     .round-label {
         font-size: 30px;
-    }
-
-    .new-scenario {
-        font-size: 17px;
     }
 
     .zone-name {

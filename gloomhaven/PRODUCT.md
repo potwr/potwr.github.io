@@ -31,9 +31,11 @@ Built for this one group: its players and characters are preset, so a round star
 - Four preset characters; add and delete enemies (with a Polish suggestion list in `monsters.js`, names not yet verified against the game box) and allies.
 - Sort by initiative; missing values go last; on a tie characters go before enemies.
 - Current turn is highlighted; an enemy added mid-round never lands before the active entry.
-- Round counter, "Nowa runda" with undo, "Nowy scenariusz" with confirmation.
+- Round counter, "Nowa runda" with undo, "Nowy scenariusz" (in the side menu) with confirmation.
 - Six elements with three states (inert, waning, strong), moved by drag or tap, decaying each new round.
-- State is saved in `localStorage`, per device. No sync between devices.
+- State is saved in `localStorage`, per device. No live sync between devices.
+- A side menu (hamburger) holds "Nowy scenariusz" and "Przekaż scenariusz".
+- "Przekaż scenariusz" shows a QR code and a shareable link that carry the whole state in the URL fragment; the receiving device asks before replacing its own game.
 - Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages from `main`.
 - Terminology in the UI: "przeciwnik" (enemy), "sojusznik" (ally), "Dodaj" (add), "Sortuj" (sort).
 - Bump the `?v=` query in `index.html` when changing CSS or JS.
