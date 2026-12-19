@@ -184,6 +184,14 @@ function scrollToActive() {
     if (node) node.scrollIntoView({ block: 'nearest' });
 }
 
+// Aktywny gracz na górze widoku; przy końcu listy przeglądarka sama zatrzymuje się na dole.
+function scrollActiveToTop() {
+    const node = document.querySelector('.entry-group.active');
+    if (!node) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    node.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+}
+
 /* ---------- Tury i rundy ---------- */
 
 function sortAndStart() {
@@ -201,7 +209,7 @@ function nextTurn() {
     if (!next) return;
     state.activeId = next.id;
     commit();
-    scrollToActive();
+    scrollActiveToTop();
 }
 
 let undoAction = null;
